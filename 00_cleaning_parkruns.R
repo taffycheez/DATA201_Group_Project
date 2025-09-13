@@ -6,7 +6,8 @@ clean_all_parkruns <- function() {
   
   files <- list.files(unclean_path, pattern = "\\.csv$", full.names = TRUE)
   
-  all_data <- map_dfr(files, function(file){
+  individual_cleaned_files <- map_dfr(files, function(file){
+    cat(basename(file), "\n")
     
     lines <- readLines(file) %>%
       str_trim() %>%
@@ -34,26 +35,41 @@ clean_all_parkruns <- function() {
       })
     )
   })
+  #append all cleaned data into one datatable
+  all_data <- bind_rows(individual_cleaned_files)
   
-    clean_data <- all_data %>%
-      filter(!is.na(time), !is.na(sex)) %>%
-      distinct()
-    
-    if (!dir.exists(clean_path)) {
-      dir.create(clean_path, recursive = TRUE)
-    }
-    
-    #normal csv file
-    write_csv(clean_data, file.path(clean_path, "parkrun_clean.csv"))
-    return(clean_data)
-    
-    # gzipped csv file
-    #gz_file <- gzfile(file.path(clean_path, "parkrun_clean.csv.gz"), "w")
-    #write_csv(clean_data, gz_file)
-    #close(gz_file)
-    
-    #return(clean_data)
+  clean_data <- all_data %>%
+    filter(!is.na(time), !is.na(sex)) %>%
+    distinct()
+  
+  if (!dir.exists(clean_path)) {
+    dir.create(clean_path, recursive = TRUE)
+  }
+  
+  write_csv(clean_data, file.path(clean_path, "parkrun_clean.csv"))
+  return(clean_data)
 }
-
+  
+  
+  #first code
+  
+ # clean_data <- all_data %>%
+ #   filter(!is.na(time), !is.na(sex)) %>%
+  #  distinct()
+  
+ # if (!dir.exists(clean_path)) {
+ #   dir.create(clean_path, recursive = TRUE)
+ # }
+  
+  #normal csv file
+#  write_csv(clean_data, file.path(clean_path, "parkrun_clean.csv"))
+ # return(clean_data)
+  
+  # gzipped csv file
+  #gz_file <- gzfile(file.path(clean_path, "parkrun_clean.csv.gz"), "w")
+  #write_csv(clean_data, gz_file)
+  #close(gz_file)
+  #return(clean_data)
+#}
 final_data <- clean_all_parkruns()
-print("hopefully cleaned!!")
+print("Done")
