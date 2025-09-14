@@ -15,7 +15,7 @@ files <- list.files(unclean_path)
 # Process each file and combine into a single data frame
 clean_data <- map_dfr(files, function(file) {
   # Read each file
-  parkrun_data <- read_csv(file.path(unclean_path,file))
+  parkrun_data <- read_csv(file.path(unclean_path,file), show_col_types = FALSE)
   
   # Extract and transform columns
   parkrun_data <- parkrun_data |>
@@ -31,7 +31,7 @@ clean_data <- map_dfr(files, function(file) {
       gender = str_extract(Gender, "\\w+"),
       gender_pos = str_extract(Gender, "\\d+"),
       age_group = str_extract(`Age Group`, "[A-Z]{2}"),
-      age_bracket = str_extract(`Age Group`, "\\d{2}-\\d{2}"),
+      age_bracket = str_extract(`Age Group`, "\\d{2}-\\d{2}|\\d{2}"),
       age_grade = str_extract(`Age Group`, "\\d{2}\\.\\d{2}"),
       position = Position,
       club = Club,
