@@ -17,14 +17,8 @@ clean_all_parkruns <- function() {
       .[. != ""] %>%
       .[!str_detect(., "^Position|^-")]
     week <- str_extract(file, "\\d+") %>% as.integer()
-<<<<<<< HEAD
     location <- str_extract(file, "broadpark|hagley|foster|pegasus|riverlution|scarborough|halswellquarry")
-=======
-    
-    location <- str_extract(file, "broadpark|hagley|foster|halswell|pegasus|riverlution|scarborough")
->>>>>>> 874ed140ffc45737eb522c1e247e6b96a019fc60
-    
-    # 
+
     tibble(
       name = map_chr(lines, ~str_extract(.x, '(?<=")[^"]+')),
       week = week,
