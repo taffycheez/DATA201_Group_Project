@@ -82,4 +82,5 @@ clean_all_parkruns <- function() {
 #  return(clean_data)
 }
 final_data <- clean_all_parkruns()
+write_csv(final_data, "parkrun_data_clean.csv.gz") 
 print("Done")
