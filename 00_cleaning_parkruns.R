@@ -1,13 +1,16 @@
 library(tidyverse)
 
+#find file directories
 clean_all_parkruns <- function() {
   unclean_path <- "data/unclean_data/"
   clean_path <- "data/clean_data/"
   
+  #Will change this so it works without converting all the files into csv beforehand but finds teh unclean csv files
   files <- list.files(unclean_path, pattern = "\\.csv$", full.names = TRUE)
   
+  #start of the function so that it can be iterated for every file in the unclean folder directory
   individual_cleaned_files <- map_dfr(files, function(file){
-    cat(basename(file), "\n")
+    cat(basename(file), "\n") #prints out what file its on (makes it easier to debug)
     
     lines <- readLines(file) %>%
       str_trim() %>%
@@ -16,8 +19,9 @@ clean_all_parkruns <- function() {
     
     week <- str_extract(file, "\\d+") %>% as.integer()
     
-    location <- str_extract(file, "broadpark|hagley|foster")
+    location <- str_extract(file, "broadpark|hagley|foster|halswell|pegasus|riverlution|scarborough")
     
+    # 
     tibble(
       name = map_chr(lines, ~str_extract(.x, '(?<=")[^"]+')),
       week = week,
