@@ -26,8 +26,8 @@ clean_all_parkruns <- function() {
       sex = ifelse(str_detect(lines, "Female"), "Female", "Male"),
       age = str_extract(lines, "[A-Z]{2}\\d{2}-\\d{2}+|[A-Z]{2}\\d{2}"),
       age_grade = str_extract(lines, "\\d{2}\\.\\d{2}"),
-      club = ifelse(str_detect(lines, "Club|Athletic"),
-                    str_extract(lines, "[^,]*?(Club|Athletic)[^,]*"), "No Club"),
+      club = ifelse(str_detect(lines, "(?<=,)[^,]+(?=,\\s*\\d+:)"),
+                    str_extract(lines, "(?<=,)[^,]+(?=,\\s*\\d+:)"), "No Club"),
       time = map_dbl(lines, ~{
         time_str <- str_extract(.x, "\\d+:\\d+")
         if(!is.na(time_str)) {
