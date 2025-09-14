@@ -7,9 +7,11 @@ hash_name <- function(full_name) {
   return(hash)
 }
 
+# Create a new column that contains a unique hash for each person
+# Remove the names columns after
 parkrun_df <- final_data %>%
   rowwise() %>%
-  mutate(id = hash_name(paste(fname, lname))) %>%
+  mutate(id = hash_name(paste(fname, lname, age_group, age_bracket))) %>%
   ungroup() %>%
   select(-c(fname, lname))
 
