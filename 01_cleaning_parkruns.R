@@ -1,48 +1,50 @@
+#' Clean a set of files containing data about parkruns
+#' 
+#' This script uses tidyverse to combine many files containing parkrun data into
+#' one gzipped csv file. 
+
 library(tidyverse)
 
-clean_all_parkruns <- function() {
-  unclean_path <- "data/unclean_data/"
-  clean_path <- "data/clean_data/"
-  
-  files <- list.files(unclean_path)
-  
-  individual_cleaned_files <- map_dfr(files, function(file) {
-    
-    lines <- read_csv(file.path(unclean_path,file))
-    
-    lines$parkrunner <- gsub(" ", "", lines$parkrunner)
-    lines$parkrunner <- gsub("\n", "", lines$parkrunner)
-    
-    lines <- lines |>
-      mutate(
-        location = str_extract(file, "^[^_]+"),
-        week = str_extract(file, "\\d+") %>% as.integer(),
-        fname = str_extract(parkrunner, "[A-Z][^A-Z]+"),
-        lname = str_match(parkrunner, "[A-Z][^A-Z]+([A-Z]+)")[,2],
-        num_parkruns = str_extract(parkrunner, "\\d+(?=parkruns)"),
-        milestone_club = str_match(parkrunner, "Memberofthe(\\d+)Club")[, 2],
-        num_volunteered = str_match(parkrunner, "MemberoftheVolunteer(\\d+)Club")[,2],
-        gender = str_extract(Gender, "\\w+"),
-        gender_pos = str_extract(Gender, "\\d+"),
-        age_group = str_extract(`Age Group`, "[A-Z]{2}"),
-        age_bracket = str_extract(`Age Group`, "\\d{2}-\\d{2}"),
-        age_grade = str_extract(`Age Group`, "\\d{2}\\.\\d{2}"),
-        position = Position,
-        club = Club,
-        time = str_extract(Time, "\\d{2}:\\d{2}")
-      ) 
-    lines <- lines |> select(!c(Position, parkrunner, Gender, `Age Group`, Club, Time))
+# Define input and output directories
+unclean_path <- "data/unclean_data/"
+clean_path <- "data/clean_data/"
 
-  })
+# List all files to be processed
+files <- list.files(unclean_path)
+
+# Process each file and combine into a single data frame
+clean_data <- map_dfr(files, function(file) {
+  # Read each file
+  parkrun_data <- read_csv(file.path(unclean_path,file))
   
-  clean_data <- bind_rows(individual_cleaned_files)
+  # Extract and transform columns
+  parkrun_data <- parkrun_data |>
+    mutate(
+      location = str_extract(file, "^[^_]+"),
+      week = str_extract(file, "\\d+") |> as.integer(),
+      fname = str_extract(parkrunner, "[A-Z][a-z]*"),
+      fname = ifelse(fname == "Unknown", NA, fname),
+      lname = str_match(parkrunner, "[A-Z][a-z]* ([A-Z]+)")[, 2],
+      num_parkruns = str_extract(parkrunner, "\\d+(?= parkruns)"),
+      milestone_club = str_match(parkrunner, "Member of the (\\d+) Club")[, 2],
+      num_volunteered = str_match(parkrunner, "Member of the Volunteer (\\d+) Club")[,2],
+      gender = str_extract(Gender, "\\w+"),
+      gender_pos = str_extract(Gender, "\\d+"),
+      age_group = str_extract(`Age Group`, "[A-Z]{2}"),
+      age_bracket = str_extract(`Age Group`, "\\d{2}-\\d{2}"),
+      age_grade = str_extract(`Age Group`, "\\d{2}\\.\\d{2}"),
+      position = Position,
+      club = Club,
+      time = str_extract(Time, "\\d{2}:\\d{2}")
+    ) 
   
-  if (!dir.exists(clean_path)) {
-    dir.create(clean_path, recursive = TRUE)
-  }
-  
-  write_csv(clean_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
-  
-  return(clean_data)
+  parkrun_data <- parkrun_data |> select(!c(Position, parkrunner, Gender, `Age Group`, Club, Time))
+})
+
+# Create output directory if doesn't exist
+if (!dir.exists(clean_path)) {
+  dir.create(clean_path, recursive = TRUE)
 }
-final_data <- clean_all_parkruns()
+  
+# Write full dataset to gzipped CSV
+write_csv(clean_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
