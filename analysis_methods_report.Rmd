@@ -34,10 +34,10 @@ Another proposition is to group the data by a participants full name, age bracke
 ## Missing Data
 
 ### Unknown Participants 
-Some events have participants with placements but with all other details being unknown. This data is likely missing completely at random (perhaps they forgot to scan their bar code, bar code scanning error, etc). These will be removed from the data frame before analysis. This will reduce statistical power but bias should not be introduced
+Some events have participants with placements but with all other details being unknown. This data is likely missing completely at random (perhaps they forgot to scan their bar code, bar code scanning error, etc). These will be removed from the data frame before analysis. This will reduce statistical power but bias should not be introduced.
 
 ### Missing values within participants
-Some participants that have names (so can be uniquely identified), have missing values on variables such as gender and bracket. 
+Some participants that have names (so can be uniquely identified), have missing values on variables such as gender and bracket. Removal of observations that only contain partially missing data is likely to introduce bias.
 
 
 
