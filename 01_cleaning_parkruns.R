@@ -25,7 +25,7 @@ clean_data <- map_dfr(files, function(file) {
       fname = str_extract(parkrunner, "[A-Z][a-z]*"),
       fname = ifelse(fname == "Unknown", NA, fname),
       lname = str_match(parkrunner, "[A-Z][a-z]* ([A-Z]+)")[, 2],
-      num_parkruns = str_extract(parkrunner, "\\d+(?= parkruns)"),
+      num_parkruns = str_extract(parkrunner, "\\d+(?= parkrun(s)?)"),
       milestone_club = str_match(parkrunner, "Member of the (\\d+) Club")[, 2],
       volunteer_club = str_match(parkrunner, "Member of the Volunteer (\\d+) Club")[,2],
       gender = str_extract(Gender, "\\w+"),
