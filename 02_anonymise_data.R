@@ -8,10 +8,16 @@ hash_name <- function(full_name) {
 }
 
 # Create a new column that contains a unique hash for each person
+# If both names are NA, id will be NA
 # Remove the names columns after
 parkrun_df <- clean_data %>%
   rowwise() %>%
-  mutate(id = hash_name(paste(fname, lname, age_group, age_bracket))) %>%
+  mutate(id = ifelse
+    (is.na(fname) & is.na(lname),
+     NA,
+     hash_name(paste(fname, lname, age_group, age_bracket))
+     )
+  ) %>%
   ungroup() %>%
   select(-c(fname, lname))
 
