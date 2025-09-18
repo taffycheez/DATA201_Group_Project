@@ -25,15 +25,15 @@ clean_data <- map_dfr(files, function(file) {
       fname = str_extract(parkrunner, "[A-Z][a-z]*"),
       fname = ifelse(fname == "Unknown", NA, fname),
       lname = str_match(parkrunner, "[A-Z][a-z]* ([A-Z]+)")[, 2],
-      num_parkruns = str_extract(parkrunner, "\\d+(?= parkrun(s)?)"),
+      num_parkruns = str_extract(parkrunner, "\\d+(?= parkrun(s)?)") |> as.integer(),
       milestone_club = str_match(parkrunner, "Member of the (\\d+) Club")[, 2],
       volunteer_club = str_match(parkrunner, "Member of the Volunteer (\\d+) Club")[,2],
       gender = str_extract(Gender, "\\w+"),
-      gender_pos = str_extract(Gender, "\\d+"),
+      gender_pos = str_extract(Gender, "\\d+") |> as.integer(),
       age_group = str_extract(`Age Group`, "[A-Z]{2}"),
       age_bracket = str_extract(`Age Group`, "\\d{2}-\\d{2}|\\d{2}"),
       age_grade = str_extract(`Age Group`, "\\d{2}\\.\\d{2}"),
-      position = Position,
+      position = Position |> as.integer(),
       club = Club,
       time = str_extract(Time, "\\d{2}:\\d{2}")
     )
