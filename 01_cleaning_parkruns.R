@@ -27,7 +27,7 @@ clean_data <- map_dfr(files, function(file) {
       lname = str_match(parkrunner, "[A-Z][a-z]* ([A-Z]+)")[, 2],
       num_parkruns = str_extract(parkrunner, "\\d+(?= parkruns)"),
       milestone_club = str_match(parkrunner, "Member of the (\\d+) Club")[, 2],
-      num_volunteered = str_match(parkrunner, "Member of the Volunteer (\\d+) Club")[,2],
+      volunteer_club = str_match(parkrunner, "Member of the Volunteer (\\d+) Club")[,2],
       gender = str_extract(Gender, "\\w+"),
       gender_pos = str_extract(Gender, "\\d+"),
       age_group = str_extract(`Age Group`, "[A-Z]{2}"),
@@ -36,7 +36,7 @@ clean_data <- map_dfr(files, function(file) {
       position = Position,
       club = Club,
       time = str_extract(Time, "\\d{2}:\\d{2}")
-    ) 
+    )
   
   parkrun_data <- parkrun_data |> select(!c(Position, parkrunner, Gender, `Age Group`, Club, Time))
 })
