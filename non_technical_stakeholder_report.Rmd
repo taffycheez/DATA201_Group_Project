@@ -1,0 +1,48 @@
+---
+title: "Puma Marketing Strategy in Otautahi Stakeholder Report"
+output: pdf_document
+date: "`r Sys.Date()`"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+source("03_remove_data.R")
+```
+# Summary
+This report analyzes 11 weeks of Parkrun data from seven Ōtautahi locations: Broadpark, Hagley, Foster, Pegasus, Riverlution, Scarborough, and Halswell Quarry in order to figure out where Puma can most effectively strengthen its marketing strategy. The analysis explores runner behavior, focusing on consistency and movement between sites from which highlight patterns of runners and location overlap. These insights identify unveiling opportunities for Puma to engage with both loyal and new runners, guiding decisions for brand visibility and growth.
+
+```{r, include=TRUE}
+summary(df_count_comp)
+head(df_count_comp)
+```
+# 1. Which Parkrun provides the best marketing opportunity with the largest number of people ?
+Finding: [name the park that sees the most runners turnout weekly]
+Evidence: [maybe add a contribution plot between different sites]
+
+# 2.Do new people come each week or is it always the same people ?
+Finding:
+Evidence:
+Recommendation: [maybe add a short conclusion here]
+
+# 3.Do people move between Parkruns ?
+Finding: 
+Evidence:
+Recommendation: [answer the question "Does this mean if you advertise at fewer places you eventually see people from other locations ?" in here]
+ 
+# 4.Where should they focus their efforts if the target is elite runners?
+Finding: [maybe find the park name that elite runners appear most]
+Evidence: 
+
+# 5.How many runners are consistent and is consistency different across locations ?
+Finding: [percentage of number of consistent runners in the Q4 park(s)]
+Evidence:[maybe plot a bar char for the consistent runners in each parks]
+
+# 6. Does the distance between Parkrun locations predict the amount of mixing of people between those locations ?
+Finding:
+Evidence:
+Recommendation/Conclusion: 
+
+# Limitation:
+# Conclusion:
+# Appendix: if we need to add more graph or explain some terminology. Otherwise, we will remove later.
+## Including Plots
