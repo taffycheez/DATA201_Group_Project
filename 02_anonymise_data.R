@@ -13,13 +13,13 @@ hash_name <- function(full_name) {
 parkrun_df <- clean_data %>%
   rowwise() %>%
   mutate(id = ifelse
-    (is.na(fname) & is.na(lname),
+    (is.na(name),
      NA,
-     hash_name(paste(fname, lname, age_group, age_bracket))
+     hash_name(paste(name, age_group, age_bracket))
      )
   ) %>%
   ungroup() %>%
-  select(-c(fname, lname))
+  select(-c(name))
 
 
 
