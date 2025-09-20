@@ -8,40 +8,112 @@ date: "`r Sys.Date()`"
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
+# Introduction
+
+This report details the data processing pipeline for cleaning and consolidating parkrun data from multiple CSVs into a single, structured dataset. Implemented in R using the tidyverse package, the pipeline extracts relevant fields, anonymises the data, and outputs a single gzipped CSV file.
+
 # Contributions
 
 # Cleaning the Data
 
+## Input data {#Input_data}
+
+The input data consists of multiple CSV files located in the `data/unclean_data/` directory, each representing parkrun event results for a specific location and week (e.g. `hagley_results_519`). Columns are `Position`, `parkrunner`, `Gender`, `Age Group`, `Club`, and `Time`. Except for `Position`, the fields are composite (e.g. `parkrunner` is of the format `Fname LNAMEn parkruns | gender | Member of the *club* club`), requiring parsing to extract relevant variables.
+
 ## Explanation of Variables
 
-### Age Groups
-The Age Groups variable from the original data set is split into 3 variables, age_group, age_bracket, age_grading.
-The age_group shows the abbreviated category a participant belongs to. (J = Junior, S = Senior, V = Veteran, M = Male, F = Female)
-age_bracket shows which age interval a participant belongs to. If the age_bracket is 10, the participant is 10 years old or younger.
-age_grading is a measurement of athletic performance based on age and participant's time compared to the best performance of a parkrun. This value is a percentage (out of 100) of the best performance of that participant.
+`Age Group` is split into `age_group`, `age_bracket` and `age_grading`. `age_group` shows the abbreviated category a participant belongs to (J = Junior, S = Senior, V = Veteran, M = Male, F = Female); `age_bracket` shows which age interval a participant belongs to (e.g. 20-24). If the age_bracket is 10, the participant is 10 years old or younger. `age_grading` is a measure of athletic performance of the participant compared to the best performance of a parkrun for that age bracket, given as a percentage; the method of calculations is loosely based on the tables produced by World Masters Athletics (WMA), shown below (parkrun Support, 2024).
+
+|  |  |
+|------------------------------------|------------------------------------|
+| **Age graded Percentage** | **Guidelines as stated by the WMA** |
+| Above 100% | Usually, at least, a record setting performance for that age and distance |
+| 100% | Approximate world record level |
+| Above 90% | World Class Level |
+| Above 80% | National Class Level |
+| Above 70% | Regional Class Level |
+| Above 60% | Local Class Level |
 
 ### Gender Position
-The position variable shows the participants race position within that race, whereas gender_pos shows the participants race position within that race but also within their gender.
+
+The `position` variable shows the participants race position within that race, whereas `gender_pos` shows the participants race position within that race but also within their gender.
 
 ### Number of Parkuns
-It's unclear how *n* parkruns in the original data is calculated. The data shows that what is likely to be the same participants having the same number of parkruns completed even on different instances of said participant. It can be assumed that the number of parkruns a participant completed is not exact but instead a close enough value.
 
-### ID and Anonymisation
-To anonymise the data set, we use a hashing function to generate a unique hash based on the persons full name, age bracket, and age group. This ensures that every person can still be uniquely identified from analysis. This helps with finding and running analysis on repeat runners across multiple park runs without using any personally identifiable information. The first names and last names of a participant have been removed from the final data set.
+*n* parkruns in the data, shown after the person's name, is assumed to be the number of parkruns completed at the time the dataset was compiled. This is because the data shows that what is likely to be the same participants having an identical value over different weeks and locations.
 
-Another proposition is to group the data by a participants full name, age bracket, and age group, then using group id's as the ID variable. 
+### Overall Interpretation
+
+![Screenshot of the first entry in the 'broadpark_results_142' file.](images/clipboard-1992608244.png)
+
+The above entry shows that in the 142nd week of parkruns in the Broadpark area, a female with 51 parkruns was 1st in the parkrun for that week, both overall and amongst females. She is a member of the milestone club for 50 parkruns, and in the Senior Women age group and the 20-24 age bracket, and her age grading for that run was 74.00%. Her time was 20:00 and her personal best was 19:20. For anonymity, the name has been removed.
+
+## Extracting data
+
+All filenames are loaded into a list using `list.files()` and run through `read_csv` from `readr`, then combined into a single dataframe using `map_dfr()` from `purrr`.
+
+`read_csv` separates the data into the columns described [above](#Input_data). These were further processed using regular expressions to extract variables 'name', 'num_parkruns', 'milestone_club', 'volunteer_club' (related to number of times volunteered at parkruns), 'gender', 'gender_pos', 'age_group', 'age_bracket', 'position', 'club' (run clubs, separate from location), and 'time'. 'location' and 'week' were extracted from the filename. The code used to extract variables from each individual file is shown below.
+
+```{r}
+# Extract and transform columns
+parkrun_data <- parkrun_data |>
+  mutate(
+    location = str_extract(file, "^[^_]+"),
+    week = str_extract(file, "\\d+") |> as.integer(),
+    name = str_extract(parkrunner, "[A-Z][a-z]* [A-Z]+"),
+    name = ifelse(name == "Unknown", NA, name),
+    num_parkruns = str_extract(parkrunner, "\\d+(?= parkruns)"),
+    milestone_club = str_match(parkrunner, "Member of the (\\d+) Club")[, 2],
+    volunteer_club = str_match(parkrunner, "Member of the Volunteer (\\d+) Club")[,2],
+    gender = str_extract(Gender, "\\w+"),
+    gender_pos = str_extract(Gender, "\\d+"),
+    age_group = str_extract(`Age Group`, "[A-Z]{2}"),
+    age_bracket = str_extract(`Age Group`, "\\d{2}-\\d{2}|\\d{2}"),
+    age_grade = str_extract(`Age Group`, "\\d{2}\\.\\d{2}"),
+    position = Position,
+    club = Club,
+    time = str_extract(Time, "\\d{2}:\\d{2}")
+  )
+```
+
+## ID and Anonymisation
+
+Variables which were expected to be the same for one person were name and gender. Age bracket and age group could also be the same, but as the dataset extends across 11 weeks, they could also change. num_parkruns was added as a distinguishing variable, as it appeared to effectively distinguish people with the same name but different age brackets or average times. Using only first name and last name resulted in 5016 observations; adding num_parkruns resulted in 5046. Adding gender did not result in additional unique observations.
+
+```{r unique_counts}
+# Code used to count the number of unique observations of a combination of variables - here, for distinct first and last name
+nrow(clean_data |> 
+       distinct(name, num_parkruns))
+
+```
+
+To anonymise the dataset, we used `cur_group_id()` from `dplyr`, which generates an ID based on unique groupings of name and num_parkruns.
+
+```{r}
+# Generating unique IDs
+clean_data <- clean_data |> 
+  group_by(name, num_parkruns) |>
+  mutate(id = cur_group_id()) |>
+  ungroup() |>
+  select(id, !name)
+```
 
 ## Missing Data
 
-### Unknown Participants 
-Some events have participants with placements but with all other details being unknown. This data is likely missing completely at random (perhaps they forgot to scan their bar code, bar code scanning error, etc). These will be removed from the data frame before analysis. This will reduce statistical power but bias should not be introduced
+### Unknown Participants
+
+Some events have participants with placements but with all other details being unknown. This data is likely missing completely at random (perhaps they forgot to scan their bar code, bar code scanning error, etc). These will be removed from the data frame before analysis. This will reduce statistical power but bias should not be introduced.
 
 ### Missing values within participants
-Some participants that have names (so can be uniquely identified), have missing values on variables such as gender and bracket. 
 
-
+Some participants that have names (so can be uniquely identified), have missing values on variables such as gender and bracket. Removal of observations that only contain partially missing data is likely to introduce bias.
 
 ## Variables Removed from Original Data
 
 ## Limitations on Data
 
+## Future improvements
+
+## References
+
+(2024). Age grading. parkrun Support. <https://support.parkrun.com/hc/en-us/articles/200565263-4-5-Age-grading>
