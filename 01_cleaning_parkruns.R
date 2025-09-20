@@ -24,7 +24,7 @@ clean_data <- map_dfr(files, function(file) {
       week = str_extract(file, "\\d+") |> as.integer(),
       name = str_extract(parkrunner, "[A-Z][a-z]* [A-Z]+"),
       name = ifelse(name == "Unknown", NA, name),
-      num_parkruns = str_extract(parkrunner, "\\d+(?= parkruns)"),
+      num_parkruns = str_extract(parkrunner, "\\d+(?= parkrun(s)?)") |> as.integer(),
       milestone_club = str_match(parkrunner, "Member of the (\\d+) Club")[, 2],
       volunteer_club = str_match(parkrunner, "Member of the Volunteer (\\d+) Club")[,2],
       gender = str_extract(Gender, "\\w+"),
@@ -54,3 +54,4 @@ if (!dir.exists(clean_path)) {
   
 # Write full dataset to gzipped CSV
 write_csv(clean_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
+
