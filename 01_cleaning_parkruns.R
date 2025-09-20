@@ -34,7 +34,7 @@ clean_data <- map_dfr(files, function(file) {
       age_grade = str_extract(`Age Group`, "\\d{2}\\.\\d{2}"),
       position = Position,
       club = Club,
-      time = str_extract(Time, "\\d{2}:\\d{2}")
+      time = str_extract(Time, "^(\\d{1}:)*\\d{2}:\\d{2}")
     )
   
   parkrun_data <- parkrun_data |> select(!c(Position, parkrunner, Gender, `Age Group`, Club, Time))
