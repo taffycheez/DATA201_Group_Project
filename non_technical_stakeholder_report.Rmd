@@ -69,17 +69,42 @@ Finding: [maybe find the park name that elite runners appear most]
 Evidence: 
 ```{r}
 # Number of elite runner visits (age grade > 70) for each location
-clean_data |>
+elite_visits <- clean_data |>
   filter(age_grade > 70) |>
   group_by(location) |>
   summarise(n())
 
+elite_visits |> ggplot(aes(x=location, y=`n()`)) + geom_bar(stat="identity")
+
+# Number of distinct elite runners (AVERAGE age grade > 70) for each location
+elite_sizes <- clean_data |> 
+  group_by(id) |>
+  filter(mean(age_grade, na.rm=TRUE)>70) |>
+  ungroup() |>
+  distinct(id, .keep_all=TRUE) |>
+  group_by(location) |>
+  summarise(n())
+
+elite_sizes |> ggplot(aes(x=location, y=`n()`)) + geom_bar(stat="identity")
+
+# Proportion of distinct elite runners (age grade > 70) for each location
+sizes <- clean_data |> 
+  distinct(id, .keep_all = TRUE) |> 
+  group_by(location) |>
+  summarise(n())
+
+proportions <- data.frame(elite_sizes$`n()` / sizes$`n()`) |>
+  rename(prop = elite_sizes..n....sizes..n...)
+
+proportions |> ggplot(aes(x=sizes$location, y=prop)) + geom_bar(stat="identity")
+
 # Density plot of age grades for each location
-clean_data |> group_by(location) |> ggplot(aes(x=as.numeric(age_grade), fill = factor(location))) + geom_density(alpha=0.5)
+clean_data |> group_by(location) |> ggplot(aes(x=age_grade, fill = factor(location))) + geom_density(alpha=0.5)
 
 # Histogram of age grades for each location
-clean_data |> group_by(location) |> ggplot(aes(x=as.numeric(age_grade), fill = factor(location))) + geom_histogram(alpha=0.5, bins=50)
+clean_data |> group_by(location) |> ggplot(aes(x=age_grade, fill = factor(location))) + geom_histogram(alpha=0.5, bins=50)
 ```
+Hagley and Scarborough appear to have the highest proportion of elite runners. As the largest parkrun site, Hagley has the highest number of elite runners. Halswell Quarry has only one elite runner. 
 
 # 5.How many runners are consistent and is consistency different across locations ?
 Finding: [percentage of number of consistent runners in the Q4 park(s)]
