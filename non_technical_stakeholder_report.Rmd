@@ -6,7 +6,6 @@ date: "`r Sys.Date()`"
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-source("03_remove_data.R")
 ```
 # Summary
 This report analyzes 11 weeks of Parkrun data from seven Ōtautahi locations: Broadpark, Hagley, Foster, Pegasus, Riverlution, Scarborough, and Halswell Quarry in order to figure out where Puma can most effectively strengthen its marketing strategy. The analysis explores runner behavior, focusing on consistency and movement between sites from which highlight patterns of runners and location overlap. These insights identify unveiling opportunities for Puma to engage with both loyal and new runners, guiding decisions for brand visibility and growth.
@@ -16,10 +15,46 @@ summary(df_count_comp)
 head(df_count_comp)
 ```
 # 1. Which Parkrun provides the best marketing opportunity with the largest number of people ?
+If each NA name considered as unique:         
+location   id
+1      broadpark  686
+2         foster  850
+3         hagley 3242
+4 halswellquarry  500
+5        pegasus  582
+6    riverlution 1328
+7    scarborough 1041
+
+If 32% of NA names considered as unique: 
+        location   id
+1      broadpark  639
+2         foster  811
+3         hagley 2692
+4 halswellquarry  476
+5        pegasus  562
+6    riverlution 1230
+7    scarborough  906
+
+If all NA names removed:
+        location   id
+1      broadpark  626
+2         foster  782
+3         hagley 2444
+4 halswellquarry  464
+5        pegasus  554
+6    riverlution 1179
+7    scarborough  843
+```{r}
+aggregate(id~location, clean_data, function(x) length(unique(x))) |> 
+  ggplot(aes(x=location, y=id)) +
+  geom_bar(stat="ident")
+
+```
 Finding: [name the park that sees the most runners turnout weekly]
 Evidence: [maybe add a contribution plot between different sites]
 
 # 2.Do new people come each week or is it always the same people ?
+
 Finding:
 Evidence:
 Recommendation: [maybe add a short conclusion here]
@@ -32,6 +67,44 @@ Recommendation: [answer the question "Does this mean if you advertise at fewer p
 # 4.Where should they focus their efforts if the target is elite runners?
 Finding: [maybe find the park name that elite runners appear most]
 Evidence: 
+```{r}
+# Number of elite runner visits (age grade > 70) for each location
+elite_visits <- clean_data |>
+  filter(age_grade > 70) |>
+  group_by(location) |>
+  summarise(n())
+
+elite_visits |> ggplot(aes(x=location, y=`n()`)) + geom_bar(stat="identity")
+
+# Number of distinct elite runners (AVERAGE age grade > 70) for each location
+elite_sizes <- clean_data |> 
+  group_by(id) |>
+  filter(mean(age_grade, na.rm=TRUE)>70) |>
+  ungroup() |>
+  distinct(id, .keep_all=TRUE) |>
+  group_by(location) |>
+  summarise(n())
+
+elite_sizes |> ggplot(aes(x=location, y=`n()`)) + geom_bar(stat="identity")
+
+# Proportion of distinct elite runners (age grade > 70) for each location
+sizes <- clean_data |> 
+  distinct(id, .keep_all = TRUE) |> 
+  group_by(location) |>
+  summarise(n())
+
+proportions <- data.frame(elite_sizes$`n()` / sizes$`n()`) |>
+  rename(prop = elite_sizes..n....sizes..n...)
+
+proportions |> ggplot(aes(x=sizes$location, y=prop)) + geom_bar(stat="identity")
+
+# Density plot of age grades for each location
+clean_data |> group_by(location) |> ggplot(aes(x=age_grade, fill = factor(location))) + geom_density(alpha=0.5)
+
+# Histogram of age grades for each location
+clean_data |> group_by(location) |> ggplot(aes(x=age_grade, fill = factor(location))) + geom_histogram(alpha=0.5, bins=50)
+```
+Hagley and Scarborough appear to have the highest proportion of elite runners. As the largest parkrun site, Hagley has the highest number of elite runners. Halswell Quarry has only one elite runner. 
 
 # 5.How many runners are consistent and is consistency different across locations ?
 Finding: [percentage of number of consistent runners in the Q4 park(s)]
