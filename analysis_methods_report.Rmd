@@ -78,7 +78,7 @@ parkrun_data <- parkrun_data |>
 
 ## ID and Anonymisation
 
-Variables which were expected to be the same for one person were name and gender. Age bracket and age group could also be the same, but as the dataset extends across multiple years, they could also change. num_parkruns was added as a distinguishing variable, as it appeared to effectively distinguish people with the same name but different age brackets or average times. Using only first name and last name resulted in 5016 observations; adding num_parkruns resulted in 5046. Adding gender did not result in additional unique observations.
+Variables which were expected to be the same for one person were name and gender. Age bracket and age group could also be the same, but as the dataset extends across 11 weeks, they could also change. num_parkruns was added as a distinguishing variable, as it appeared to effectively distinguish people with the same name but different age brackets or average times. Using only first name and last name resulted in 5016 observations; adding num_parkruns resulted in 5046. Adding gender did not result in additional unique observations.
 
 ```{r unique_counts}
 # Code used to count the number of unique observations of a combination of variables - here, for distinct first and last name
