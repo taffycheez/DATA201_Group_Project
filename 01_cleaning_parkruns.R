@@ -28,11 +28,11 @@ clean_data <- map_dfr(files, function(file) {
       milestone_club = str_match(parkrunner, "Member of the (\\d+) Club")[, 2],
       volunteer_club = str_match(parkrunner, "Member of the Volunteer (\\d+) Club")[,2],
       gender = str_extract(Gender, "\\w+"),
-      gender_pos = str_extract(Gender, "\\d+"),
+      gender_pos = str_extract(Gender, "\\d+") |> as.integer(),
       age_group = str_extract(`Age Group`, "[A-Z]{2}"),
       age_bracket = str_extract(`Age Group`, "\\d{2}-\\d{2}|\\d{2}"),
       age_grade = str_extract(`Age Group`, "\\d{2}\\.\\d{2}"),
-      position = Position,
+      position = Position |> as.integer(),
       club = Club,
       time = str_extract(Time, "^(\\d{1}:)*\\d{2}:\\d{2}")
     )
