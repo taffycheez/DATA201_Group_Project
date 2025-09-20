@@ -40,13 +40,6 @@ clean_data <- map_dfr(files, function(file) {
   parkrun_data <- parkrun_data |> select(!c(Position, parkrunner, Gender, `Age Group`, Club, Time))
 })
 
-# Anonymise data
-clean_data <- clean_data |> 
-  group_by(name, num_parkruns) |>
-  mutate(id = cur_group_id()) |>
-  ungroup() |>
-  select(id, !name)
-
 # Create output directory if doesn't exist
 if (!dir.exists(clean_path)) {
   dir.create(clean_path, recursive = TRUE)
@@ -54,4 +47,5 @@ if (!dir.exists(clean_path)) {
   
 # Write full dataset to gzipped CSV
 write_csv(clean_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
+
 
