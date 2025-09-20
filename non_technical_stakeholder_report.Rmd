@@ -67,6 +67,19 @@ Recommendation: [answer the question "Does this mean if you advertise at fewer p
 # 4.Where should they focus their efforts if the target is elite runners?
 Finding: [maybe find the park name that elite runners appear most]
 Evidence: 
+```{r}
+# Number of elite runner visits (age grade > 70) for each location
+clean_data |>
+  filter(age_grade > 70) |>
+  group_by(location) |>
+  summarise(n())
+
+# Density plot of age grades for each location
+clean_data |> group_by(location) |> ggplot(aes(x=as.numeric(age_grade), fill = factor(location))) + geom_density(alpha=0.5)
+
+# Histogram of age grades for each location
+clean_data |> group_by(location) |> ggplot(aes(x=as.numeric(age_grade), fill = factor(location))) + geom_histogram(alpha=0.5, bins=50)
+```
 
 # 5.How many runners are consistent and is consistency different across locations ?
 Finding: [percentage of number of consistent runners in the Q4 park(s)]
