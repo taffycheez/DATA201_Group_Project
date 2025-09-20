@@ -44,7 +44,7 @@ The `position` variable shows the participants race position within that race, w
 
 ### Overall Interpretation
 
-![Screenshot of the first entry in the 'broadpark_results_142' file.](images/clipboard-1992608244.png)
+![Screenshot of the first entry in the 'broadpark_results_142' file.](Screenshot%202025-09-20%20114008.png)
 
 The above entry shows that in the 142nd week of parkruns in the Broadpark area, a female with 51 parkruns was 1st in the parkrun for that week, both overall and amongst females. She is a member of the milestone club for 50 parkruns, and in the Senior Women age group and the 20-24 age bracket, and her age grading for that run was 74.00%. Her time was 20:00 and her personal best was 19:20. For anonymity, the name has been removed.
 
