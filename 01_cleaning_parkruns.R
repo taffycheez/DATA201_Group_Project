@@ -31,7 +31,7 @@ clean_data <- map_dfr(files, function(file) {
       gender_pos = str_extract(Gender, "\\d+") |> as.integer(),
       age_group = str_extract(`Age Group`, "[A-Z]{2}"),
       age_bracket = str_extract(`Age Group`, "\\d{2}-\\d{2}|\\d{2}"),
-      age_grade = str_extract(`Age Group`, "\\d{2}\\.\\d{2}"),
+      age_grade = str_extract(`Age Group`, "\\d{2}\\.\\d{2}") |> as.numeric(),
       position = Position |> as.integer(),
       club = Club,
       time = str_extract(Time, "^(\\d{1}:)*\\d{2}:\\d{2}")
