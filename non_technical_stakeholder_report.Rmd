@@ -58,6 +58,73 @@ Evidence: [maybe add a contribution plot between different sites]
 Finding:
 Evidence:
 Recommendation: [maybe add a short conclusion here]
+```{r}
+# Load required libraries and data (choose what data you want to put in [parkrun_clean.csv])
+library(dplyr)
+library(tidyr)
+parkrun_data <- read.csv(file.choose())
+
+# Clean the data - remove rows with missing names
+clean_data <- parkrun_data %>%
+  filter(!is.na(name) & name != "NA")
+
+# Get unique locations
+locations <- unique(clean_data$location)
+
+# Create empty dataframe to store results
+results_df <- data.frame()
+
+# Process each location
+for(loc in locations) {
+  location_data <- clean_data %>% filter(location == loc)
+  
+  # Get unique weeks for this location
+  location_weeks <- sort(unique(location_data$week))
+  
+  # For each week, calculate statistics
+  for(w in 1:11) {
+    if(w <= length(location_weeks)) {
+      current_week <- location_weeks[w]
+      
+      # Get participants for current week
+      current_week_participants <- location_data %>%
+        filter(week == current_week) %>%
+        distinct(name) %>%
+        pull(name)
+      
+      total_participants <- length(current_week_participants)
+      
+      # Get participants from previous weeks
+      previous_weeks_participants <- location_data %>%
+        filter(week %in% location_weeks[1:(w-1)]) %>%
+        distinct(name) %>%
+        pull(name)
+      
+        # Calculate new and returning participants
+        new_participants <- sum(!current_week_participants %in% previous_weeks_participants)
+        returning_participants <- total_participants - new_participants
+      
+      # Calculate ratio
+      ratio <- ifelse(returning_participants > 0, 
+                     round(new_participants/returning_participants, 2), 
+                     NA)
+      
+      # Add to results
+      results_df <- rbind(results_df, data.frame(
+        location = loc,
+        week = w,
+        total_participants = total_participants,
+        new_participants = new_participants,
+        returning_participants = returning_participants,
+        ratio_new_returning = ratio
+      ))
+    }
+  }
+}
+
+# Save the data frame to a csv file
+# write.csv(results_df, "parkrun_participation_analysis.csv", row.names = FALSE)
+```
 
 # 3.Do people move between Parkruns ?
 Finding: 
