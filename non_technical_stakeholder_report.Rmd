@@ -6,13 +6,14 @@ date: "`r Sys.Date()`"
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+source("03_remove_data.R")
 ```
 # Summary
 This report analyzes 11 weeks of Parkrun data from seven Ōtautahi locations: Broadpark, Hagley, Foster, Pegasus, Riverlution, Scarborough, and Halswell Quarry in order to figure out where Puma can most effectively strengthen its marketing strategy. The analysis explores runner behavior, focusing on consistency and movement between sites from which highlight patterns of runners and location overlap. These insights identify unveiling opportunities for Puma to engage with both loyal and new runners, guiding decisions for brand visibility and growth.
 
 ```{r, include=TRUE}
-summary(df_count_comp)
-head(df_count_comp)
+summary(parkrun_df_removed)
+head(parkrun_df_removed)
 ```
 # 1. Which Parkrun provides the best marketing opportunity with the largest number of people ?
 If each NA name considered as unique:         

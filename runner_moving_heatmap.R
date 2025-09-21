@@ -3,7 +3,7 @@ library(tidyr)
 library(ggplot2)
 
 # Construct dataframe showing the number of runners moving across Parkruns
-flows <- clean_data %>%
+flows <- clean_data_anonymise %>%
   arrange(id, week) %>%
   mutate(next_location = lead(location)) %>%
   ungroup() %>%
