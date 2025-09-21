@@ -12,7 +12,7 @@ flows <- clean_data_anonymise %>%
 
 # Add a column showing the proportion of runners moving to each next parkrun
 flows_normalized <- flows %>%
-  group_by(next_location) %>%    # group by next parkrun
+  group_by(location) %>%    # group by next parkrun
   mutate(prop = n / sum(n)) %>%  # Calculate proportion of runners coming from each origin relative to total runners at that destination
   ungroup()
 
