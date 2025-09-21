@@ -1,25 +1,25 @@
-# library(digest)
-# source("01_cleaning_parkruns.R")
+library(digest)
+source("01_cleaning_parkruns.R")
 
 # Generates a unique integer for each name
-# hash_name <- function(full_name) {
-#   hash <- digest(full_name, algo = "sha1")
-#   return(hash)
-# }
+hash_name <- function(full_name) {
+  hash <- digest(full_name, algo = "sha1")
+  return(hash)
+}
 
 # Create a new column that contains a unique hash for each person
 # If both names are NA, id will be NA
 # Remove the names columns after
-# parkrun_df <- clean_data %>%
-#   rowwise() %>%
-#   mutate(id = ifelse
-#     (is.na(name),
-#      NA,
-#      hash_name(paste(name, age_group, age_bracket))
-#      )
-#   ) %>%
-#   ungroup() %>%
-#   select(-c(name))
+parkrun_df <- clean_data %>%
+  rowwise() %>%
+  mutate(id = ifelse
+    (is.na(name),
+     NA,
+     hash_name(paste(name, age_group, age_bracket))
+     )
+  ) %>%
+  ungroup() %>%
+  select(-c(name))
 
 # Anonymise data by grouping by id and name (all NA values assigned the same id)
 clean_data <- clean_data |> 
