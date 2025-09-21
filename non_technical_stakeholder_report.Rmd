@@ -122,6 +122,9 @@ for(loc in locations) {
   }
 }
 
+# View data frame
+print(results_df)
+
 # Save the data frame to a csv file
 # write.csv(results_df, "parkrun_participation_analysis.csv", row.names = FALSE)
 
