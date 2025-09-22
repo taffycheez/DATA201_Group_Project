@@ -1,5 +1,5 @@
 library(ggplot2)
-source("03_remove_data.R")
+source("RScripts/03_remove_data.R")
 
 
 # Get count of missing observations in full data set
