@@ -1,41 +1,52 @@
 library(ggplot2)
-source("03_remove_data")
+source("03_remove_data.R")
 
-# Graph the proportion of data that is "missing" across locations
-missing_values <- clean_data %>%
-  filter(is.na(name))
 
-missing_prop <- clean_data %>%
+# Get count of missing observations in full data set
+missing_values_count <- missing_rm_data %>%
+  count(location, name = "count")
+
+
+# Calculate proportion of missing observations form each location
+missing_prop <- clean_data_anonymise_missing %>%
   count(location, name = "total_count") %>%
-  left_join(missing_values %>% count(location, name = "count"),
-            by="location"
+  left_join(missing_values_count, by="location"
   ) %>%
   mutate(proportion = count/total_count)
+missing_prop
 
+
+# Plot proportion of missing values
 ggplot(missing_prop, aes(x=location, y=proportion)) +
   geom_col() + 
   ylim(0,0.25)
 
 
-# Perform a chi-sqared test to determine if the proportion of data that is missing
-# across locations is significantly different between locations
-missing_df = clean_data %>%
-  mutate(is_missing = is.na(id)) %>%
+# Create teable to perform chi-squared test to see if missingness is independent 
+# of location
+missing_df = clean_data_anonymise %>%
+  mutate(is_missing = is.na(gender)) %>%
   select(location, is_missing)
 
-chi_table <- table(missing_df$location, missing_df$is_missing)
 
-chisq.test(chi_table)
+chi_table <- table(missing_df$location, missing_df$is_missing)
+chi_table
+chi_result <- chisq.test(chi_table)
+chi_result
+chi_result$p.value
+# p < 0.05, what to do??
 
 
 # Give count and difference of observations before and after removal of missing values 
 # for each park run event
-df_count_comp <- clean_data %>%
+df_count_comp <- clean_data_anonymise %>%
   group_by(location, week) %>%
   summarise(
     total_count = n(),
-    non_missing_count = sum(!is.na(gender)),
+    non_missing_count = sum(!is.na(id)),
     diff = total_count - non_missing_count,
     .groups = "drop"
-  ) %>%
-  mutate(prop = diff/total_count)
+  )
+
+
+# Still don't know what to do with partial missing data

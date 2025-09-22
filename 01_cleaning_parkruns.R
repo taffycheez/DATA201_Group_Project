@@ -3,14 +3,18 @@
 #' This script uses tidyverse to combine many files containing parkrun data into
 #' one gzipped csv file. 
 
+
 library(tidyverse)
+
 
 # Define input and output directories
 unclean_path <- "data/unclean_data/"
 clean_path <- "data/clean_data/"
 
+
 # List all files to be processed
 files <- list.files(unclean_path)
+
 
 # Process each file and combine into a single data frame
 clean_data <- map_dfr(files, function(file) {
@@ -40,12 +44,12 @@ clean_data <- map_dfr(files, function(file) {
   parkrun_data <- parkrun_data |> select(!c(Position, parkrunner, Gender, `Age Group`, Club, Time))
 })
 
+
 # Create output directory if doesn't exist
 if (!dir.exists(clean_path)) {
   dir.create(clean_path, recursive = TRUE)
 }
-  
+
+
 # Write full dataset to gzipped CSV
 write_csv(clean_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
-
-
