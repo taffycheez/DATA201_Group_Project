@@ -41,15 +41,27 @@ clean_data <- map_dfr(files, function(file) {
       time = str_extract(Time, "^(\\d{1}:)*\\d{2}:\\d{2}")
     )
   
-  parkrun_data <- parkrun_data |> select(!c(Position, parkrunner, Gender, `Age Group`, Club, Time))
+  parkrun_data <- parkrun_data |> 
+    select(!c(Position, parkrunner, Gender, `Age Group`, Club, Time))
 })
 
+# Normalising weeks to the range 1:11
+# Begin by mapping each week number for each location a number from 1-11
+week_mapping <- clean_data |> 
+  distinct(location, week) |> 
+  group_by(location) |>
+  mutate(week_mapped = row_number(week)) |>
+  ungroup()
+
+# Transfer the mapping to the data
+clean_data <- clean_data |> 
+  left_join(week_mapping, by = c("location", "week")) |>
+  mutate(week = week_mapped)
 
 # Create output directory if doesn't exist
 if (!dir.exists(clean_path)) {
   dir.create(clean_path, recursive = TRUE)
 }
-
 
 # Write full dataset to gzipped CSV
 write_csv(clean_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
