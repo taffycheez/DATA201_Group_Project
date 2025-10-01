@@ -1,15 +1,3 @@
----
-title: "02_Question"
-output:
-  pdf_document: default
-  html_document: default
----
-
-# 2.Do new people come each week or is it always the same people ?
-Finding:
-Evidence:
-Recommendation: [maybe add a short conclusion here]
-```{r}
 library(ggplot2)
 library(dplyr)
 library(tidyr)
@@ -47,12 +35,12 @@ for (loc in locations) {
     total_participants <- length(week_participants)
     
     # look at previous weeks to find returning particpants
-      previous_participants <- unique(loc_data$id[loc_data$normalized_week < norm_week])
-      
-      # categorize participants
-      new_participants <- sum(!week_participants %in% previous_participants)
-      returning_participants <- total_participants - new_participants
-
+    previous_participants <- unique(loc_data$id[loc_data$normalized_week < norm_week])
+    
+    # categorize participants
+    new_participants <- sum(!week_participants %in% previous_participants)
+    returning_participants <- total_participants - new_participants
+    
     # put to result to dataframe
     result_df <- rbind(result_df, data.frame(
       location = loc,
@@ -97,6 +85,3 @@ ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = pa
     values = c("New Participants" = "solid", "Returning Participants" = "dashed")
   ) +
   theme_minimal()
-
-
-```

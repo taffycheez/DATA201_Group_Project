@@ -1,6 +1,13 @@
 library(ggplot2)
-source("03_remove_data.R")
+source("r_scripts/03_remove_data.R")
 
+
+unique_ppl <- missing_rm_data %>%
+  count(id)
+
+hist(unique_ppl$n,
+     main = "Distribution of ID occurances from missing_rm data set",
+     xlab = "Number of ID occurances")
 
 # Get count of missing observations in full data set
 missing_values_count <- missing_rm_data %>%
