@@ -4,7 +4,7 @@ library(geosphere)
 library(osrm)
 #install.packages('osrm')
 
-# Funtion to convert estimate travel time
+# Function to convert estimate travel time
 convert_time <- function(mins){
   if (mins >= 60) {
     hours <- floor(mins / 60)
