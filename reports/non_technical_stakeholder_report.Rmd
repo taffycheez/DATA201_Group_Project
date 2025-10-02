@@ -11,9 +11,15 @@ editor_options:
 ---
 
 ```{r setup, include=FALSE}
+<<<<<<< HEAD:non_technical_stakeholder_report.Rmd
 knitr::opts_chunk$set(echo=FALSE, results='hide', fig.keep='all', out.width = "70%", fig.align = "center")
 source("03_remove_data.R")
 source("runner_moving_heatmap.R")
+=======
+knitr::opts_chunk$set(echo = TRUE)
+source("r_scripts/03_remove_data.R")
+source("r_scripts/runner_moving_heatmap.R")
+>>>>>>> c437502ad821cc7c6c1f1a827474aaf27ee06041:reports/non_technical_stakeholder_report.Rmd
 ```
 
 # Introduction
