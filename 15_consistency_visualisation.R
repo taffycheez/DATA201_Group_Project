@@ -94,9 +94,8 @@ plot_location_prop
 
 
 # Get the total number of participants by their recurrence
-recurrence_total_df <- recurrence_df %>%
-  group_by(n) %>%
-  summarise(recurrence = sum(recurrence))
+recurrence_total_df <- missing_rm_data %>%
+  count(id)
 
 
 # Plot the total number of participants by their recurrence
