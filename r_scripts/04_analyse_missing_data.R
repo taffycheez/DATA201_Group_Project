@@ -6,16 +6,19 @@ unique_ppl <- missing_rm_data %>%
   count(id)
 
 hist(unique_ppl$n,
-     main = "Distribution of ID occurances from missing_rm data set",
-     xlab = "Number of ID occurances")
+     main = "Distribution of ID occurences in non-missing data",
+     xlab = "Number of ID occurences")
+
+# Get rows in which all but position, location, and week are missing
+missing_data <- clean_data |>
+  filter(is.na(gender))
 
 # Get count of missing observations in full data set
-missing_values_count <- missing_rm_data %>%
+missing_values_count <- missing_data %>%
   count(location, name = "count")
 
-
 # Calculate proportion of missing observations form each location
-missing_prop <- clean_data_anonymise_missing %>%
+missing_prop <- clean_data %>%
   count(location, name = "total_count") %>%
   left_join(missing_values_count, by="location"
   ) %>%
@@ -24,9 +27,8 @@ missing_prop
 
 
 # Plot proportion of missing values
-ggplot(missing_prop, aes(x=location, y=proportion)) +
-  geom_col() + 
-  ylim(0,0.25)
+ggplot(data=missing_prop, aes(x=location, y=proportion)) +
+  geom_bar(stat="identity")
 
 
 # Create teable to perform chi-squared test to see if missingness is independent 
@@ -50,10 +52,29 @@ df_count_comp <- clean_data_anonymise %>%
   group_by(location, week) %>%
   summarise(
     total_count = n(),
-    non_missing_count = sum(!is.na(id)),
+    non_missing_count = sum(!is.na(gender)),
     diff = total_count - non_missing_count,
     .groups = "drop"
   )
 
+# Plot NA values by week
+missing_values_count_week <- missing_data |>
+  count(week_mapped, name="count")
+missing_prop_week <- clean_data %>%
+  count(week_mapped, name = "total_count") %>%
+  left_join(missing_values_count_week, by="week_mapped"
+  ) %>%
+  mutate(proportion = count/total_count)
+ggplot(data=missing_prop_week, aes(x=week_mapped, y=proportion)) +
+  geom_bar(stat="identity")
 
-# Still don't know what to do with partial missing data
+# Get proportion of unique values amongst non-missing data for each location
+unique_prop_by_location <- missing_rm_data |>
+  group_by(location) |>
+  summarise(total_rows = n(),
+            unique_ids = n_distinct(id),
+            proportion = unique_ids/total_rows)
+
+# Plot proportion of unique values for each location
+ggplot(data=unique_prop_by_location, aes(x=location, y=proportion)) +
+  geom_bar(stat="identity")
