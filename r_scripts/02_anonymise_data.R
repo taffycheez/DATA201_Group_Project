@@ -1,4 +1,4 @@
-source("r_scripts/01_cleaning_parkruns.R")
+source(here('r_scripts', '01_cleaning_parkruns.R'))
 
 
 # Anonymise data by grouping by id and name (all NA values assigned the same id)

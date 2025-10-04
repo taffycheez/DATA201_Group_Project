@@ -11,15 +11,9 @@ editor_options:
 ---
 
 ```{r setup, include=FALSE}
-<<<<<<< HEAD:non_technical_stakeholder_report.Rmd
 knitr::opts_chunk$set(echo=FALSE, results='hide', fig.keep='all', out.width = "70%", fig.align = "center")
-source("03_remove_data.R")
-source("runner_moving_heatmap.R")
-=======
-knitr::opts_chunk$set(echo = TRUE)
-source("r_scripts/03_remove_data.R")
-source("r_scripts/runner_moving_heatmap.R")
->>>>>>> c437502ad821cc7c6c1f1a827474aaf27ee06041:reports/non_technical_stakeholder_report.Rmd
+source(here('r_scripts', '03_remove_data.R'))
+
 ```
 
 # Introduction
@@ -272,8 +266,13 @@ plot_reccurence_group
 ```
 For this analysis we will have two types of graphs to visualize the number of consistent runners, one will show the number or recurrences (number of times a person participated) and the other will group recurrences into 3 distinct levels: 1 recurrence, 2 to 5 recurrences, and 6 or more recurrences. The first type is to show the overall distribution 
 
-From the first two plots, it shows that the majority of participants from each location did not return over the next 11 weeks. On every location, at least 50% of participants didn't return within 11 weeks, at least 25% returned between 2 to 5 times and between 5%-15% returned 6 or more times. Parkrun locations that have a high proportion of participants only going once are Halswell quarry, and Riverlution with around 70% of participants only participating once. However, Parkrun locations such as Foster and Pegasus have a higher proportion of returning runners with Foster having 35% of participants returning 2 to 5 times and 13% returning 6 or more times, and Pegasus having 34% returning 2 to 5 times and 15% returning 6 or more times.
+From the first two graphs, it shows that the majority of participants from each location did not return over the next 11 weeks. On every location, at least 50% of participants didn't return within 11 weeks, at least 25% returned between 2 to 5 times and between 5%-15% returned 6 or more times. Parkrun locations that have a high proportion of participants only going once are Halswell quarry, and Riverlution with around 70% of participants only participating once. However, Parkrun locations such as Foster and Pegasus have a higher proportion of returning runners with Foster having 35% of participants returning 2 to 5 times and 13% returning 6 or more times, and Pegasus having 34% returning 2 to 5 times and 15% returning 6 or more times.
 
+The third and fourth graphs show that the majority of participants from the given data only appeared once.
+
+This does mean that some locations have more consistent runners while other locations have more one off runners.
+
+In conclusion, different locations have different amounts of consistent runners, particularly ___ while the ____ parkruns have more one off runners
 
 
 Evidence:[maybe plot a bar char for the

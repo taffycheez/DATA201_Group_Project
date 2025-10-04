@@ -1,4 +1,4 @@
-source("r_scripts/03_remove_data.R")
+source(here('r_scripts','03_remove_data.R'))
 library(ggplot2)
 
 
@@ -95,11 +95,12 @@ plot_location_prop
 
 # Get the total number of participants by their recurrence
 recurrence_total_df <- missing_rm_data %>%
-  count(id)
+  count(id, name='recurrence_count') %>%
+  count(recurrence_count)
 
 
 # Plot the total number of participants by their recurrence
-plot_recurrence_total <- ggplot(data = recurrence_total_df, aes(x=reorder(factor(n), -recurrence), y=recurrence)) + 
+plot_recurrence_total <- ggplot(data = recurrence_total_df, aes(x=recurrence_count, y=n)) + 
   geom_col(fill = "steelblue") + 
   theme_bw() + 
   labs(

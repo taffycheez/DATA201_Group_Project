@@ -1,5 +1,5 @@
 library(ggplot2)
-source("r_scripts/03_remove_data.R")
+source(here('r_scripts','03_remove_data.R'))
 
 
 unique_ppl <- missing_rm_data %>%

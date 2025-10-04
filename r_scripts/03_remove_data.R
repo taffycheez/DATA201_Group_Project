@@ -1,4 +1,4 @@
-source("r_scripts/02_anonymise_data.R")
+source(here('r_scripts', '02_anonymise_data.R'))
 
 
 # Remove observations that are missing almost every value (MCAR)
