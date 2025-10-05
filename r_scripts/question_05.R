@@ -66,6 +66,7 @@ plot_reccurence_group <- ggplot(recurrence_group_df, aes(x=group, y=group_prop, 
 plot_reccurence_group
 
 
+# Create dataframe that has number of runners for each n recurrence
 # For each location over 11 weeks, get the total number of runners 
 # and the number of runners that attended more than once.
 recurrence_count_df <- missing_rm_data %>%
@@ -74,7 +75,7 @@ recurrence_count_df <- missing_rm_data %>%
   group_by(location) %>%
   summarise(
     n_total = n(),
-    n_consistent = sum(n > 5),
+    n_consistent = sum(n >= 4),
     n_not_consistent = n_total - n_consistent,
     consistent_percent = round((n_consistent/n_total), digits = 5)
   )
@@ -83,10 +84,10 @@ recurrence_count_df <- missing_rm_data %>%
 # Graph to display proportions of consistency across locations
 plot_location_prop <- ggplot(data = recurrence_count_df, aes(x=reorder(location,-consistent_percent), y=consistent_percent)) + 
   geom_col(width = 0.5, fill = 'steelblue') + 
-  scale_y_continuous(limits = c(0,0.25)) + 
+  scale_y_continuous(limits = c(0,0.30)) + 
   labs(x='Location',
        y='Proportion of consistent participants',
-       subtitle='Where consistency is running more than 5 times') + 
+       subtitle='Where consistency is running 4 or more times') + 
   ggtitle('Proportion of consistent runners\n across locations') + 
   theme_minimal() + 
   theme(plot.title = element_text(hjust = 0.5, face = 'bold', size = 20))
@@ -100,13 +101,13 @@ recurrence_total_df <- missing_rm_data %>%
 
 
 # Plot the total number of participants by their recurrence
-plot_recurrence_total <- ggplot(data = recurrence_total_df, aes(x=recurrence_count, y=n)) + 
+plot_recurrence_total <- ggplot(data = recurrence_total_df, aes(x=as.factor(recurrence_count), y=n)) + 
   geom_col(fill = "steelblue") + 
   theme_bw() + 
   labs(
     x = "Number of recurrences",
     y = "Frequency of participants",
-    title = "Number of participants by their recurrence"
+    title = "Number of participants by their recurrence\n across all parkruns"
   ) + 
   theme(
     plot.title = element_text(hjust = 0.5, face = 'bold', size = 20)
@@ -114,14 +115,18 @@ plot_recurrence_total <- ggplot(data = recurrence_total_df, aes(x=recurrence_cou
 plot_recurrence_total
 
 
-# Group the number of recurrences 
-recurrence_total_grouped_df <- recurrence_group_df %>%
+# From the recurrence total df, seperate recurrence counts into groups
+recurrence_total_grouped_df <- recurrence_total_df %>%
+  mutate(group = case_when(
+    recurrence_count > 5 ~ "C",
+    recurrence_count > 1 ~ "B",
+    recurrence_count == 1 ~ "A"
+  )) %>%
   group_by(group) %>%
-  summarise(group_total = sum(num_group)) %>%
-  mutate(group_prop = group_total / sum(group_total))
+  summarise(num_group = sum(n))
 
 
-plot_recurrence_total_grouped <- ggplot(data = recurrence_total_grouped_df, aes(x=group, y=group_total, fill = group)) + 
+plot_recurrence_total_grouped <- ggplot(data = recurrence_total_grouped_df, aes(x=group, y=num_group, fill = group)) + 
   geom_col() +
   theme_bw() + 
   theme(axis.title.x = element_blank(),
@@ -135,3 +140,4 @@ plot_recurrence_total_grouped <- ggplot(data = recurrence_total_grouped_df, aes(
     title = "Total number of recurring participants\n by group"
   )
 plot_recurrence_total_grouped
+

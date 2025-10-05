@@ -8,8 +8,8 @@ library(tidyverse)
 
 
 # Define input and output directories
-unclean_path <- "data/unclean_data/"
-clean_path <- "data/clean_data/"
+unclean_path <- here('data', 'unclean_data')
+clean_path <- here('data', 'clean_data')
 
 
 # List all files to be processed
@@ -65,3 +65,4 @@ if (!dir.exists(clean_path)) {
 
 # Write full dataset to gzipped CSV
 write_csv(clean_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
+
