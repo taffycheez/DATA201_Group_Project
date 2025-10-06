@@ -60,7 +60,7 @@ Evidence: [maybe add a contribution plot between different sites]
 
 Finding: Evidence: Recommendation: [maybe add a short conclusion here]
 
-```{r, question_2, eval=FALSE}
+```{r, question_2}
 # Load required libraries and data (choose what data you want to put in [parkrun_clean.csv])
 library(dplyr)
 library(tidyr)
@@ -288,6 +288,8 @@ In conclusion, different locations have different amounts of consistent runners,
 
 # 6.Does the distance between Parkrun locations predict the amount of mixing of people between those locations ?
 ```{r}
+source(here('r_scripts', 'Question_06.R'))
+heat_map
 parkrun_map
 ```
 
