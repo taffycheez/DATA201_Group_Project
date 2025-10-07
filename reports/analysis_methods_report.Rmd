@@ -25,7 +25,7 @@ The input data consists of multiple CSV files located in the `data/unclean_data/
 `Age Group` is split into `age_group`, `age_bracket` and `age_grading`. `age_group` shows the abbreviated category a participant belongs to (J = Junior, S = Senior, V = Veteran, M = Male, F = Female); `age_bracket` shows which age interval a participant belongs to (e.g. 20-24). If the age_bracket is 10, the participant is 10 years old or younger. `age_grading` is a measure of athletic performance of the participant compared to the best performance of a parkrun for that age bracket, given as a percentage; the method of calculations is loosely based on the tables produced by World Masters Athletics (WMA), shown below (parkrun Support, 2024).
 
 |  |  |
-|------------------------------------|------------------------------------|
+|----|----|
 | **Age graded Percentage** | **Guidelines as stated by the WMA** |
 | Above 100% | Usually, at least, a record setting performance for that age and distance |
 | 100% | Approximate world record level |
@@ -122,9 +122,9 @@ When conducting analysis on the number of consistent parkrun runners, we've cons
 
 The dataset used for this analysis was with the missing data removed (missing_rm_df). This is because we assume that the participants with missing data will have the same proportion of consistency as the participants with complete data. While this may reduce statistical power due to a smaller sample size, the current method of anonymising data doesn't accurately allow the stated assumption to necessarily hold true so analysis will be significantly easier with missing data removed.
 
-To find the number of consistent runners within location, the data set is grouped by location and id, the number of rows per group is the number of times a specific participant has ran in the given location. The resulting data frame will show how many times a participant participated for each parkrun location. This dataset is further simplfied by grouping by location and the number of times a participant ran (recurrence), and counting the number of rows. This results in a dataset which shows the number of `n` recurrences there are in each location. The proportion  
+To find the number of consistent runners within location, the data set is grouped by location and id, the number of rows per group is the number of times a specific participant has ran in the given location. The resulting data frame will show how many times a participant participated for each parkrun location. This dataset is further simplfied by grouping by location and the number of times a participant ran (recurrence), and counting the number of rows. This results in a dataset which shows the number of `n` recurrences there are in each location. The proportion
 
-## Limitations on Data
+## Limitations of Data
 
 ## Future improvements
 

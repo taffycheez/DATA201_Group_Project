@@ -5,7 +5,7 @@
 
 
 library(tidyverse)
-
+library(here)
 
 # Define input and output directories
 unclean_path <- here('data', 'unclean_data')
@@ -24,7 +24,7 @@ clean_data <- map_dfr(files, function(file) {
   # Extract and transform columns
   parkrun_data <- parkrun_data |>
     mutate(
-      location = str_extract(file, "^[^_]+"),
+      location = factor(str_extract(file, "^[^_]+")),
       week = str_extract(file, "\\d+") |> as.integer(),
       name = str_extract(parkrunner, "[A-Z][a-z]* [A-Z]+"),
       name = ifelse(name == "Unknown", NA, name),
