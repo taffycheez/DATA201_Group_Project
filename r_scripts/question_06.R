@@ -3,6 +3,7 @@ library(leaflet.extras)
 library(geosphere)
 library(osrm)
 #install.packages('osrm')
+source(here('r_scripts', '03_remove_data.R'))
 
 # Function to convert estimate travel time
 convert_time <- function(mins){
@@ -46,6 +47,7 @@ for (i in 1:(nrow(parkrun_loc))) {
     
     # Distance between each pair of parkrun travel by car
     dist_km <- route$distance
+    
     time_taken <- route$duration
     # Add route lines
     parkrun_map <- parkrun_map %>%
@@ -60,6 +62,36 @@ for (i in 1:(nrow(parkrun_loc))) {
       )
   }
 }
+
+
+pairwise_count <- function(loc_a, loc_b, parkrun_df=missing_rm_data) {
+  temp_df1 <- parkrun_df %>% filter(parkrun_df$location == loc_a) %>% count(id)
+  temp_df2 <- parkrun_df %>% filter(parkrun_df$location == loc_b) %>% count(id)
+  # Inner join the table so it gets the number of appearances of id for both locations
+  # By getting the minimum counts of appearances in both parkrun locations
+  # It effectively counts the number of times a participant appeared in both locations
+  id_intersect <- inner_join(temp_df1, temp_df2, by = 'id', suffix = c('_loc_a', '_loc_b')) %>%
+    mutate(min_count = pmin(n_loc_a, n_loc_b))
+  total_intersect = sum(id_intersect$min_count)
+  return(total_intersect)
+}
+
+
+
+
+location_pair = combn(tolower(levels(missing_rm_data$location)), 2) %>%
+  t() %>%
+  as.data.frame() %>%
+  rename(
+    location_a = V1,
+    location_b = V2
+  ) %>%
+  mutate(num_both_appear = mapply(pairwise_count,location_a, location_b))
+
+result <- pairwise_count('halswellquarry', 'broadpark')
+print(result)
+result = mapply(pairwise_count, location_pair$location_a, location_pair$location_b)
+
 
 # Add layer control to group the routes of a parkrun
 parkrun_map <- parkrun_map %>%
