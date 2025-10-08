@@ -77,8 +77,6 @@ pairwise_count <- function(loc_a, loc_b, parkrun_df=missing_rm_data) {
 }
 
 
-
-
 location_pair = combn(tolower(levels(missing_rm_data$location)), 2) %>%
   t() %>%
   as.data.frame() %>%
