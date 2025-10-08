@@ -32,6 +32,7 @@ parkrun_map <- leaflet(parkrun_loc) %>%
   addLayersControl(baseGroups = c("Default", "World Imagery"),
                    options = layersControlOptions(collapsed = TRUE))
 
+
 # Draw connecting lines for each parkrun
 for (i in 1:(nrow(parkrun_loc))) {
   group_name <- parkrun_loc$parkrun[i] # starting a parkrun to other destinations
@@ -71,20 +72,24 @@ for (i in 1:(nrow(parkrun_loc))) {
 }
 
 
+# For two given parkruns, compute and return the number of mixing (cross-visits)
 pairwise_count <- function(loc_a, loc_b, parkrun_df=missing_rm_data) {
-  temp_df1 <- parkrun_df %>% filter(parkrun_df$location == loc_a) %>% count(id)
-  temp_df2 <- parkrun_df %>% filter(parkrun_df$location == loc_b) %>% count(id)
-  # Inner join the table so it gets the number of appearances of id for both locations
+  # Get the number of recurrences for each unique person for both locations
+  loc_a_count <- parkrun_df %>% filter(parkrun_df$location == loc_a) %>% count(id)
+  loc_b_count <- parkrun_df %>% filter(parkrun_df$location == loc_b) %>% count(id)
+  # Inner join the table so it only get participants that appeared in both locations
   # By getting the minimum counts of appearances in both parkrun locations
   # It effectively counts the number of times a participant appeared in both locations
-  id_intersect <- inner_join(temp_df1, temp_df2, by = 'id', suffix = c('_loc_a', '_loc_b')) %>%
+  id_intersect <- inner_join(loc_a_count, loc_b_count, by = 'id', suffix = c('_loc_a', '_loc_b')) %>%
     mutate(min_count = pmin(n_loc_a, n_loc_b))
   total_intersect = sum(id_intersect$min_count)
   return(total_intersect)
 }
 
 
+# Compute the number of mixing for each pairwise parkruns.
 location_pair_counts = combn(tolower(levels(missing_rm_data$location)), 2) %>%
+  # Get every pairwise parkrun and convert to data frame.
   t() %>%
   as.data.frame() %>%
   rename(
@@ -94,14 +99,21 @@ location_pair_counts = combn(tolower(levels(missing_rm_data$location)), 2) %>%
   mutate(num_both_appear = mapply(pairwise_count,location_a, location_b))
 
 
-# Join distance_df and location_pair_counts
+# Join distance_df and location_pair_counts.
 mixing_df <- left_join(location_pair_counts, distance_df, by = c('location_a' = 'Start', 'location_b' = 'Destination'))
 
-# plot mixing of people
-plot_mixing <- ggplot(mixing_df, aes(x=Distance, y=num_both_appear)) + 
-  geom_point()
-plot_mixing
 
+# Plot mixing of people against distance using a scatterplot with a line of best fit.
+plot_mixing <- ggplot(mixing_df, aes(x=Distance, y=num_both_appear)) + 
+  geom_point() +
+  theme_classic() +
+  geom_smooth(method = "lm", formula = y ~ log(x), se = FALSE, color="pink") +
+  labs(x="Distance between locations", y="Number of cross-visits")
+
+
+# Regression summary
+regression_summary <- summary(lm(data = mixing_df, num_both_appear ~ log(Distance)))
+# p < 0.01
 
 # Add layer control to group the routes of a parkrun
 parkrun_map <- parkrun_map %>%

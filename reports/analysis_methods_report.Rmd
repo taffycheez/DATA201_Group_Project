@@ -142,6 +142,11 @@ OSRM is a routing service based on OpenStreetMap data. This package enables the 
 
 We use osrmRoute(src, dst, osrm.profile) function in which src is the starting point of the route - a data.frame of starting point's longitudes and latitudes, dst is the destination of the route - a data.frame of destination point's longitudes and latitudes and osrm.profile is the routing profile to use - here we set osrm.profile = "car". The output return the shortest path between two points including travel time in minutes and travel distance in kilometers.
 
+
+When computing mixing between locations, for each pairwise of parkrun locations, we consider one unique person. For this unique person, we take the number of times they participated from either parkrun and take the minimum value. We take the minimum because it's the number of times that participant attended both parkrun locations. We then repeat this process of getting minimum participation for all unique ids that appeared in both locations and compute the total sum. The resulting sum shows the total number of times participants participated in both parkruns within the given dataset. We then create a dataframe where for each pairwise cominbation of locations, show the distance between the two locations and the number of mixing.
+
+The resulting dataframe is then plotted using a scatterplot where the x-axis is the distance between parkruns and the y-axis is the number of cross-visits (mixing) between the two parkruns. Showing the actual names of the locations is not necessary for analysis. The scatterplot will also include a line of best fit to more easily visualise the trend of mixing as distance increases.
+
 ## Limitations of Data
 
 The main issue with the data was regarding NA values. There were 1325 observations with identifying information (name, gender, age bracket) missing, which is 8.4% of the total data and 20.8% of unique data (if every NA value is considered to be unique); this can introduce statistical bias and reduce the validity of conclusions. 
@@ -154,20 +159,30 @@ count(clean_data |> filter(is.na(name), is.na(gender), is.na(age_bracket)))
 
 NA data is likely to have a higher proportion of unique values, but this proportion cannot be measured, introducing bias in any analysis done in regards to unique people. NA data could also have different distributions of variables such as age grade, gender, and age bracket, further introducing bias. 
 
+Another limitation is that unique people are identified from variables such as name and num_parkruns; it could, in theory, occur that two people have the same name and have run the same number of parkruns, and thus are associated with one identity, despite being separate. 
+
+Additionally, data is only collected over 11 weeks. Ideally, there would be data from a longer time period, which would enable better analysis of mixing between locations and consistency over time. This would also enable seasonal fluctuations to be analysed, such as participant flux throughout the year, and whether different seasons impact mixing between locations, allowing Puma to further optimise their advertising (for example, having special campaigns around the New Year, when there is likely to be an increase in participants).
+
 ## Future improvements
 
-To make the dataset more useful Puma could get in touch with parkrun about enforcing mandatory barcode scanning for parkrun participation. This would vastly reduce missingness in the data, increasing its statistical power. 
+To make the dataset more useful Puma could get in touch with parkrun about enforcing mandatory barcode scanning for parkrun participation. This would vastly reduce missingness in the data, increasing its statistical power. Additionally, parkrun could generate a unique ID for each account made, ensuring unique people are correctly identified. Finally, more data could be collected over a longer period of time. 
 
 # Analysing the data
 
 Technical clarifications regarding the data analysis follow.
 
-##Q1: 
-## Q3:
+## Q1: Determining which parkrun has the most people
+
+##Q2: Analysing New vs Returning Participants
+We looked at participants across 11 weeks using anonymized IDs to classify them as either new or returning based of if they appear more than once or not. For each location and week; we compared current participants against previous participants. At Week 1 we used it as our baseline where all runners were classified as new and so we calculated new to returning ratios and handled missing data through demographic matching (matching IDs) and location based assumptions.
+
+## Q3: Analysing movement of runners across parkruns
 
 To see the trend of movement across Parkruns among runners, we decided to use a heat map where the x-axis represents the Parkrun a participant currently attends and the y-axis shows the next Parkrun they visit. The proportion in each cell is calculated as the number of participants who ran at one Parkrun and then appeared at another, divided by the total number of runners recorded at the origin Parkrun.(eg: In the first column - 6% of runners from Broadpark visits Scarborough, 40% of runners comeback to Broadpark,...)
 
 The dataset used for this heat map is the clean data that is anonymised (clean_data_anonymise). This is because we are interested in runners appearing in different week and some other missing attributes won't affect to the analysing. This ensures that some missing attributes in a record can be tolerant and keep them to minimize bias in results and allows for a more accurate movement patterns.
+
+## Q4: Elite runners across parkruns
 
 ## Q5: Analysing Consistency of Runners
 
@@ -175,7 +190,7 @@ When conducting analysis on the number of consistent parkrun runners, we conside
 
 The dataset used for this analysis was with the missing data removed (missing_rm_df), since there is no way to tell apart unique individuals with missing data. This reduces the sample size, and when inferences are made about the population, results in the biased assumption that participants with missing data will have the same level of consistency as those with complete data. 
 
-## Q6: 
+## Q6: Analysis of mixing between locations
 
 We use GIS package to show the location of parkruns and use OSRM API to estimate distance between parkruns. 
 

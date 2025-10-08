@@ -64,11 +64,11 @@ Finding: Evidence: Recommendation: [maybe add a short conclusion here]
 # Load required libraries and data (choose what data you want to put in [parkrun_clean.csv])
 library(dplyr)
 library(tidyr)
-parkrun_data <- read.csv(file.choose())
+parkrun_data <- read.csv(here('data', 'clean_data', 'parkrun_clean.csv.gz'))
 
 # Clean the data - remove rows with missing names
 clean_data <- parkrun_data %>%
-  filter(!is.na(name) & name != "NA")
+  filter(!is.na(id))
 
 # Get unique locations
 locations <- unique(clean_data$location)
@@ -163,8 +163,6 @@ ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = pa
     values = c("New Participants" = "solid", "Returning Participants" = "dashed")
   ) +
   theme_minimal()
-
-write.csv(results_df, "Q2_parkrun_participation_analysis.csv", row.names = FALSE)
 ```
 With the analysis of Parkrun participation, we recommend a strategic marketing approach that capitalizes on the distinct patterns observed in runner behavior. Hagley Parkrun appears to be the prime location for broad marketing campaigns, consistently attracting between 380 to 649 participants weekly and providing maximum exposure and reach. However, for targeted growth, Halswell Quarry shows potential with the highest ratio of new-to-returning participants at 1.4, showing that there are strong customer acquisition opportunities. The data reveals a consistent pattern across all locations where returning participants significantly outnumber new runners after the initial weeks, indicating community retention. This is particularly evident at Foster and Pegasus Parkruns, which maintain the most stable park of loyal runners. We advise for a balanced strategy using Hagley's substantial participant volume for brand visibility while implementing focused growth campaigns at Halswell Quarry, all while developing engagement programs that leverage the strong returning runner communities present across all locations to maximize marketing return on investment (ROI).
 
