@@ -15,7 +15,7 @@ This report details the data processing pipeline for cleaning and consolidating 
 
 # Contributions
 
-Scott and Varya were the main contributors to the data cleaning process, with the final code being written by Varya. Shane and Varya both worked on anonymising the data and analysing the missing data. Scott worked on Question 2, Varya on Questions 1 and 4, Shane on Question 5, and Ang on Questions 3 and 6, with Shane helping with the linear regression on Question 6. 
+Scott and Varya were the main contributors to the data cleaning process, with the final code being written by Varya. Shane and Varya both worked on anonymising the data and analysing the missing data. Scott worked on Question 2, Varya on Questions 1 and 4, Shane on Question 5, and Anh on Questions 3 and 6, with Shane helping with the linear regression on Question 6. 
 
 # Cleaning the Data
 
@@ -192,7 +192,9 @@ The dataset used for this analysis was with the missing data removed (missing_rm
 
 ## Q6: Analysis of mixing between locations
 
-We use leaflet package to generate interactive map location of parkruns and use OSRM API to estimate distance between parkruns. (However the interactive map will not be generated in pdf format so if you want to interact with it. It is recommended to knit into html format.)
+We use leaflet package to generate interactive map location of parkruns and use OSRM API to estimate distance between parkruns.
+
+We use osrmRoute(src, dst, osrm.profile) function in which src is the starting point of the route - a data.frame of starting point's longitudes and latitudes, dst is the destination of the route - a data.frame of destination point's longitudes and latitudes and osrm.profile is the routing profile to use - here we set osrm.profile = "car". The output return the shortest path between two points including travel time in minutes and travel distance in kilometers.
 
 To examine whether the distance between Parkruns predicts the level of participant mixing, we combined spatial analysis with behavioural overlap data. We calculated the number of shared participants between each pair of Parkruns using a function - pairwise_count - which takes 2 dataframes recording runners from 2 parkruns and the output is number of overlap runners appeared in both parkruns. These counts were joined with the calculated distance data to create a pairwise dataset of distance versus runner overlap - stored in mixing_df
 
