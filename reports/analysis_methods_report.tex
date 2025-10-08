@@ -1,0 +1,585 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Methods of Analysis on Parkrun Data},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Methods of Analysis on Parkrun Data}
+\author{}
+\date{\vspace{-2.5em}2025-10-09}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{introduction}
+
+This report details the data processing pipeline for cleaning and
+consolidating parkrun data from multiple CSVs into a single, structured
+dataset. Implemented in R using the tidyverse package, the pipeline
+extracts relevant fields, anonymises the data, and outputs a single
+gzipped CSV file. The data is then analysed to answer questions from
+Puma.
+
+\section{Contributions}\label{contributions}
+
+Scott and Varya were the main contributors to the data cleaning process,
+with the final code being written by Varya. Shane and Varya both worked
+on anonymising the data and analysing the missing data. Scott worked on
+Question 2, Varya on Questions 1 and 4, Shane on Question 5, and Ang on
+Questions 3 and 6, with Shane helping with the scatter plot on Question
+6.
+
+\section{Cleaning the Data}\label{cleaning-the-data}
+
+\subsection{Input data}\label{Input_data}
+
+The input data consists of multiple CSV files located in the
+\texttt{data/unclean\_data/} directory, each representing parkrun event
+results for a specific location and week
+(e.g.~\texttt{hagley\_results\_519}). Columns are \texttt{Position},
+\texttt{parkrunner}, \texttt{Gender}, \texttt{Age\ Group},
+\texttt{Club}, and \texttt{Time}. Except for \texttt{Position}, the
+fields are composite (e.g.~\texttt{parkrunner} is of the format
+\texttt{Fname\ LNAMEn\ parkruns\ \textbar{}\ gender\ \textbar{}\ Member\ of\ the\ *club*\ club}),
+requiring parsing to extract relevant variables.
+
+\subsection{Explanation of Variables}\label{explanation-of-variables}
+
+\texttt{Age\ Group} is split into \texttt{age\_group},
+\texttt{age\_bracket} and \texttt{age\_grading}. \texttt{age\_group}
+shows the abbreviated category a participant belongs to (J = Junior, S =
+Senior, V = Veteran, M = Male, F = Female); \texttt{age\_bracket} shows
+which age interval a participant belongs to (e.g.~20-24). If the
+age\_bracket is 10, the participant is 10 years old or younger.
+\texttt{age\_grading} is a measure of athletic performance of the
+participant compared to the best performance of a parkrun for that age
+bracket, given as a percentage; the method of calculations is loosely
+based on the tables produced by World Masters Athletics (WMA), shown
+below (parkrun Support, 2024).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Age graded Percentage} & \textbf{Guidelines as stated by the
+WMA} \\
+Above 100\% & Usually, at least, a record setting performance for that
+age and distance \\
+100\% & Approximate world record level \\
+Above 90\% & World Class Level \\
+Above 80\% & National Class Level \\
+Above 70\% & Regional Class Level \\
+Above 60\% & Local Class Level \\
+\end{longtable}
+
+\subsubsection{Gender Position}\label{gender-position}
+
+The \texttt{position} variable shows the participants race position
+within that race, whereas \texttt{gender\_pos} shows the participants
+race position within that race but also within their gender.
+
+\subsubsection{Number of Parkuns}\label{number-of-parkuns}
+
+\emph{n} parkruns in the data, shown after the person's name, is assumed
+to be the number of parkruns completed at the time the dataset was
+compiled. This is because the data shows that what is likely to be the
+same participants having an identical value over different weeks and
+locations.
+
+\subsubsection{Overall Interpretation}\label{overall-interpretation}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{'reports/report_image'}}
+\caption{Screenshot of the first entry in the `broadpark\_results\_142'
+file.}
+\end{figure}
+
+The above entry shows that in the 142nd week of parkruns in the
+Broadpark area, a female with 51 parkruns was 1st in the parkrun for
+that week, both overall and amongst females. She is a member of the
+milestone club for 50 parkruns, and in the Senior Women age group and
+the 20-24 age bracket, and her age grading for that run was 74.00\%. Her
+time was 20:00 and her personal best was 19:20. For anonymity, the name
+has been removed.
+
+\subsection{Extracting data}\label{extracting-data}
+
+All filenames are loaded into a list using \texttt{list.files()} and run
+through \texttt{read\_csv} from \texttt{readr}, then combined into a
+single dataframe using \texttt{map\_dfr()} from \texttt{purrr}.
+
+\texttt{read\_csv} separates the data into the columns described
+\hyperref[Input_data]{above}. These were further processed using regular
+expressions to extract variables `name', `num\_parkruns',
+`milestone\_club', `volunteer\_club' (related to number of times
+volunteered at parkruns), `gender', `gender\_pos', `age\_group',
+`age\_bracket', `position', `club' (run clubs, separate from location),
+and `time'. `location' and `week' were extracted from the filename. The
+code used to extract variables from each individual file is shown below,
+and the output for the
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Extract and transform columns}
+\NormalTok{parkrun\_data }\OtherTok{\textless{}{-}}\NormalTok{ parkrun\_data }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{location =} \FunctionTok{str\_extract}\NormalTok{(file, }\StringTok{"\^{}[\^{}\_]+"}\NormalTok{),}
+    \AttributeTok{week =} \FunctionTok{str\_extract}\NormalTok{(file, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d+"}\NormalTok{) }\SpecialCharTok{|\textgreater{}} \FunctionTok{as.integer}\NormalTok{(),}
+    \AttributeTok{name =} \FunctionTok{str\_extract}\NormalTok{(parkrunner, }\StringTok{"[A{-}Z][a{-}z]* [A{-}Z]+"}\NormalTok{),}
+    \AttributeTok{name =} \FunctionTok{ifelse}\NormalTok{(name }\SpecialCharTok{==} \StringTok{"Unknown"}\NormalTok{, }\ConstantTok{NA}\NormalTok{, name),}
+    \AttributeTok{num\_parkruns =} \FunctionTok{str\_extract}\NormalTok{(parkrunner, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d+(?= parkruns)"}\NormalTok{),}
+    \AttributeTok{milestone\_club =} \FunctionTok{str\_match}\NormalTok{(parkrunner, }\StringTok{"Member of the (}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d+) Club"}\NormalTok{)[, }\DecValTok{2}\NormalTok{],}
+    \AttributeTok{volunteer\_club =} \FunctionTok{str\_match}\NormalTok{(parkrunner, }\StringTok{"Member of the Volunteer (}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d+) Club"}\NormalTok{)[,}\DecValTok{2}\NormalTok{],}
+    \AttributeTok{gender =} \FunctionTok{str\_extract}\NormalTok{(Gender, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{w+"}\NormalTok{),}
+    \AttributeTok{gender\_pos =} \FunctionTok{str\_extract}\NormalTok{(Gender, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d+"}\NormalTok{),}
+    \AttributeTok{age\_group =} \FunctionTok{str\_extract}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Age Group}\StringTok{\textasciigrave{}}\NormalTok{, }\StringTok{"[A{-}Z]\{2\}"}\NormalTok{),}
+    \AttributeTok{age\_bracket =} \FunctionTok{str\_extract}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Age Group}\StringTok{\textasciigrave{}}\NormalTok{, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{2\}{-}}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{2\}|}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{2\}"}\NormalTok{),}
+    \AttributeTok{age\_grade =} \FunctionTok{str\_extract}\NormalTok{(}\StringTok{\textasciigrave{}}\AttributeTok{Age Group}\StringTok{\textasciigrave{}}\NormalTok{, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{2\}}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{2\}"}\NormalTok{),}
+    \AttributeTok{position =}\NormalTok{ Position,}
+    \AttributeTok{club =}\NormalTok{ Club,}
+    \AttributeTok{time =} \FunctionTok{str\_extract}\NormalTok{(Time, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{2\}:}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{d\{2\}"}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{ID and Anonymisation}\label{id-and-anonymisation}
+
+Variables which were expected to be the same for one person were name
+and gender. Age bracket and age group could also be the same, but as the
+dataset extends across 11 weeks, they could also change. num\_parkruns
+was added as a distinguishing variable, as it appeared to effectively
+distinguish people with the same name but different age brackets or
+average times. Using only first name and last name resulted in 5016
+observations; adding num\_parkruns resulted in 5046. Adding gender did
+not result in additional unique observations.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Code used to count the number of unique observations of a combination of variables {-} here, for distinct name and num\_parkruns}
+\FunctionTok{print}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(clean\_data }\SpecialCharTok{|\textgreater{}} 
+       \FunctionTok{distinct}\NormalTok{(name, num\_parkruns)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 5046
+\end{verbatim}
+
+To anonymise the dataset, we used \texttt{cur\_group\_id()} from
+\texttt{dplyr}, which generates an ID based on unique groupings of name
+and num\_parkruns.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Generating unique IDs}
+\NormalTok{clean\_data }\OtherTok{\textless{}{-}}\NormalTok{ clean\_data }\SpecialCharTok{|\textgreater{}} 
+  \FunctionTok{group\_by}\NormalTok{(name, num\_parkruns) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{id =} \FunctionTok{cur\_group\_id}\NormalTok{()) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{select}\NormalTok{(id, }\SpecialCharTok{!}\NormalTok{name)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Missing Data}\label{missing-data}
+
+\subsubsection{What data is missing?}\label{what-data-is-missing}
+
+The most common missing values are \textbf{club},
+\textbf{volunteer\_club}, and \textbf{milestone\_club}, which are not
+likely to be an issue in analysis. There were also 17 values where
+\texttt{name} was missing, but other identifying information
+(\texttt{num\_parkruns}, \texttt{gender}, \texttt{age\_bracket} etc.)
+were present. The most concerning missing data is when people did not
+scan their unique barcode, meaning no identifying information was
+recorded - all variables are \texttt{NA} except for \texttt{location},
+\texttt{week}, and \texttt{position}.
+
+\subsubsection{Type of missingness}\label{type-of-missingness}
+
+For those participants who did not scan their barcode, the missingness
+is likely to be not at random; casual runners who do not track stats, or
+one-time visitors, are more likely to run without scanning their
+barcode, and could also be more likely to have slower times, be less
+consistent, and mix more between parkrun locations. Additionally,
+investigation has shown that there are higher proportions of missingness
+in certain locations (particularly, Hagley Park and Scarborough). Hence,
+the missing values themselves (time, location) are correlated with
+whether the data is missing. Additionally, there are likely to be
+different proportions of unique values in the missing and non-missing
+data, though this is impossible to determine. The missingness will
+introduce bias into the data and results. The total number of unique
+runners may be underestimated, as may runner counts in areas with high
+proportions of missing data. Additionally, casual and one-time runners
+will be underrepresented in the data.
+
+\subsubsection{Anonymising Missing Data}\label{anonymising-missing-data}
+
+For Question 1, where the total number of people at each parkrun needed
+to be determined, it was important to be able to estimate what
+proportion of missing values corresponded to unique people.
+
+For those with \texttt{name} missing, \texttt{id} was generated by
+grouping by \texttt{num\_parkruns}, \texttt{gender}, and
+\texttt{age\_bracket}.
+
+For those with all identifying data missing, anonymisation was carried
+out by assuming the same proportion of unique values as in the overall
+data for that \texttt{location}. This is because there was significant
+variation in proportion of unique values overall by \texttt{location},
+so the `uniqueness' of an NA value is missing at random - i.e.~it is
+correlated with the known value \texttt{location}. The additional factor
+of there potentially being a higher proportion of unique values within
+missing data was not considered.
+
+\subsection{Limitations of Data}\label{limitations-of-data}
+
+The main issue with the data was regarding NA values. There were 1325
+observations with identifying information (name, gender, age bracket)
+missing, which is 8.4\% of the total data and 20.8\% of unique data (if
+every NA value is considered to be unique); this can introduce
+statistical bias and reduce the validity of conclusions.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Counting NA values}
+\FunctionTok{source}\NormalTok{(}\FunctionTok{here}\NormalTok{(}\StringTok{\textquotesingle{}r\_scripts\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}01\_cleaning\_parkruns.R\textquotesingle{}}\NormalTok{))}
+\FunctionTok{count}\NormalTok{(clean\_data }\SpecialCharTok{|\textgreater{}} \FunctionTok{filter}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(name), }\FunctionTok{is.na}\NormalTok{(gender), }\FunctionTok{is.na}\NormalTok{(age\_bracket)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 1
+##       n
+##   <int>
+## 1  1325
+\end{verbatim}
+
+NA data is likely to have a higher proportion of unique values, but this
+proportion cannot be measured, introducing bias in any analysis done in
+regards to unique people. NA data could also have different
+distributions of variables such as age grade, gender, and age bracket,
+further introducing bias.
+
+Another limitation is that unique people are identified from variables
+such as name and num\_parkruns; it could, in theory, occur that two
+people have the same name and have run the same number of parkruns, and
+thus are associated with one identity, despite being separate.
+
+Additionally, data is only collected over 11 weeks. Ideally, there would
+be data from a longer time period, which would enable better analysis of
+mixing between locations and consistency over time. This would also
+enable seasonal fluctuations to be analysed, such as participant flux
+throughout the year, and whether different seasons impact mixing between
+locations, allowing Puma to further optimise their advertising (for
+example, having special campaigns around the New Year, when there is
+likely to be an increase in participants).
+
+\subsection{Future improvements}\label{future-improvements}
+
+To make the dataset more useful Puma could get in touch with parkrun
+about enforcing mandatory barcode scanning for parkrun participation.
+This would vastly reduce missingness in the data, increasing its
+statistical power. Additionally, parkrun could generate a unique ID for
+each account made, ensuring unique people are correctly identified.
+Finally, more data could be collected over a longer period of time.
+
+\section{Analysing the data}\label{analysing-the-data}
+
+Technical clarifications regarding the data analysis follow.
+
+\subsection{Q1: Determining which parkrun has the most
+people}\label{q1-determining-which-parkrun-has-the-most-people}
+
+For this question, we used a simple bar chart showing overall counts of
+runners at each location, as well as a stacked bar chart which showed
+the same information by week. Exact counts of unique runners are not
+known due to missing data. Hence, the analysis was also done for a
+dataset with all missing values removed, and for a dataset where all
+missing values are considered to be unique (conducted in
+\texttt{05\_sensitivity\_analysis.R}). Both resulted in the same
+conclusion.
+
+\subsection{Q2: Analysing New vs Returning
+Participants}\label{q2-analysing-new-vs-returning-participants}
+
+We looked at participants across 11 weeks using anonymized IDs to
+classify them as either new or returning based of if they appear more
+than once or not. For each location and week; we compared current
+participants against previous participants. At Week 1 we used it as our
+baseline where all runners were classified as new and so we calculated
+new to returning ratios and handled missing data through demographic
+matching (matching IDs) and location based assumptions.
+
+\subsection{Q3: Analysing movement of runners across
+parkruns}\label{q3-analysing-movement-of-runners-across-parkruns}
+
+To see the trend of movement across Parkruns among runners, we decided
+to use a heat map where the x-axis represents the Parkrun a participant
+currently attends and the y-axis shows the next Parkrun they visit. The
+proportion in each cell is calculated as the number of participants who
+ran at one Parkrun and then appeared at another, divided by the total
+number of runners recorded at the origin Parkrun.(eg: In the first
+column - 6\% of runners from Broadpark visits Scarborough, 40\% of
+runners comeback to Broadpark,\ldots)
+
+The dataset used for this heat map is the clean data that is anonymised
+(clean\_data\_anonymise). This is because we are interested in runners
+appearing in different week and some other missing attributes won't
+affect to the analysing. This ensures that some missing attributes in a
+record can be tolerant and keep them to minimize bias in results and
+allows for a more accurate movement patterns.
+
+\subsection{Q4: Elite runners across
+parkruns}\label{q4-elite-runners-across-parkruns}
+
+As in Q1, simple bar charts were used showing counts of `elite' (age
+grade \textgreater{} 60) runners in each location. A conditional density
+plot was also created. Both automatically used complete cases imputation
+to remove data with no age grade.
+
+\subsection{Q5: Analysing Consistency of
+Runners}\label{q5-analysing-consistency-of-runners}
+
+When conducting analysis on the number of consistent parkrun runners, we
+considered participants who appeared 4 times or more in a location to be
+consistent (a 36.4\% participation rate).
+
+The dataset used for this analysis was with the missing data removed
+(missing\_rm\_df), since there is no way to tell apart unique
+individuals with missing data. This reduces the sample size, which in
+turn reduces statistical power. Furthermore, because the missing data is
+likely to be MNAR, conducting analysis after removing the missing data
+likely means a biased conclusion. However, with no other reasonable way
+to find the true proportion of consistent runners within the missing
+data, the data set used will be with the missing data removed.
+
+When conducting analysis on the number of consistent parkrun runners,
+we've considered participants who appeared 4 times or more in a location
+to be consistent. In a per location basis, participating 4 times or more
+over 11 weeks can be considered consistent, leading to a 36.4\%
+participation rate. We use the same figure when considering
+participation across all locations.
+
+The dataset used for this analysis was with the missing data removed
+(missing\_rm\_df). This is because we assume that the participants with
+missing data will have the same proportion of consistency as the
+participants with complete data. While this may reduce statistical power
+due to a smaller sample size, the current method of anonymising data
+doesn't accurately allow the stated assumption to necessarily hold true
+so analysis will be significantly easier with missing data removed.
+
+To find the number of consistent runners within location, the data set
+(recurrence\_df) is grouped by location and id, the number of rows per
+group is the number of times a specific participant has ran in the given
+location. The resulting data frame will show how many times a
+participant participated for each parkrun location. This dataset is
+further simplfied by grouping by location and the number of times a
+participant ran (recurrence), and counting the number of rows. This
+results in a dataset which shows the number of \texttt{n} recurrences
+there are in each location. The proportion of the nth recurrence per
+location is also calculated.
+
+To find the number of consistent runners across all locations, a
+separate data frame (recurrence\_count\_df) was created to account for
+participants running at different parkrun locations. This dataframe was
+created using similar methods as recurrence\_df but without grouping by
+location.
+
+For the visualisation within each location, we create a bar graph
+showing the proportions of participants' nth recurrence for that
+location. A seperate bar graph was created which splits the 3 recurrence
+counts into 3 groups, 1 recurrence, 2-5 recurrences, and 6 or more
+recurrences. These were chosen as the groupings for participants because
+there are likely 3 types of participants in park run events: one offs,
+consistent participation, and frequent participation. This is to
+visualise the proportion of runners that are consistent within each park
+run location and the types of participants for that location. Another
+graph was created to show the proportion of consistent runners between
+each location to determine if consistency was different across
+locations.
+
+A similar process is applied when visualising consistency across all
+parkruns, two bar graphs were created with one plotting the number of
+participants that recurred n times and another grouping the recurrences.
+
+\subsection{Q6: Analysis of mixing between
+locations}\label{q6-analysis-of-mixing-between-locations}
+
+\subsubsection{OSRM API to estimate the distance between 2 locations on
+map}\label{osrm-api-to-estimate-the-distance-between-2-locations-on-map}
+
+OSRM is a routing service based on OpenStreetMap data. This package
+enables the computation of routes, trips, isochrones and travel
+distances. In this context, we estimate the travel time by car and
+kilometric distance between 2 parkruns.
+
+We use osrmRoute(src, dst, osrm.profile) function in which src is the
+starting point of the route - a data.frame of starting point's
+longitudes and latitudes, dst is the destination of the route - a
+data.frame of destination point's longitudes and latitudes and
+osrm.profile is the routing profile to use - here we set osrm.profile =
+``car''. The output return the shortest path between two points
+including travel time in minutes and travel distance in kilometers.
+
+\subsubsection{Additional information}\label{additional-information}
+
+When computing mixing between locations, for each pair of parkrun
+locations, we consider one unique person. For this unique person, we
+take the number of times they participated from either parkrun and take
+the minimum value. We take the minimum because it's the number of times
+that participant attended both parkrun locations. We then repeat this
+process of getting minimum participation for all unique ids that
+appeared in both locations and compute the total sum. The resulting sum
+shows the total number of times participants participated in both
+parkruns within the given dataset. We then create a dataframe where for
+each pairwise cominbation of locations, show the distance between the
+two locations and the number of mixing.
+
+The resulting dataframe is then plotted using a scatterplot where the
+x-axis is the distance between parkruns and the y-axis is the number of
+cross-visits (mixing) between the two parkruns. Showing the actual names
+of the locations is not necessary for analysis. The scatterplot will
+also include a line of best fit to more easily visualise the trend of
+mixing as distance increases.
+
+We use leaflet package to generate interactive map location of parkruns
+and use OSRM API to estimate distance between parkruns. (However the
+interactive map will not be generated in pdf format so if you want to
+interact with it. It is recommended to knit into html format.)
+
+To examine whether the distance between Parkruns predicts the level of
+participant mixing, we combined spatial analysis with behavioural
+overlap data. We calculated the number of shared participants between
+each pair of Parkruns using a function - pairwise\_count - which takes 2
+dataframes recording runners from 2 parkruns and the output is number of
+overlap runners appeared in both parkruns. These counts were joined with
+the calculated distance data to create a pairwise dataset of distance
+versus runner overlap - stored in mixing\_df
+
+A scatter plot visualises the relationship between Parkruns distance and
+the number of shared participants. A log-transformed regression line was
+fitted to the data to capture the non-linear pattern observed, which
+allows a more accurate and high confident (p \textless{} 0.01) of
+whether geographical proximity influences the degree of participant
+mixing across Parkruns.
+
+\subsection{References}\label{references}
+
+(2024). Age grading. parkrun Support.
+\url{https://support.parkrun.com/hc/en-us/articles/200565263-4-5-Age-grading}
+
+\end{document}

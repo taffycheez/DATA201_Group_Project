@@ -1,11 +1,11 @@
-source(here('r_scripts','03_remove_data.R'))
+source(here('r_scripts','02_anonymise_data.R'))
 library(ggplot2)
 
 
 # Get number of times each "unique" person participated in a parkrun location over 11 weeks
 # Then calculate the number of participants that ran `n` amount of times between locations
 # Then calculate the proportion of recurrence
-recurrence_df <- missing_rm_data %>% 
+recurrence_df <- clean_data_anonymise %>% 
   select(location, week, id) %>%
   count(location,id) %>%
   count(location,n, name = 'recurrence') %>%

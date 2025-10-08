@@ -7,15 +7,16 @@ date: "`r Sys.Date()`"
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 library(here)
+source(here('r_scripts', '01_cleaning_parkruns.R'))
 ```
 
 # Introduction
 
-This report details the data processing pipeline for cleaning and consolidating parkrun data from multiple CSVs into a single, structured dataset. Implemented in R using the tidyverse package, the pipeline extracts relevant fields, anonymises the data, and outputs a single gzipped CSV file.
+This report details the data processing pipeline for cleaning and consolidating parkrun data from multiple CSVs into a single, structured dataset. Implemented in R using the tidyverse package, the pipeline extracts relevant fields, anonymises the data, and outputs a single gzipped CSV file. The data is then analysed to answer questions from Puma. 
 
 # Contributions
 
-Scott and Varya were the main contributors to the data cleaning process, with the final code being written by Varya. Shane and Varya both worked on anonymising the data and analysing the missing data. Scott worked on Question 2, Varya on Questions 1 and 4, Shane on Question 5, and Ang on Questions 3 and 6, with Shane helping with the linear regression on Question 6. 
+Scott and Varya were the main contributors to the data cleaning process, with the final code being written by Varya. Shane and Varya both worked on anonymising the data and analysing the missing data. Scott worked on Question 2, Varya on Questions 1 and 4, Shane on Question 5, and Ang on Questions 3 and 6, with Shane helping with the scatter plot on Question 6. 
 
 # Cleaning the Data
 
@@ -47,7 +48,7 @@ The `position` variable shows the participants race position within that race, w
 
 ### Overall Interpretation
 
-![Screenshot of the first entry in the 'broadpark_results_142' file.](report_image)
+![Screenshot of the first entry in the 'broadpark_results_142' file.]('reports/report_image')
 
 The above entry shows that in the 142nd week of parkruns in the Broadpark area, a female with 51 parkruns was 1st in the parkrun for that week, both overall and amongst females. She is a member of the milestone club for 50 parkruns, and in the Senior Women age group and the 20-24 age bracket, and her age grading for that run was 74.00%. Her time was 20:00 and her personal best was 19:20. For anonymity, the name has been removed.
 
@@ -55,9 +56,9 @@ The above entry shows that in the 142nd week of parkruns in the Broadpark area, 
 
 All filenames are loaded into a list using `list.files()` and run through `read_csv` from `readr`, then combined into a single dataframe using `map_dfr()` from `purrr`.
 
-`read_csv` separates the data into the columns described [above](#Input_data). These were further processed using regular expressions to extract variables 'name', 'num_parkruns', 'milestone_club', 'volunteer_club' (related to number of times volunteered at parkruns), 'gender', 'gender_pos', 'age_group', 'age_bracket', 'position', 'club' (run clubs, separate from location), and 'time'. 'location' and 'week' were extracted from the filename. The code used to extract variables from each individual file is shown below.
+`read_csv` separates the data into the columns described [above](#Input_data). These were further processed using regular expressions to extract variables 'name', 'num_parkruns', 'milestone_club', 'volunteer_club' (related to number of times volunteered at parkruns), 'gender', 'gender_pos', 'age_group', 'age_bracket', 'position', 'club' (run clubs, separate from location), and 'time'. 'location' and 'week' were extracted from the filename. The code used to extract variables from each individual file is shown below, and the output for the 
 
-```{r}
+```{r, eval=FALSE}
 # Extract and transform columns
 parkrun_data <- parkrun_data |>
   mutate(
@@ -85,22 +86,69 @@ Variables which were expected to be the same for one person were name and gender
 
 ```{r unique_counts}
 # Code used to count the number of unique observations of a combination of variables - here, for distinct name and num_parkruns
-source('r_scripts', '01_cleaning_parkruns')
-nrow(clean_data |> 
-       distinct(name, num_parkruns))
+print(nrow(clean_data |> 
+       distinct(name, num_parkruns)))
 
 ```
 
-To anonymise the dataset, we used `cur_group_id()` from `dplyr`, which generates an ID based on unique groupings of name and num_parkruns.
+Four anonymised datasets were created. To generate ID we used `cur_group_id()` from `dplyr`, which generates an ID based on unique groupings of name and num_parkruns. 
 
-```{r}
-# Generating unique IDs
-source('r_scripts', '01_cleaning_parkruns')
-clean_data <- clean_data |> 
+### First dataset: each NA value assigned to a separate ID
+
+This dataset was used for sensitivity analysis in Q1. 
+
+```{r, eval=FALSE}
+# Anonymise data by grouping by num_parkruns and name (all NA values assumed to be unique)
+clean_data_all_na_id <- clean_data |>
   group_by(name, num_parkruns) |>
-  mutate(id = cur_group_id()) |>
+  mutate(id = ifelse(is.na(name), row_number() + 5046, cur_group_id())) |>
   ungroup() |>
   select(id, !name)
+```
+
+### Second dataset: some NA values assigned to separate IDs
+
+This dataset was used for Q1.
+
+```{r}
+# Anonymise data by grouping by num_parkruns and name, 
+# or num_parkruns, gender, and age_bracket if name is NA,
+# and making the same proportion of NA values 
+# unique as in the non-missing data for that location
+# The other NA values are assigned an id of 0. 
+
+# Calculating proportions of unique values by location. 
+unique_proportions <- clean_data |>
+  filter(!is.na(gender)) |> # Using complete cases
+  group_by(location) |>
+  summarise(proportion = n_distinct(name, num_parkruns)/n())
+
+# Getting max value of id, which will be used as an offset. 
+max_id <- clean_data_no_na_id |>
+  summarise(max_id = max(id)) |>
+  pull(max_id)
+
+clean_data_some_na_id <- clean_data |>
+  group_by(name, num_parkruns) |>
+  mutate(nm_id = ifelse(is.na(name), NA, cur_group_id())) |>
+  ungroup() |> # ID grouping by name and num_parkruns
+  group_by(num_parkruns, gender, age_bracket) |>
+  mutate(nm_id = ifelse(is.na(nm_id), (ifelse(is.na(gender), NA, cur_group_id())), nm_id)) |>
+  ungroup() |> # If name NA but gender not NA then ID given by grouping by num_parkruns, gender, age_bracket
+  left_join(unique_proportions, by = "location") |>
+  mutate(random = runif(n()), na_id = ifelse(is.na(name) & random <= proportion, row_number(), NA)) |>
+  mutate(id = coalesce(nm_id, na_id + max_id, 0)) |>
+  select(id, location, week_mapped, everything(), -name, -proportion, -na_id, -nm_id, -random)
+```
+
+### Third dataset: all NA values removed
+
+This dataset was used for the rest of the questions, where not just the counts, but also *behaviour* of unique individuals was analysed; as NA values were randomly assigned IDs, with there being no way to determine whether two observations with the same ID actually correspond to the same person, they do not add any information to the dataset, just random noise. Hence, NA values are removed. 
+
+```{r}
+# Remove NA values from previous dataframe. 
+clean_data_anonymise <- clean_data_some_na_id |>
+  filter(!is.na(gender))
 ```
 
 ## Missing Data
@@ -115,24 +163,11 @@ For those participants who did not scan their barcode, the missingness is likely
 
 ### Anonymising Missing Data
 
-As the stakeholder questions largely relied on identifying groups or trend for *unique people*, it was crucial to be able to estimate what proportion of missing values corresponded to unique people.
+For Question 1, where the total number of people at each parkrun needed to be determined, it was important to be able to estimate what proportion of missing values corresponded to unique people.
 
 For those with `name` missing, `id` was generated by grouping by `num_parkruns`, `gender`, and `age_bracket`.
 
 For those with all identifying data missing, anonymisation was carried out by assuming the same proportion of unique values as in the overall data for that `location`. This is because there was significant variation in proportion of unique values overall by `location`, so the 'uniqueness' of an NA value is missing at random - i.e. it is correlated with the known value `location`. The additional factor of there potentially being a higher proportion of unique values within missing data was not considered.
-
-
-## Extra helper package that used in analysing
-### OSRM API to estimate the distance between 2 locations on map
-
-OSRM is a routing service based on OpenStreetMap data. This package enables the computation of routes, trips, isochrones and travel distances. In this context, we estimate the travel time by car and kilometric distance between 2 parkruns.
-
-We use osrmRoute(src, dst, osrm.profile) function in which src is the starting point of the route - a data.frame of starting point's longitudes and latitudes, dst is the destination of the route - a data.frame of destination point's longitudes and latitudes and osrm.profile is the routing profile to use - here we set osrm.profile = "car". The output return the shortest path between two points including travel time in minutes and travel distance in kilometers.
-
-
-When computing mixing between locations, for each pairwise of parkrun locations, we consider one unique person. For this unique person, we take the number of times they participated from either parkrun and take the minimum value. We take the minimum because it's the number of times that participant attended both parkrun locations. We then repeat this process of getting minimum participation for all unique ids that appeared in both locations and compute the total sum. The resulting sum shows the total number of times participants participated in both parkruns within the given dataset. We then create a dataframe where for each pairwise cominbation of locations, show the distance between the two locations and the number of mixing.
-
-The resulting dataframe is then plotted using a scatterplot where the x-axis is the distance between parkruns and the y-axis is the number of cross-visits (mixing) between the two parkruns. Showing the actual names of the locations is not necessary for analysis. The scatterplot will also include a line of best fit to more easily visualise the trend of mixing as distance increases.
 
 ## Limitations of Data
 
@@ -193,6 +228,18 @@ For the visualisation within each location, we create a bar graph showing the pr
 A similar process is applied when visualising consistency across all parkruns, two bar graphs were created with one plotting the number of participants that recurred n times and another grouping the recurrences. 
 
 ## Q6: Analysis of mixing between locations
+
+### OSRM API to estimate the distance between 2 locations on map
+
+OSRM is a routing service based on OpenStreetMap data. This package enables the computation of routes, trips, isochrones and travel distances. In this context, we estimate the travel time by car and kilometric distance between 2 parkruns.
+
+We use osrmRoute(src, dst, osrm.profile) function in which src is the starting point of the route - a data.frame of starting point's longitudes and latitudes, dst is the destination of the route - a data.frame of destination point's longitudes and latitudes and osrm.profile is the routing profile to use - here we set osrm.profile = "car". The output return the shortest path between two points including travel time in minutes and travel distance in kilometers.
+
+### Additional information 
+
+When computing mixing between locations, for each pair of parkrun locations, we consider one unique person. For this unique person, we take the number of times they participated from either parkrun and take the minimum value. We take the minimum because it's the number of times that participant attended both parkrun locations. We then repeat this process of getting minimum participation for all unique ids that appeared in both locations and compute the total sum. The resulting sum shows the total number of times participants participated in both parkruns within the given dataset. We then create a dataframe where for each pairwise cominbation of locations, show the distance between the two locations and the number of mixing.
+
+The resulting dataframe is then plotted using a scatterplot where the x-axis is the distance between parkruns and the y-axis is the number of cross-visits (mixing) between the two parkruns. Showing the actual names of the locations is not necessary for analysis. The scatterplot will also include a line of best fit to more easily visualise the trend of mixing as distance increases.
 
 We use leaflet package to generate interactive map location of parkruns and use OSRM API to estimate distance between parkruns. (However the interactive map will not be generated in pdf format so if you want to interact with it. It is recommended to knit into html format.)
 
