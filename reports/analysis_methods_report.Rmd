@@ -135,7 +135,7 @@ For the visualisation within each location, we create a bar graph showing the pr
 
 A similar process is applied when visualising consistency across all parkruns, two bar graphs were created with one plotting the number of participants that recurred n times and another grouping the recurrences. 
 
-## Extra helper parkage that used in analysing
+## Extra helper package that used in analysing
 ### OSRM API to estimate the distance between 2 locations on map
 
 OSRM is a routing service based on OpenStreetMap data. This package enables the computation of routes, trips, isochrones and travel distances. In this context, we estimate the travel time by car and kilometric distance between 2 parkruns.
@@ -163,12 +163,21 @@ To make the dataset more useful Puma could get in touch with parkrun about enfor
 Technical clarifications regarding the data analysis follow.
 
 ##Q1: 
+## Q3:
+
+To see the trend of movement across Parkruns among runners, we decided to use a heat map where the x-axis represents the Parkrun a participant currently attends and the y-axis shows the next Parkrun they visit. The proportion in each cell is calculated as the number of participants who ran at one Parkrun and then appeared at another, divided by the total number of runners recorded at the origin Parkrun.(eg: In the first column - 6% of runners from Broadpark visits Scarborough, 40% of runners comeback to Broadpark,...)
+
+The dataset used for this heat map is the clean data that is anonymised (clean_data_anonymise). This is because we are interested in runners appearing in different week and some other missing attributes won't affect to the analysing. This ensures that some missing attributes in a record can be tolerant and keep them to minimize bias in results and allows for a more accurate movement patterns.
 
 ## Q5: Analysing Consistency of Runners
 
 When conducting analysis on the number of consistent parkrun runners, we considered participants who appeared 4 times or more in a location to be consistent (a `r 100*round(4/11, digits=3)`% participation rate). 
 
 The dataset used for this analysis was with the missing data removed (missing_rm_df), since there is no way to tell apart unique individuals with missing data. This reduces the sample size, and when inferences are made about the population, results in the biased assumption that participants with missing data will have the same level of consistency as those with complete data. 
+
+## Q6: 
+
+We use GIS package to show the location of parkruns and use OSRM API to estimate distance between parkruns. 
 
 ## References
 
