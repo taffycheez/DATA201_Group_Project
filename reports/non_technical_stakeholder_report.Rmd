@@ -13,7 +13,7 @@ editor_options:
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo=FALSE, results='hide', fig.keep='all', out.width = "70%", fig.align = "center")
 library(here)
-source(here('r_scripts', '02_anonymise_data.R'))
+source(here('r_scripts', '03_remove_data.R'))
 ```
 
 # Introduction
@@ -26,11 +26,6 @@ runner behavior, focusing on consistency and movement between sites from
 which highlight patterns of runners and location overlap. These insights
 identify unveiling opportunities for Puma to engage with both loyal and
 new runners, guiding decisions for brand visibility and growth.
-
-```{r, load_data, include=TRUE}
-summary(missing_rm_data)
-head(missing_rm_data)
-```
 
 # 1. Which Parkrun provides the best marketing opportunity with the largest number of people ?
 
@@ -54,7 +49,18 @@ aggregate(id~location, clean_data_anonymise, function(x) length(unique(x))) |>
   theme(plot.title = element_text(hjust = 0.5, size = 16)) +
   labs(title = "Unique runner counts by parkrun", x="Location", y="Count of unique runners")
 ```
-Hagley Park is the parkrun that provides the best marketing opportunity, with the largest number of people participating.  
+Finally, it can be seen that Hagley Park consistently has the most
+runner visits by week.
+```{r}
+aggregate(id~location+week, clean_data_anonymise, function(x) length(x)) |>
+  ggplot(aes(x=week, y=id, fill=location)) +
+  geom_bar(stat="identity") +
+  scale_fill_brewer(palette = "Paired") +
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.5, size = 16)) +
+  labs(title = "Runner counts by parkrun and week", x="Week", y="Runner count")
+```
+By all accounts, Hagley Park is the parkrun that provides the best marketing opportunity, with the largest number of people participating.  
 
 # 2. Do new people come each week or is it always the same people ?
 
@@ -180,13 +186,13 @@ highlights this pattern:
 
 -   A majority of participants return to the same Parkrun week after
     week: Hagley (74%), Pegasus (66%), and Foster (66%). These parkrun
-    represent a strong, stable communities of runners.
+    represent strong, stable communities of runners.
 
 -   The heatmap shows that Hagley acts as a hub attracting runners from
-    Broadpark (22%), Halswellquarry (19%), Scarborough (17%), and
+    Broadpark (22%), Halswell Quarry (19%), Scarborough (17%), and
     Riverlution and Pegasus (15%).
 
--   Halswellquarry and Pegasus parkruns see lower percentage of runners
+-   Halswell Quarry and Pegasus parkruns see a lower percentage of runners
     coming from other sites.
 
 Proportion of Runners Moving Between Parkruns heatmap :
@@ -198,18 +204,18 @@ heat_map
 
 Recommendation:
 
--   Puma can capture broad visibility by advertising at central hub
-    sites where attracts a lot of runners from other sites come. Hagley
-    is the best option here.
+-   Puma can capture a broad customer base by advertising at central hub
+    sites which attracts a lot of runners from other sites. Hagley is
+    the best option here.
 
--   Most runners are consistent at one Parkrun, meaning Puma can miss
-    potential customers who persist to appear at local sites
-    (Halswellquarry, Broadpark).
+-   Hpwever, most runners consistently return to the same parkrun
+    location, this approach could lead Puma to miss potential customers
+    who are loyal to one site (e.g. at Halswell Quarry or Pegasus).
 
--   To get the most benefit for the marketing strategies. It is
-    recommended that Puma can prior to Hagley which gives efficient
-    reach into multiple communities from sites, and also mind to smaller
-    local sites to increase depth of engagement with loyalty runners.
+-   To get the most benefit, it is recommended that Puma focuses
+    advertisement at Hagley, giving efficient reach into multiple
+    communities, but also invests in advertisement at smaller sites to
+    increase depth of engagement with local runners.
 
 # 4. Where should they focus their efforts if the target is elite runners?
 
@@ -294,8 +300,6 @@ From the distance map and the heat map above, we can see that the central parkru
 For those parkruns that are geographically distant from the city centre, such as Pegasus and Foster. It is witnessed roughly one-third of runners moving to other places with about half of those participants heading to Hagley, regardless, Hagley is not the closest parkrun to neither Pegasus nor Foster. This implies that there are other factors other than distance play a stronger parts in runners movement such as parkrun's reputation, size or route convenience. In the scope of this dataset, the evidence is not sufficient enough to determine which are the specific characteristics most attract runners move across parkruns.
 
 Recommendation: Distance between parkruns does not strongly predict the amount of participants mixing. Instead, it highlights Hagley as the central hub that attracts most runners from across sites. For Puma marketing strategy, it may be more effective to focus on Hagley parkrun, while also maintaining engagement with more isolated parkruns to retain loyalty local runners.
-
-# Limitation:
 
 # Conclusion:
 
