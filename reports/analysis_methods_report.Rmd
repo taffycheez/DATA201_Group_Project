@@ -173,7 +173,8 @@ Technical clarifications regarding the data analysis follow.
 
 ## Q1: Determining which parkrun has the most people
 
-## Q2: 
+##Q2: Analysing New vs Returning Participants
+We looked at participants across 11 weeks using anonymized IDs to classify them as either new or returning based of if they appear more than once or not. For each location and week; we compared current participants against previous participants. At Week 1 we used it as our baseline where all runners were classified as new and so we calculated new to returning ratios and handled missing data through demographic matching (matching IDs) and location based assumptions.
 
 ## Q3:
 
