@@ -99,9 +99,14 @@ mixing_df <- left_join(location_pair_counts, distance_df, by = c('location_a' = 
 
 # plot mixing of people
 plot_mixing <- ggplot(mixing_df, aes(x=Distance, y=num_both_appear)) + 
-  geom_point()
-plot_mixing
+  geom_point() +
+  theme_classic() +
+  geom_smooth(method = "lm", formula = y ~ log(x), se = FALSE, color="pink") +
+  labs(x="Distance between locations", y="Number of cross-visits")
 
+# Regression summary
+regression_summary <- summary(lm(data = mixing_df, num_both_appear ~ log(Distance)))
+# p < 0.01
 
 # Add layer control to group the routes of a parkrun
 parkrun_map <- parkrun_map %>%
