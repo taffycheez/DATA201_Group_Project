@@ -128,7 +128,15 @@ To find the number of consistent runners across all locations, a separate data f
 
 For the visualisation within each location, we create a bar graph showing the proportions of participants' nth recurrence for that location. A seperate bar graph was created which splits the 3 recurrence counts into 3 groups, 1 recurrence, 2-5 recurrences, and 6 or more recurrences. These were chosen as the groupings for participants because there are likely 3 types of participants in park run events: one offs, consistent participation, and frequent participation. This is to visualise the proportion of runners that are consistent within each park run location and the types of participants for that location. Another graph was created to show the proportion of consistent runners between each location to determine if consistency was different across locations.
 
-A similar process is applied when visualising consistency across all parkruns, two bar graphs were created with one plotting the number of participants that recurred n times and another grouping the recurrences.   
+A similar process is applied when visualising consistency across all parkruns, two bar graphs were created with one plotting the number of participants that recurred n times and another grouping the recurrences. 
+
+## Extra helper parkage that used in analysing
+### OSRM API to estimate the distance between 2 locations on map
+
+OSRM is a routing service based on OpenStreetMap data. This package enables the computation of routes, trips, isochrones and travel distances. In this context, we estimate the travel time by car and kilometric distance between 2 parkruns.
+
+We use osrmRoute(src, dst, osrm.profile) function in which src is the starting point of the route - a data.frame of starting point's longitudes and latitudes, dst is the destination of the route - a data.frame of destination point's longitudes and latitudes and osrm.profile is the routing profile to use - here we set osrm.profile = "car". The output return the shortest path between two points including travel time in minutes and travel distance in kilometers.
+
 
 ## Limitations of Data
 
