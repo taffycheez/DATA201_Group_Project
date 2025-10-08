@@ -32,13 +32,20 @@ Run the cleaning pipeline:
 - GitHub for version control
 
 # Deliverables
-<b> Cleaned Dataset: </b> Gzipped CSV file following tidy data principles
-<b> Methodology Report: </b> Technical documentation of data processing pipeline
-<b> Stakeholder Report: </b> Business-focused insights and recommendations
-<b> Analysis Code: </b> Reproducible R scripts for all analyses
+<b> [Cleaned Dataset:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/data/clean_data) </b> Gzipped CSV file following tidy data principles
+<b> [Methodology Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/analysis_methods_report.Rmd) </b> Technical documentation of data processing pipeline
+<b> [Stakeholder Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/non_technical_stakeholder_report.Rmd) </b> Business-focused insights and recommendations
+<b> [Analysis Code:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/r_scripts) </b> Reproducible R scripts for all analyses
 
 # Acknowledgments/Credits
 Shane, Scott, Varya, Vang
 - Libaries used:  
-    [tidyverse](https://www.tidyverse.org/),[here](https://here.r-lib.org/), [ggplot2](https://ggplot2.tidyverse.org/), [dplyr](https://dplyr.tidyverse.org/), [tidyr](https://tidyr.tidyverse.org/), [leaflet](https://rstudio.github.io/leaflet/), [leaflet.extras](https://www.rdocumentation.org/packages/leaflet.extras/versions/2.0.1), [osrm](https://www.rdocumentation.org/packages/osrm/versions/3.5.1)
+  - [tidyverse](https://www.tidyverse.org/)
+  - [here](https://here.r-lib.org/)
+  - [ggplot2](https://ggplot2.tidyverse.org/)
+  - [dplyr](https://dplyr.tidyverse.org/)
+  - [tidyr](https://tidyr.tidyverse.org/)
+  - [leaflet](https://rstudio.github.io/leaflet/)
+  - [leaflet.extras](https://www.rdocumentation.org/packages/leaflet.extras/versions/2.0.1)
+  - [osrm](https://www.rdocumentation.org/packages/osrm/versions/3.5.1)
 
