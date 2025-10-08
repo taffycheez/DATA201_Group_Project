@@ -1,5 +1,5 @@
 <h1 align="center"><b>Puma Marketing Strategy In Otautahi README</b></h1></h1>
-<p align="center"> Marketing stratagy for Puma on runners in Otautahi from non-profit running events based off of 8-11 weeks of parkrun data </p>p>
+<p align="center"> Marketing stratagy for Puma on runners in Otautahi from non-profit running events based off of 8-11 weeks of parkrun data </p>
 
 # Project Overview
 This repository contains the data analysis and cleaning pipeline for Bad Ass Analytics Ltd's (BAA Ltd) project with Puma. The project analyzes 11 weeks of Parkrun data across multiple locations to identify optimal marketing opportunities and participant behavior patterns.
@@ -16,7 +16,7 @@ The key objectives are to identify the most promising Parkrun locations for mark
   
 # Useage
 Run the cleaning pipeline:
-source("r_scripts/05_sensitivity_anaylsis.R")
+`source("r_scripts/05_sensitivity_anaylsis.R")`
 - Data Descriptions:
   - id - Anonymized participant identifier
   - week - Week number (1-11)
@@ -40,5 +40,5 @@ source("r_scripts/05_sensitivity_anaylsis.R")
 # Acknowledgments/Credits
 Shane, Scott, Varya, Vang
 - Libaries used:  
-    tidyverse, here, ggplot2, dplyr, tidyr, leaflet, leaflet.extras, osrm
+    [tidyverse](https://www.tidyverse.org/),[here](https://here.r-lib.org/), [ggplot2](https://ggplot2.tidyverse.org/), [dplyr](https://dplyr.tidyverse.org/), [tidyr](https://tidyr.tidyverse.org/), [leaflet](https://rstudio.github.io/leaflet/), [leaflet.extras](https://www.rdocumentation.org/packages/leaflet.extras/versions/2.0.1), [osrm](https://www.rdocumentation.org/packages/osrm/versions/3.5.1)
 
