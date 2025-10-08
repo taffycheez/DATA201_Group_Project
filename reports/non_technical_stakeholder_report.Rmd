@@ -238,24 +238,15 @@ It can be seen that as the park with the most runners overall, Hagley Park has b
 
 This can also be visualised using a conditional density plot. The width of each band at a particular age grade represents the probability of a runner of that age grade being found in that location. 
 
-```{r, width = 20, height = 10}
+```{r}
 source(here('r_scripts', 'question_04.R'))
-library(RColorBrewer)
-colors <- brewer.pal(7, "Paired")
-cdplot(location ~ age_grade, 
-       data = clean_data_anonymise, 
-       yaxlabels = NA,
-       col=colors,
-       main = "Conditional densities of location given age grade",
-       xlab = "Age grade")
-par(fig=c(0, 1, 0, 1), oma=c(0, 0, 0, 0), mar=c(0, 0, 0, 0), new=TRUE)
-plot(0, 0, type='n', bty='n', xaxt='n', yaxt='n')
-legend(x = "left",
-       legend = levels(clean_data$location),
-       fill=colors,
-       title = "Location")
+ggplot(clean_data_anonymise, aes(x=age_grade, fill=location)) +
+  geom_density(position='fill', colour=NA) +
+  scale_fill_brewer(palette="Paired") +
+  theme_classic() +
+  labs(x="Age grade", y="")
 ```
-It can be seen that for age grades greater than 40, Hagley Park has the plurality of runners; for age grades greater than 80, it has the majority. Hence, if the target is elite runners, efforts should be focused at Hagley Park.
+It can be seen that for age grades greater than 40, Hagley Park has the plurality of runners; for age grades greater than 90, it has the majority. Hence, if the target is elite runners, efforts should be focused at Hagley Park.
 
 # 5. How many runners are consistent and is consistency different across locations ?
 
