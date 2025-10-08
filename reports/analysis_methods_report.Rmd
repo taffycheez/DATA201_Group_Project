@@ -6,6 +6,7 @@ date: "`r Sys.Date()`"
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+library(here)
 ```
 
 # Introduction
@@ -13,6 +14,8 @@ knitr::opts_chunk$set(echo = TRUE)
 This report details the data processing pipeline for cleaning and consolidating parkrun data from multiple CSVs into a single, structured dataset. Implemented in R using the tidyverse package, the pipeline extracts relevant fields, anonymises the data, and outputs a single gzipped CSV file.
 
 # Contributions
+
+Scott and Varya were the main contributors to the data cleaning process, with the final code being written by Varya. Shane and Varya both worked on anonymising the data and analysing the missing data. Scott worked on Question 2, Varya on Questions 1 and 4, Shane on Question 5, and Ang on Questions 3 and 6, with Shane helping with the linear regression on Question 6. 
 
 # Cleaning the Data
 
@@ -25,7 +28,7 @@ The input data consists of multiple CSV files located in the `data/unclean_data/
 `Age Group` is split into `age_group`, `age_bracket` and `age_grading`. `age_group` shows the abbreviated category a participant belongs to (J = Junior, S = Senior, V = Veteran, M = Male, F = Female); `age_bracket` shows which age interval a participant belongs to (e.g. 20-24). If the age_bracket is 10, the participant is 10 years old or younger. `age_grading` is a measure of athletic performance of the participant compared to the best performance of a parkrun for that age bracket, given as a percentage; the method of calculations is loosely based on the tables produced by World Masters Athletics (WMA), shown below (parkrun Support, 2024).
 
 |  |  |
-|----|----|
+|------------------------------------|------------------------------------|
 | **Age graded Percentage** | **Guidelines as stated by the WMA** |
 | Above 100% | Usually, at least, a record setting performance for that age and distance |
 | 100% | Approximate world record level |
@@ -44,7 +47,7 @@ The `position` variable shows the participants race position within that race, w
 
 ### Overall Interpretation
 
-![Screenshot of the first entry in the 'broadpark_results_142' file.](Screenshot%202025-09-20%20114008.png)
+![Screenshot of the first entry in the 'broadpark_results_142' file.](report_image)
 
 The above entry shows that in the 142nd week of parkruns in the Broadpark area, a female with 51 parkruns was 1st in the parkrun for that week, both overall and amongst females. She is a member of the milestone club for 50 parkruns, and in the Senior Women age group and the 20-24 age bracket, and her age grading for that run was 74.00%. Her time was 20:00 and her personal best was 19:20. For anonymity, the name has been removed.
 
@@ -81,7 +84,8 @@ parkrun_data <- parkrun_data |>
 Variables which were expected to be the same for one person were name and gender. Age bracket and age group could also be the same, but as the dataset extends across 11 weeks, they could also change. num_parkruns was added as a distinguishing variable, as it appeared to effectively distinguish people with the same name but different age brackets or average times. Using only first name and last name resulted in 5016 observations; adding num_parkruns resulted in 5046. Adding gender did not result in additional unique observations.
 
 ```{r unique_counts}
-# Code used to count the number of unique observations of a combination of variables - here, for distinct first and last name
+# Code used to count the number of unique observations of a combination of variables - here, for distinct name and num_parkruns
+source('r_scripts', '01_cleaning_parkruns')
 nrow(clean_data |> 
        distinct(name, num_parkruns))
 
@@ -91,6 +95,7 @@ To anonymise the dataset, we used `cur_group_id()` from `dplyr`, which generates
 
 ```{r}
 # Generating unique IDs
+source('r_scripts', '01_cleaning_parkruns')
 clean_data <- clean_data |> 
   group_by(name, num_parkruns) |>
   mutate(id = cur_group_id()) |>
@@ -137,10 +142,33 @@ OSRM is a routing service based on OpenStreetMap data. This package enables the 
 
 We use osrmRoute(src, dst, osrm.profile) function in which src is the starting point of the route - a data.frame of starting point's longitudes and latitudes, dst is the destination of the route - a data.frame of destination point's longitudes and latitudes and osrm.profile is the routing profile to use - here we set osrm.profile = "car". The output return the shortest path between two points including travel time in minutes and travel distance in kilometers.
 
-
 ## Limitations of Data
 
+The main issue with the data was regarding NA values. There were 1325 observations with identifying information (name, gender, age bracket) missing, which is 8.4% of the total data and 20.8% of unique data (if every NA value is considered to be unique); this can introduce statistical bias and reduce the validity of conclusions. 
+
+```{r}
+# Counting NA values
+source(here('r_scripts', '01_cleaning_parkruns.R'))
+count(clean_data |> filter(is.na(name), is.na(gender), is.na(age_bracket)))
+```
+
+NA data is likely to have a higher proportion of unique values, but this proportion cannot be measured, introducing bias in any analysis done in regards to unique people. NA data could also have different distributions of variables such as age grade, gender, and age bracket, further introducing bias. 
+
 ## Future improvements
+
+To make the dataset more useful Puma could get in touch with parkrun about enforcing mandatory barcode scanning for parkrun participation. This would vastly reduce missingness in the data, increasing its statistical power. 
+
+# Analysing the data
+
+Technical clarifications regarding the data analysis follow.
+
+##Q1: 
+
+## Q5: Analysing Consistency of Runners
+
+When conducting analysis on the number of consistent parkrun runners, we considered participants who appeared 4 times or more in a location to be consistent (a `r 100*round(4/11, digits=3)`% participation rate). 
+
+The dataset used for this analysis was with the missing data removed (missing_rm_df), since there is no way to tell apart unique individuals with missing data. This reduces the sample size, and when inferences are made about the population, results in the biased assumption that participants with missing data will have the same level of consistency as those with complete data. 
 
 ## References
 
