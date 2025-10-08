@@ -30,6 +30,6 @@ being used will also be described so that the code base can be maintained by the
 
 # Acknowledgments/Credits
 Shane, Scott, Varya, Vang
-   Libaries used:
+- Libaries used:  
     tidyverse, here, ggplot2, dplyr, tidyr, leaflet, leaflet.extras, osrm
 
