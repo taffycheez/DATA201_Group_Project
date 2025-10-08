@@ -192,7 +192,11 @@ The dataset used for this analysis was with the missing data removed (missing_rm
 
 ## Q6: Analysis of mixing between locations
 
-We use GIS package to show the location of parkruns and use OSRM API to estimate distance between parkruns. 
+We use leaflet package to generate interactive map location of parkruns and use OSRM API to estimate distance between parkruns. (However the interactive map will not be generated in pdf format so if you want to interact with it. It is recommended to knit into html format.)
+
+To examine whether the distance between Parkruns predicts the level of participant mixing, we combined spatial analysis with behavioural overlap data. We calculated the number of shared participants between each pair of Parkruns using a function - pairwise_count - which takes 2 dataframes recording runners from 2 parkruns and the output is number of overlap runners appeared in both parkruns. These counts were joined with the calculated distance data to create a pairwise dataset of distance versus runner overlap - stored in mixing_df
+
+A scatter plot visualises the relationship between Parkruns distance and the number of shared participants. A log-transformed regression line was fitted to the data to capture the non-linear pattern observed, which allows a more accurate and high confident (p < 0.01) of whether geographical proximity influences the degree of participant mixing across Parkruns.
 
 ## References
 
