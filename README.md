@@ -1,7 +1,10 @@
 <h1 align="center"><b>Puma Marketing Strategy In Otautahi README</b></h1></h1>
+<p align="center"> Marketing stratagy for Puma on runners in Otautahi from non-profit running events based off of 8-11 weeks of parkrun data </p>p>
 
 # Project Overview
-This repository contains the data analysis and cleaning pipeline for Puma's marketing strategy optimization in Ōtautahi Parkrun events. The project analyzes 11 weeks of Parkrun data across multiple locations to identify optimal marketing opportunities and participant behavior patterns.
+This repository contains the data analysis and cleaning pipeline for Bad Ass Analytics Ltd's (BAA Ltd) project with Puma. The project analyzes 11 weeks of Parkrun data across multiple locations to identify optimal marketing opportunities and participant behavior patterns.
+
+The key objectives are to identify the most promising Parkrun locations for marketing, and to understand the runners behavior and conistancy; and determine how runners move between differnet events. The final output will equip Puma with actionable reccomendations and provide their Data Scienctists with a clean, anonymized dataset for future investigations.
 
 # FQA
 - Which Parkrun location offers the best marketing opportunity?
