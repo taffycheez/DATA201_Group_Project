@@ -66,6 +66,7 @@ for (i in 1:(nrow(parkrun_loc))) {
         popup = paste0(parkrun_loc$parkrun[i], " → ", parkrun_loc$parkrun[j], "<br>",
                        "Distance: ", round(dist_km, 2), " km", "<br>", "Time taken: ", convert_time(time_taken))
       )
+    }
   }
 }
 
