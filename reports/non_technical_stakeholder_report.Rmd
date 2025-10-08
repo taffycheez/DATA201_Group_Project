@@ -280,9 +280,9 @@ The second bar graphs further illustrates this difference where the Pegasus and 
 plot_recurrence_total
 #plot_recurrence_total_grouped
 ```
-The third graph show that out of 5033 unique participants, around 2300 only participated once overall from the given data set. Furthermore from the participants that participated 2 to 5 times which is around 1900, around 760 participiated twice and 490 participated three times overall. This means that out of all unique participants, `r 100*round((2300 + 760 + 490)/5033, digits=4)`% participated 3 times or less which is not enough runs to be considered consistent. So, only `r 5033 - 2300 - 760 - 490` participants ran consistently (less than 30%).
+The third graph show that out of 5046 unique participants, around 2300 only participated once overall from the given data set. Furthermore from the participants that participated 2 to 5 times which is around 1900, around 760 participiated twice and 490 participated three times overall. This means that out of all unique participants, `r 100*round((2300 + 760 + 490)/5046, digits=4)`% participated 3 times or less which is not enough runs to be considered consistent. So, only `r 5046 - 2300 - 760 - 490` participants ran consistently (less than 30%).
 
-In conclusion, different locations have different amounts of consistent runners, particularly Pegasus and Foster having a higher proportion of consistent runners while the Halswell Quarry and Riverlution parkruns have a higher proportion of one off runners. From counting all parkrun participants, around `r 100*round((2300 + 760 + 490)/5033, digits=4)` ran 3 or less times overall and cannot be considered consistent, therefore less than 30% or `r 5033 - 2300 - 760 - 490` ran consistently.
+In conclusion, different locations have different amounts of consistent runners, particularly Pegasus and Foster having a higher proportion of consistent runners while the Halswell Quarry and Riverlution parkruns have a higher proportion of one off runners. From counting all parkrun participants, around `r 100*round((2300 + 760 + 490)/5033, digits=4)` ran 3 or less times overall and cannot be considered consistent, therefore less than 30% or `r 5046 - 2300 - 760 - 490` ran consistently.
 
 # 6.Does the distance between Parkrun locations predict the amount of mixing of people between those locations ?
 ```{r}

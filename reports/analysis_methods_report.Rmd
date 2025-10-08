@@ -107,7 +107,7 @@ clean_data <- clean_data |>
 
 ### What data is missing?
 
-The most common missing values are **club**, **volunteer_club**, and **milestone_club**, which are not likely to be an issue in analysis. There were also 17 values where `name` was missing, but other identifying information (`num_parkruns`, `gender`, `age_bracket` etc.) were present. The most concerning missing data is when people did not scan their unique barcode, meaning no identifying information was recorded - all variables are `NA` except for `location`, `week`, and `position`.
+The most common missing values are **club**, **volunteer_club**, and **milestone_club**, which are not likely to be an issue in analysis as there is no requirement for these variables to have values. There were also 17 values where `name` was missing, but other identifying information (`num_parkruns`, `gender`, `age_bracket` etc.) were present. The most concerning missing data is when people did not scan their unique barcode, meaning no identifying information was recorded - all variables are `NA` except for `location`, `week`, and `position`.
 
 ### Type of missingness
 
@@ -128,7 +128,6 @@ For those with all identifying data missing, anonymisation was carried out by as
 OSRM is a routing service based on OpenStreetMap data. This package enables the computation of routes, trips, isochrones and travel distances. In this context, we estimate the travel time by car and kilometric distance between 2 parkruns.
 
 We use osrmRoute(src, dst, osrm.profile) function in which src is the starting point of the route - a data.frame of starting point's longitudes and latitudes, dst is the destination of the route - a data.frame of destination point's longitudes and latitudes and osrm.profile is the routing profile to use - here we set osrm.profile = "car". The output return the shortest path between two points including travel time in minutes and travel distance in kilometers.
-
 
 When computing mixing between locations, for each pairwise of parkrun locations, we consider one unique person. For this unique person, we take the number of times they participated from either parkrun and take the minimum value. We take the minimum because it's the number of times that participant attended both parkrun locations. We then repeat this process of getting minimum participation for all unique ids that appeared in both locations and compute the total sum. The resulting sum shows the total number of times participants participated in both parkruns within the given dataset. We then create a dataframe where for each pairwise cominbation of locations, show the distance between the two locations and the number of mixing.
 
@@ -152,7 +151,7 @@ Additionally, data is only collected over 11 weeks. Ideally, there would be data
 
 ## Future improvements
 
-To make the dataset more useful Puma could get in touch with parkrun about enforcing mandatory barcode scanning for parkrun participation. This would vastly reduce missingness in the data, increasing its statistical power. Additionally, parkrun could generate a unique ID for each account made, ensuring unique people are correctly identified. Finally, more data could be collected over a longer period of time. 
+To make the dataset more useful Puma could get in touch with parkrun about enforcing mandatory barcode scanning for parkrun participation. This would vastly reduce missingness in the data, increasing its statistical power. Additionally, parkrun could generate a unique ID for each account made, ensuring unique people are correctly identified. Finally, more data could be collected over a longer period of time to increase the sample size. 
 
 # Analysing the data
 
@@ -188,7 +187,7 @@ To find the number of consistent runners within location, the data set (recurren
 
 To find the number of consistent runners across all locations, a separate data frame (recurrence_count_df) was created to account for participants running at different parkrun locations. This dataframe was created using similar methods as recurrence_df but without grouping by location.
 
-For the visualisation within each location, we create a bar graph showing the proportions of participants' nth recurrence for that location. A seperate bar graph was created which splits the 3 recurrence counts into 3 groups, 1 recurrence, 2-5 recurrences, and 6 or more recurrences. These were chosen as the groupings for participants because there are likely 3 types of participants in park run events: one offs, consistent participation, and frequent participation. This is to visualise the proportion of runners that are consistent within each park run location and the types of participants for that location. Another graph was created to show the proportion of consistent runners between each location to determine if consistency was different across locations.
+For the visualisation within each location, we create a bar graph showing the proportions of participants' nth recurrence for that location. A second bar graph was created which splits the 3 recurrence counts into 3 groups, 1 recurrence, 2-5 recurrences, and 6 or more recurrences. These were chosen as the groupings for participants because there are likely 3 types of participants in park run events: one offs, consistent participation, and frequent participation. This is to visualise the proportion of runners that are consistent within each park run location and the types of participants for that location. Another graph was created to show the proportion of consistent runners between each location to determine if consistency was different across locations.
 
 A similar process is applied when visualising consistency across all parkruns, two bar graphs were created with one plotting the number of participants that recurred n times and another grouping the recurrences. 
 
