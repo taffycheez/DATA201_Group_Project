@@ -1,8 +1,4 @@
-<p align="center"><b>Puma Marketing Strategy In Otautahi README</b></p>
-
-This is a Markdown document that is rendered on the GitHub repository page describing the code. It will outline
-the purpose, and list each script with a brief description on what it is doing and any requirements. All datasets
-being used will also be described so that the code base can be maintained by the clients Data Scientists.
+<h1 align="center"><b>Puma Marketing Strategy In Otautahi README</b></h1></h1>
 
 # Project Overview
 This repository contains the data analysis and cleaning pipeline for Puma's marketing strategy optimization in Ōtautahi Parkrun events. The project analyzes 11 weeks of Parkrun data across multiple locations to identify optimal marketing opportunities and participant behavior patterns.
