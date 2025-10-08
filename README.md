@@ -32,10 +32,10 @@ Run the cleaning pipeline:
 - GitHub for version control
 
 # Deliverables
-<b> [Cleaned Dataset:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/data/clean_data) </b> Gzipped CSV file following tidy data principles
-<b> [Methodology Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/analysis_methods_report.Rmd) </b> Technical documentation of data processing pipeline
-<b> [Stakeholder Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/non_technical_stakeholder_report.Rmd) </b> Business-focused insights and recommendations
-<b> [Analysis Code:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/r_scripts) </b> Reproducible R scripts for all analyses
+- <b> [Cleaned Dataset:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/data/clean_data) </b> Gzipped CSV file following tidy data principles
+- <b> [Methodology Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/analysis_methods_report.Rmd) </b> Technical documentation of data processing pipeline
+- <b> [Stakeholder Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/non_technical_stakeholder_report.Rmd) </b> Business-focused insights and recommendations
+- <b> [Analysis Code:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/r_scripts) </b> Reproducible R scripts for all analyses
 
 # Acknowledgments/Credits
 Shane, Scott, Varya, Vang
