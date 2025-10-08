@@ -1,6 +1,5 @@
 library(leaflet)
 library(leaflet.extras)
-library(geosphere)
 library(osrm)
 #install.packages('osrm')
 
@@ -15,9 +14,10 @@ convert_time <- function(mins){
   }
 }
 
+distance_df = data.frame()
 # Define the lng and lat for each parkrun on the map
 parkrun_loc <- data.frame(
-  parkrun = c("Broadpark", "Hagley", "Foster", "Pegasus", "Riverlution", "Scarborough", "Halswell Quarry"),
+  parkrun = c("Broadpark", "Hagley", "Foster", "Pegasus", "Riverlution", "Scarborough", "HalswellQuarry"),
   lng = c(172.72, 172.62, 172.38, 172.69, 172.66, 172.77, 172.58),
   lat = c(-43.48, -43.53, -43.6, -43.31, -43.52, -43.57, -43.59)
 )
@@ -46,6 +46,15 @@ for (i in 1:(nrow(parkrun_loc))) {
     
     # Distance between each pair of parkrun travel by car
     dist_km <- route$distance
+    if (parkrun_loc$parkrun[i] != parkrun_loc$parkrun[j]) {
+      new_row <- data.frame(
+        Start = tolower(parkrun_loc$parkrun[i]),
+        Destination = tolower(parkrun_loc$parkrun[j]),
+        Distance = dist_km
+      )
+      distance_df <- rbind(distance_df, new_row)
+      
+    }
     time_taken <- route$duration
     # Add route lines
     parkrun_map <- parkrun_map %>%
@@ -60,6 +69,26 @@ for (i in 1:(nrow(parkrun_loc))) {
       )
   }
 }
+
+runners_intersection <- function(set_runners_parkrun1, set_runners_parkrun2){
+  intersection <- merge(set_runners_parkrun1, set_runners_parkrun2, by = "id")
+  num_row <- nrow(unique(intersection))
+  return (num_row)
+}
+
+intersection_parkrun = data.frame()
+
+for (i in 1:(nrow(parkrun_loc))) {
+  set_parkrun_1 <- clean_data_anonymise_missing%>% filter(location==tolower(parkrun_loc$parkrun[i]))
+  for (j in 1:nrow(parkrun_loc)) {
+    if (parkrun_loc$parkrun[i] != parkrun_loc$parkrun[j]){
+      set_parkrun_2 <- clean_data_anonymise_missing%>% filter(location==tolower(parkrun_loc$parkrun[j]))
+      overlap <- runners_intersection(set_parkrun_1, set_parkrun_2)
+      intersection_parkrun <- rbind(intersection_parkrun, c(parkrun_loc$parkrun[i], parkrun_loc$parkrun[j],overlap))
+    }
+  }
+}
+
 
 # Add layer control to group the routes of a parkrun
 parkrun_map <- parkrun_map %>%
