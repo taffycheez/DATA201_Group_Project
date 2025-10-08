@@ -18,7 +18,9 @@ clean_data_all_na_id <- clean_data |>
   ungroup() |>
   select(id, !name)
 
-# Anonymise data by grouping by num_parkruns and name, and making the same proportion of NA values 
+# Anonymise data by grouping by num_parkruns and name, 
+# or num_parkruns, gender, and age_bracket if name is NA,
+# and making the same proportion of NA values 
 # unique as in the non-missing data for that location
 # The other NA values are assigned an id of 0. 
 
@@ -38,7 +40,7 @@ clean_data_anonymise <- clean_data |>
   mutate(nm_id = ifelse(is.na(name), NA, cur_group_id())) |>
   ungroup() |>
   group_by(num_parkruns, gender, age_bracket) |>
-  mutate(nm_id = ifelse(is.na(gender), NA, cur_group_id())) |>
+  mutate(nm_id = ifelse(is.na(nm_id), (ifelse(is.na(gender), NA, cur_group_id())), nm_id)) |>
   ungroup() |>
   left_join(unique_proportions, by = "location") |>
   mutate(random = runif(n()), na_id = ifelse(is.na(name) & random <= proportion, row_number(), NA)) |>
