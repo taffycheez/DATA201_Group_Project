@@ -1,4 +1,4 @@
-Puma Marketing Strategy In Otautahi README
+<p align="center"><b>Puma Marketing Strategy In Otautahi README</b></p>
 
 This is a Markdown document that is rendered on the GitHub repository page describing the code. It will outline
 the purpose, and list each script with a brief description on what it is doing and any requirements. All datasets
