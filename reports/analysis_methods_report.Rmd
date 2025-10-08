@@ -154,15 +154,25 @@ count(clean_data |> filter(is.na(name), is.na(gender), is.na(age_bracket)))
 
 NA data is likely to have a higher proportion of unique values, but this proportion cannot be measured, introducing bias in any analysis done in regards to unique people. NA data could also have different distributions of variables such as age grade, gender, and age bracket, further introducing bias. 
 
+Another limitation is that unique people are identified from variables such as name and num_parkruns; it could, in theory, occur that two people have the same name and have run the same number of parkruns, and thus are associated with one identity, despite being separate. 
+
+Additionally, data is only collected over 11 weeks. Ideally, there would be data from a longer time period, which would enable better analysis of mixing between locations and consistency over time. This would also enable seasonal fluctuations to be analysed, such as participant flux throughout the year, and whether different seasons impact mixing between locations, allowing Puma to further optimise their advertising (for example, having special campaigns around the New Year, when there is likely to be an increase in participants).
+
 ## Future improvements
 
-To make the dataset more useful Puma could get in touch with parkrun about enforcing mandatory barcode scanning for parkrun participation. This would vastly reduce missingness in the data, increasing its statistical power. 
+To make the dataset more useful Puma could get in touch with parkrun about enforcing mandatory barcode scanning for parkrun participation. This would vastly reduce missingness in the data, increasing its statistical power. Additionally, parkrun could generate a unique ID for each account made, ensuring unique people are correctly identified. Finally, more data could be collected over a longer period of time. 
 
 # Analysing the data
 
 Technical clarifications regarding the data analysis follow.
 
-##Q1: 
+## Q1: Determining which parkrun has the most people
+
+## Q2: 
+
+## Q3:
+
+## Q4: Elite runners across parkruns
 
 ## Q5: Analysing Consistency of Runners
 
