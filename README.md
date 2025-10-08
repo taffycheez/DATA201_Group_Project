@@ -1,0 +1,51 @@
+<h1 align="center"><b>Puma Marketing Strategy In Otautahi README</b></h1></h1>
+<p align="center"> Marketing stratagy for Puma on runners in Otautahi from non-profit running events based off of 8-11 weeks of parkrun data </p>
+
+# Project Overview
+This repository contains the data analysis and cleaning pipeline for Bad Ass Analytics Ltd's (BAA Ltd) project with Puma. The project analyzes 11 weeks of Parkrun data across multiple locations to identify optimal marketing opportunities and participant behavior patterns.
+
+The key objectives are to identify the most promising Parkrun locations for marketing, and to understand the runners behavior and conistancy; and determine how runners move between differnet events. The final output will equip Puma with actionable reccomendations and provide their Data Scienctists with a clean, anonymized dataset for future investigations.
+
+# FQA
+- Which Parkrun location offers the best marketing opportunity?
+- Are participants mostly new or returning each week?
+- Do people move between different Parkrun locations?
+- Where should Puma focus efforts to target elite runners?
+- How consistent are runners across different locations?
+- Does distance between locations predict participant mixing?
+  
+# Useage
+Run the cleaning pipeline:
+`source("r_scripts/05_sensitivity_anaylsis.R")`
+- Data Descriptions:
+  - id - Anonymized participant identifier
+  - week - Week number (1-11)
+  - parkrun - Location name
+  - sex - Participant gender
+  - age - Age group/bracket
+  - club - Running club affiliation
+  - time - Run completion time
+
+# Requirements
+- R programming language
+- Tidyverse package ecosystem
+- GitHub for version control
+
+# Deliverables
+- <b> [Cleaned Dataset:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/data/clean_data) </b> Gzipped CSV file following tidy data principles
+- <b> [Methodology Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/analysis_methods_report.Rmd) </b> Technical documentation of data processing pipeline
+- <b> [Stakeholder Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/non_technical_stakeholder_report.Rmd) </b> Business-focused insights and recommendations
+- <b> [Analysis Code:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/r_scripts) </b> Reproducible R scripts for all analyses
+
+# Acknowledgments/Credits
+Shane, Scott, Varya, Vang
+- Libaries used:  
+  - [tidyverse](https://www.tidyverse.org/)
+  - [here](https://here.r-lib.org/)
+  - [ggplot2](https://ggplot2.tidyverse.org/)
+  - [dplyr](https://dplyr.tidyverse.org/)
+  - [tidyr](https://tidyr.tidyverse.org/)
+  - [leaflet](https://rstudio.github.io/leaflet/)
+  - [leaflet.extras](https://www.rdocumentation.org/packages/leaflet.extras/versions/2.0.1)
+  - [osrm](https://www.rdocumentation.org/packages/osrm/versions/3.5.1)
+

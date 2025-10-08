@@ -1,37 +1,25 @@
 library(ggplot2)
 source(here('r_scripts','03_remove_data.R'))
 
-
-unique_ppl <- missing_rm_data %>%
-  count(id)
-
-hist(unique_ppl$n,
-     main = "Distribution of ID occurences in non-missing data",
-     xlab = "Number of ID occurences")
-
-# Get rows in which all but position, location, and week are missing
-missing_data <- clean_data |>
-  filter(is.na(gender))
-
 # Get count of missing observations in full data set
-missing_values_count <- missing_data %>%
+missing_values_count <- clean_data_all_na_id %>%
+  filter(is.na(gender)) |>
   count(location, name = "count")
 
 # Calculate proportion of missing observations form each location
-missing_prop <- clean_data %>%
+missing_prop <- clean_data_all_na_id %>%
   count(location, name = "total_count") %>%
   left_join(missing_values_count, by="location"
   ) %>%
   mutate(proportion = count/total_count)
 missing_prop
 
-
 # Plot proportion of missing values
 ggplot(data=missing_prop, aes(x=location, y=proportion)) +
   geom_bar(stat="identity")
 
 
-# Create teable to perform chi-squared test to see if missingness is independent 
+# Create table to perform chi-squared test to see if missingness is independent 
 # of location
 missing_df = clean_data_anonymise %>%
   mutate(is_missing = is.na(gender)) %>%
@@ -43,8 +31,7 @@ chi_table
 chi_result <- chisq.test(chi_table)
 chi_result
 chi_result$p.value
-# p < 0.05, what to do??
-
+# p < 0.05 - different locations have different missingness, which will introduce bias
 
 # Give count and difference of observations before and after removal of missing values 
 # for each park run event
@@ -68,7 +55,7 @@ missing_prop_week <- clean_data %>%
 ggplot(data=missing_prop_week, aes(x=week_mapped, y=proportion)) +
   geom_bar(stat="identity")
 
-# Get proportion of unique values amongst non-missing data for each location
+# Get proportion of unique values among non-missing data for each location
 unique_prop_by_location <- missing_rm_data |>
   group_by(location) |>
   summarise(total_rows = n(),
@@ -78,3 +65,5 @@ unique_prop_by_location <- missing_rm_data |>
 # Plot proportion of unique values for each location
 ggplot(data=unique_prop_by_location, aes(x=location, y=proportion)) +
   geom_bar(stat="identity")
+
+# Proportion of unique values is different. 
