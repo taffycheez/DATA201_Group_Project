@@ -83,7 +83,8 @@ pairwise_count <- function(loc_a, loc_b, parkrun_df=missing_rm_data) {
   return(total_intersect)
 }
 
-location_pair = combn(tolower(levels(missing_rm_data$location)), 2) %>%
+
+location_pair_counts = combn(tolower(levels(missing_rm_data$location)), 2) %>%
   t() %>%
   as.data.frame() %>%
   rename(
@@ -92,9 +93,15 @@ location_pair = combn(tolower(levels(missing_rm_data$location)), 2) %>%
   ) %>%
   mutate(num_both_appear = mapply(pairwise_count,location_a, location_b))
 
-result <- pairwise_count('halswellquarry', 'broadpark')
-print(result)
-result = mapply(pairwise_count, location_pair$location_a, location_pair$location_b)
+
+# Join distance_df and location_pair_counts
+mixing_df <- left_join(location_pair_counts, distance_df, by = c('location_a' = 'Start', 'location_b' = 'Destination'))
+
+# plot mixing of people
+plot_mixing <- ggplot(mixing_df, aes(x=Distance, y=num_both_appear)) + 
+  geom_point()
+plot_mixing
+
 
 # Add layer control to group the routes of a parkrun
 parkrun_map <- parkrun_map %>%
