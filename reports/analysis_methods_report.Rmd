@@ -159,8 +159,9 @@ To make the dataset more useful Puma could get in touch with parkrun about enfor
 Technical clarifications regarding the data analysis follow.
 
 ## Q1: Determining which parkrun has the most people
+For this question, we used a simple bar chart showing overall counts of runners at each location, as well as a stacked bar chart which showed the same information by week. Exact counts of unique runners are not known due to missing data. Hence, the analysis was also done for a dataset with all missing values removed, and for a dataset where all missing values are considered to be unique (conducted in `05_sensitivity_analysis.R`). Both resulted in the same conclusion. 
 
-##Q2: Analysing New vs Returning Participants
+## Q2: Analysing New vs Returning Participants
 We looked at participants across 11 weeks using anonymized IDs to classify them as either new or returning based of if they appear more than once or not. For each location and week; we compared current participants against previous participants. At Week 1 we used it as our baseline where all runners were classified as new and so we calculated new to returning ratios and handled missing data through demographic matching (matching IDs) and location based assumptions.
 
 ## Q3: Analysing movement of runners across parkruns
@@ -170,6 +171,8 @@ To see the trend of movement across Parkruns among runners, we decided to use a 
 The dataset used for this heat map is the clean data that is anonymised (clean_data_anonymise). This is because we are interested in runners appearing in different week and some other missing attributes won't affect to the analysing. This ensures that some missing attributes in a record can be tolerant and keep them to minimize bias in results and allows for a more accurate movement patterns.
 
 ## Q4: Elite runners across parkruns
+
+As in Q1, simple bar charts were used showing counts of 'elite' (age grade > 60) runners in each location. A conditional density plot was also created. Both automatically used complete cases imputation to remove data with no age grade. 
 
 ## Q5: Analysing Consistency of Runners
 
