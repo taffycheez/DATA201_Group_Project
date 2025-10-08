@@ -3,7 +3,9 @@
 #' This script uses tidyverse to combine many files containing parkrun data into
 #' one gzipped csv file. 
 
-
+if (!requireNamespace('here', quietly = TRUE)) {
+  install.packages('here')
+}
 library(tidyverse)
 library(here)
 
