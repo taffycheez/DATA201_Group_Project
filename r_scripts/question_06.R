@@ -108,7 +108,9 @@ plot_mixing <- ggplot(mixing_df, aes(x=Distance, y=num_both_appear)) +
   geom_point() +
   theme_classic() +
   geom_smooth(method = "lm", formula = y ~ log(x), se = FALSE, color="pink") +
-  labs(x="Distance between locations", y="Number of cross-visits")
+  labs(x="Distance between locations", 
+       y="Number of cross-visits",
+       title = "Relationship between Parkrun distance and number of runners overlap")
 
 
 # Regression summary
