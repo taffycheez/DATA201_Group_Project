@@ -162,7 +162,7 @@ ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = pa
     linetype = "Participant Type"
   ) +
   scale_color_manual(
-    values = c("broadpark" = "red", "foster" = "blue", "hagley" = "green", "pegasus" = "yellow", "riverlution" = "pink", "scarborough" = "purple","halswellquarry" = "orange")
+    values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
   ) +
   scale_linetype_manual(
     values = c("New Participants" = "solid", "Returning Participants" = "dashed")
