@@ -311,6 +311,7 @@ mean on average, each participant ran around every 2 to 3 weeks.s This
 lower estimate allows for a lenient view of classifying participants as
 consistent.
 
+To measure consistency, participants who ran 4 or more times across all parkruns from the data set will be counted as consistent. This would mean on average, each participant ran around every 2 to 3 weeks. This lower estimate allows for a lenient view of classifying participants as consistent.
 ```{r question_5_plots_1_2}
 plot_recurrence_prop
 plot_reccurence_group
@@ -333,6 +334,9 @@ higher proportion of consistent runners than other locations such as
 Riverlution and Halswell Quarry which exhibit a higher proportion of one
 off runners.
 
+From the first bar graph, it shows that the majority of participants from each location did not return over the next 11 weeks. Parkrun locations that have a high proportion of single recurring participants are Halswell quarry, and Riverlution with around 70% of one time participants. However, Parkrun locations such as Foster and Pegasus have a higher proportion of returning runners with Foster having 35% of participants returning 2 to 5 times and 13% returning 6 or more times, and Pegasus having 34% returning 2 to 5 times and 15% returning 6 or more times.
+
+This means that some locations including Foster and Pegasus have a higher proportion of consistent runners than other locations such as Riverlution and Halswell Quarry which have a higher proportion of one off runners.
 ```{r question_5_plots_3}
 plot_location_prop
 ```
@@ -370,13 +374,18 @@ have a higher proportion of one off runners. From counting all parkrun
 participants, around `r 100*round((2300 + 760 + 490)/5033, digits=4)`
 ran 3 or less times overall and cannot be considered consistent,
 therefore less than 30% or `r 5033 - 2300 - 760 - 490` ran consistently.
+The third graph show that out of 5046 unique participants, around 2300 only participated once overall from the given data set. Furthermore from the participants that participated 2 to 5 times which is around 1900, around 760 participiated twice and 490 participated three times overall. This means that out of all unique participants, `r 100*round((2300 + 760 + 490)/5046, digits=4)`% participated 3 times or less which is not enough runs to be considered consistent. So, only `r 5046 - 2300 - 760 - 490` participants ran consistently (less than 30%).
+
+In conclusion, different locations have different amounts of consistent runners, particularly Pegasus and Foster having a higher proportion of consistent runners while the Halswell Quarry and Riverlution parkruns have a higher proportion of one off runners. From counting all parkrun participants, around `r 100*round((2300 + 760 + 490)/5033, digits=4)` ran 3 or less times overall and cannot be considered consistent, therefore less than 30% or `r 5046 - 2300 - 760 - 490` ran consistently.
 
 # 6.Does the distance between Parkrun locations predict the amount of mixing of people between those locations ?
 
 ```{r}
 source(here('r_scripts', 'Question_06.R'))
 heat_maphttp://127.0.0.1:13951/graphics/7f803bc1-f25f-4b4e-a956-4efa8653bbfb.png
+heat_map
 parkrun_map
+plot_mixing
 ```
 
 The scatter plot - Relationship between Parkrun distance and number of
@@ -414,6 +423,8 @@ while also maintaining engagement with more isolated parkruns to retain
 loyalty local runners.
 
 # Conclusion:
+
+
 
 # Appendix: if we need to add more graph or explain some terminology. Otherwise, we will remove later.
 

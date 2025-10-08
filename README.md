@@ -1,11 +1,10 @@
-<p align="center"><b>Puma Marketing Strategy In Otautahi README</b></p>
-
-This is a Markdown document that is rendered on the GitHub repository page describing the code. It will outline
-the purpose, and list each script with a brief description on what it is doing and any requirements. All datasets
-being used will also be described so that the code base can be maintained by the clients Data Scientists.
+<h1 align="center"><b>Puma Marketing Strategy In Otautahi README</b></h1></h1>
+<p align="center"> Marketing stratagy for Puma on runners in Otautahi from non-profit running events based off of 8-11 weeks of parkrun data </p>
 
 # Project Overview
-This repository contains the data analysis and cleaning pipeline for Puma's marketing strategy optimization in Ōtautahi Parkrun events. The project analyzes 11 weeks of Parkrun data across multiple locations to identify optimal marketing opportunities and participant behavior patterns.
+This repository contains the data analysis and cleaning pipeline for Bad Ass Analytics Ltd's (BAA Ltd) project with Puma. The project analyzes 11 weeks of Parkrun data across multiple locations to identify optimal marketing opportunities and participant behavior patterns.
+
+The key objectives are to identify the most promising Parkrun locations for marketing, and to understand the runners behavior and conistancy; and determine how runners move between differnet events. The final output will equip Puma with actionable reccomendations and provide their Data Scienctists with a clean, anonymized dataset for future investigations.
 
 # FQA
 - Which Parkrun location offers the best marketing opportunity?
@@ -16,8 +15,15 @@ This repository contains the data analysis and cleaning pipeline for Puma's mark
 - Does distance between locations predict participant mixing?
   
 # Useage
+Add to version control:
+In RStudio go to `File` > `New Project` > `Version Control` > `Git` > Repository URL: `https://github.com/DATA422-DATA201-25S2/lab_03_group_a.git`
+
+Install Packages:
+Go to `01_cleaning_parkruns.R` and run lines 6 to 10
+
 Run the cleaning pipeline:
-source("r_scripts/05_sensitivity_anaylsis.R")
+`source("r_scripts/05_sensitivity_anaylsis.R")`
+
 - Data Descriptions:
   - id - Anonymized participant identifier
   - week - Week number (1-11)
@@ -33,13 +39,20 @@ source("r_scripts/05_sensitivity_anaylsis.R")
 - GitHub for version control
 
 # Deliverables
-<b> Cleaned Dataset: </b> Gzipped CSV file following tidy data principles
-<b> Methodology Report: </b> Technical documentation of data processing pipeline
-<b> Stakeholder Report: </b> Business-focused insights and recommendations
-<b> Analysis Code: </b> Reproducible R scripts for all analyses
+- <b> [Cleaned Dataset:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/data/clean_data) </b> Gzipped CSV file following tidy data principles
+- <b> [Methodology Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/analysis_methods_report.Rmd) </b> Technical documentation of data processing pipeline
+- <b> [Stakeholder Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/non_technical_stakeholder_report.Rmd) </b> Business-focused insights and recommendations
+- <b> [Analysis Code:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/r_scripts) </b> Reproducible R scripts for all analyses
 
 # Acknowledgments/Credits
 Shane, Scott, Varya, Vang
 - Libaries used:  
-    tidyverse, here, ggplot2, dplyr, tidyr, leaflet, leaflet.extras, osrm
+  - [tidyverse](https://www.tidyverse.org/)
+  - [here](https://here.r-lib.org/)
+  - [ggplot2](https://ggplot2.tidyverse.org/)
+  - [dplyr](https://dplyr.tidyverse.org/)
+  - [tidyr](https://tidyr.tidyverse.org/)
+  - [leaflet](https://rstudio.github.io/leaflet/)
+  - [leaflet.extras](https://www.rdocumentation.org/packages/leaflet.extras/versions/2.0.1)
+  - [osrm](https://www.rdocumentation.org/packages/osrm/versions/3.5.1)
 
