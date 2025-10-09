@@ -35,7 +35,7 @@ Go to `01_cleaning_parkruns.R` and run lines 6 to 10 (Install/load here, tidyver
 
 # 📝 Requirements
 - R programming language
-- Tidyverse package ecosystem
+- Donwload all packages (listed down below!)
 - GitHub for version control
 
 # 📦 Deliverables
