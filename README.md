@@ -2,14 +2,16 @@
 <p align="center"> Marketing stratagy for Puma on runners in Otautahi from non-profit running events based off of 8-11 weeks of parkrun data </p>
 
 > [!NOTE]
-> Project analyzing parkrun participant behavior to identify optimal marketing opportunities for Puma
+> **Project Status**: Active | **Client**: Puma | **Consultant**: Bad Ass Analytics Ltd (BAA Ltd)
+> 
+> This project analyzes parkrun participant behavior across Otautahi to identify optimal marketing opportunities for Puma. Deliverables include a cleaned dataset, technical methodology documentation, and stakeholder recommendations.
 
-# 📁 Project Overview
+## 📁 Project Overview
 This repository contains the data analysis and cleaning pipeline for Bad Ass Analytics Ltd's (BAA Ltd) project with Puma. The project analyzes 11 weeks of Parkrun data across multiple locations to identify optimal marketing opportunities and participant behavior patterns.
 
 The key objectives are to identify the most promising Parkrun locations for marketing, and to understand the runners behavior and conistancy; and determine how runners move between differnet events. The final output will equip Puma with actionable reccomendations and provide their Data Scienctists with a clean, anonymized dataset for future investigations.
 
-# ❓ FQA
+## ❓ FQA
 - Which Parkrun location offers the best marketing opportunity?
 - Are participants mostly new or returning each week?
 - Do people move between different Parkrun locations?
@@ -17,15 +19,18 @@ The key objectives are to identify the most promising Parkrun locations for mark
 - How consistent are runners across different locations?
 - Does distance between locations predict participant mixing?
   
-# 📖 Useage
-<b> Add to version control: </b>
-In RStudio go to `File` > `New Project` > `Version Control` > `Git` > Repository URL: `https://github.com/DATA422-DATA201-25S2/lab_03_group_a.git`
+## 📖 Useage
+### Add to Version Control
+In RStudio, go to:
+`File` → `New Project` → `Version Control` → `Git` → Repository URL: `https://github.com/DATA422-DATA201-25S2/lab_03_group_a.git`
 
-<b> Install Packages: </b>
-Go to `01_cleaning_parkruns.R` and run lines 6 to 10 (Install/load here, tidyverse packages)
+### Install Packages
+Navigate to `01_cleaning_parkruns.R` and run lines 6-10 to install and load required tidyverse packages.
 
-<b> Run the cleaning pipeline: </b>
-`source("r_scripts/05_sensitivity_anaylsis.R")`
+### Run Cleaning Pipeline
+```r
+source("r_scripts/05_sensitivity_analysis.R")
+```
 
 - Data Descriptions:
   - id - Anonymized participant identifier
@@ -36,19 +41,27 @@ Go to `01_cleaning_parkruns.R` and run lines 6 to 10 (Install/load here, tidyver
   - club - Running club affiliation
   - time - Run completion time
 
-# 📝 Requirements
+## 📝 Requirements
 - R programming language
-- Donwload all packages (listed down below!)
+- Required R packages (listed below)
 - GitHub for version control
 
-# 📦 Deliverables
+## 📦 Deliverables
 - <b> [Cleaned Dataset:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/data/clean_data) </b> Gzipped CSV file following tidy data principles
 - <b> [Methodology Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/analysis_methods_report.Rmd) </b> Technical documentation of data processing pipeline
 - <b> [Stakeholder Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/non_technical_stakeholder_report.Rmd) </b> Business-focused insights and recommendations
 - <b> [Analysis Code:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/r_scripts) </b> Reproducible R scripts for all analyses
 
-# 🏅 Acknowledgments/Credits
-Shane, Scott, Varya, Vang
+## 📊 [Project Management](https://trello.com/invite/b/68c37bab37c7ccfa602313df/ATTIc23dffce9e4290a4313a452bf3854fd896157B41/data201-group-project)
+Trello Board: [Data201-Group project](Data201-Group project)
+<b>Features: </b>
+- Clear assignment of cards to team members
+- Regular status updates with comments
+- List of errors/ issues that needs to be fixed
+- To Do, In Progress, and Done lists
+
+## 🏅 Acknowledgments/Credits
+<b>Team:</b> Shane, Scott, Varya, Vang
 - Libaries used:  
   - [tidyverse](https://www.tidyverse.org/)
   - [here](https://here.r-lib.org/)
