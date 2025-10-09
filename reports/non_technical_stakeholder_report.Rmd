@@ -302,8 +302,6 @@ focused at Hagley Park.
 
 ```{r, question_5_a, echo=FALSE, results='hide', fig.keep='all'}
 source(here('r_scripts', 'question_05.R'))
-plot_recurrence_total
-plot_recurrence_total_grouped
 ```
 
 For this analysis we will have two types of graphs to visualize the
@@ -321,7 +319,7 @@ consistent.
 
 To measure consistency, participants who ran 4 or more times across all parkruns from the data set will be counted as consistent. This would mean on average, each participant ran around every 2 to 3 weeks. This lower estimate allows for a lenient view of classifying participants as consistent.
 ```{r question_5_plots_1_2}
-plot_recurrence_prop
+#plot_recurrence_prop
 plot_reccurence_group
 ```
 
@@ -362,7 +360,7 @@ consistent participants.
 
 ```{r question_5_plots_4_5}
 plot_recurrence_total
-plot_recurrence_total_grouped
+#plot_recurrence_total_grouped
 ```
 
 The fourth and fifth graphs show that out of 5033 unique participants,
@@ -390,7 +388,6 @@ In conclusion, different locations have different amounts of consistent runners,
 
 ```{r}
 source(here('r_scripts', 'Question_06.R'))
-heat_maphttp://127.0.0.1:13951/graphics/7f803bc1-f25f-4b4e-a956-4efa8653bbfb.png
 heat_map
 parkrun_map
 plot_mixing
