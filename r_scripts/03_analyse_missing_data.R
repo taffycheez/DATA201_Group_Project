@@ -1,5 +1,5 @@
 library(ggplot2)
-source(here('r_scripts','03_remove_data.R'))
+source(here('r_scripts','03_analyse_missing_data.R'))
 
 # Get count of missing observations in full data set
 missing_values_count <- clean_data_all_na_id %>%

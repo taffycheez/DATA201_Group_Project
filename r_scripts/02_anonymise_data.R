@@ -24,7 +24,7 @@ unique_proportions <- clean_data |>
   summarise(proportion = n_distinct(name, num_parkruns)/n())
 
 # Getting max value of id, which will be used as an offset. 
-max_id <- clean_data_no_na_id |>
+max_id <- clean_data_all_na_id |>
   summarise(max_id = max(id)) |>
   pull(max_id)
 
