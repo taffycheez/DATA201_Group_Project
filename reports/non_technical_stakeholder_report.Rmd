@@ -243,20 +243,28 @@ Recommendation:
     increase depth of engagement with local runners.
 
 # 4. Where should they focus their efforts if the target is elite runners?
+How elite a runner is can be measured using their age grade, a measure of atheletic performance compared to the best performance of a parkrun for that parkrun, given as a percentage. 
 
-How elite a runner is can be measured using their age grade, a measure
-of atheletic performance compared to the best performance of a parkrun
-for that parkrun, given as a percentage. \| \| \|
-\|------------------------------------\|------------------------------------\|
-\| **Age graded Percentage** \| **Guidelines as stated by the WMA** \|
-\| Above 100% \| Usually, at least, a record setting performance for
-that age and distance \| \| 100% \| Approximate world record level \| \|
-Above 90% \| World Class Level \| \| Above 80% \| National Class Level
-\| \| Above 70% \| Regional Class Level \| \| Above 60% \| Local Class
-Level \|
+```{r age_grading_table, results = "asis"}
+age_grading_df <- tibble(
+  percentage = rev(c("Above 60%", "Above 70%", "Above 80%", "Above 90%", "100%", "Above 100%")),
+  guidelines = rev(c("Local Class Level", "Regional Class Level", "National Class Level", "World Class Level", "Approximate world record level", "Usually, at least, a record setting performance for that age and distance"))
+)
 
-Taking an elite runner to be one with an age grade above 60%, number of
-elite runner visits by location are as follows.
+age_grading_table <- knitr::kable(age_grading_df,
+             booktabs = TRUE,
+             col.names = c("Age graded Percentage", "Guidelines as stated by the WMA"),
+             caption = "Age grading guidelines",
+             align = c("r","l"),
+             longtable = FALSE
+             ) %>%
+  kableExtra::kable_styling(bootstrap_options = c("hover"),
+                          full_width = FALSE,
+                          latex_options = c("hold_position", "scale_down"))
+age_grading_table
+```
+
+Taking an elite runner to be one with an age grade above 60%, number of elite runner visits by location are as follows. 
 
 ```{r}
 source(here('r_scripts', 'question_04.R'))
