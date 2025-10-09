@@ -83,14 +83,14 @@ marketing opportunity, with the largest number of people participating.
 # 2. Do new people come each week or is it always the same people ?
 
 ```{r, question_2}
-# Load required libraries and data (choose what data you want to put in [parkrun_clean.csv])
+# Load libraries
 library(dplyr)
 library(tidyr)
-parkrun_data <- read.csv(here('data', 'clean_data', 'parkrun_clean.csv.gz'))
+library(ggplot2)
 
-# Clean the data - remove rows with missing names
-clean_data <- parkrun_data %>%
-  filter(!is.na(id))
+# get anonymisation script
+source(here('r_scripts', '02_anonymise_data.R'))
+clean_data <- clean_data_anonymise
 
 # Get unique locations
 locations <- unique(clean_data$location)
@@ -103,37 +103,35 @@ for(loc in locations) {
   location_data <- clean_data %>% filter(location == loc)
   
   # Get unique weeks for this location
-  location_weeks <- sort(unique(location_data$week))
+  location_weeks <- sort(unique(location_data$week_mapped))
   
-  # For each week, calculate statistics
   for(w in 1:11) {
     if(w <= length(location_weeks)) {
       current_week <- location_weeks[w]
       
       # Get participants for current week
       current_week_participants <- location_data %>%
-        filter(week == current_week) %>%
-        distinct(name) %>%
-        pull(name)
+        filter(week_mapped == current_week) %>%
+        distinct(id) %>%
+        pull(id)
       
       total_participants <- length(current_week_participants)
       
       # Get participants from previous weeks
       previous_weeks_participants <- location_data %>%
-        filter(week %in% location_weeks[1:(w-1)]) %>%
-        distinct(name) %>%
-        pull(name)
+        filter(week_mapped %in% location_weeks[1:(w-1)]) %>%
+        distinct(id) %>%
+        pull(id)
       
-        # Calculate new and returning participants
-        new_participants <- sum(!current_week_participants %in% previous_weeks_participants)
-        returning_participants <- total_participants - new_participants
+      # new and returning participants
+      new_participants <- sum(!current_week_participants %in% previous_weeks_participants)
+      returning_participants <- total_participants - new_participants
       
-      # Calculate ratio
+      # ratios
       ratio <- ifelse(returning_participants > 0, 
                      round(new_participants/returning_participants, 2), 
                      NA)
       
-      # Add to results
       results_df <- rbind(results_df, data.frame(
         location = loc,
         week = w,
@@ -146,12 +144,7 @@ for(loc in locations) {
   }
 }
 
-# View data frame
 print(results_df)
-
-# Save the data frame to a csv file
-# write.csv(results_df, "parkrun_participation_analysis.csv", row.names = FALSE)
-
 
 comparison_data <- results_df %>%
   select(location, week, new_participants, returning_participants) %>%
@@ -167,7 +160,7 @@ comparison_data <- results_df %>%
     )
   )
 
-# Create the comparison line chart
+# Create a line chart
 ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = participant_type)) +
   geom_line(size = 1, alpha = 0.6) +
   geom_point(size = 1.5) +
