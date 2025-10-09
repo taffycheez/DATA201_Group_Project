@@ -474,7 +474,9 @@ osrm.profile is the routing profile to use - here we set osrm.profile =
 "car". The output return the shortest path between two points including
 travel time in minutes and travel distance in kilometers.
 
-### Additional information
+While the heatmap generated from question 3 was partly used to analyse mixing between parkruns, the issue is that the heatmap of movement between parkruns assumes memorylessness which means the conditional probability of the participants next parkrun location only depends on their current parkrun location. In reality, the conditional probability is more dependent on where the participant lives so it doesn't accurately show mixing between locations. To resolve this, a second dataframe and plot was created which more accurately represents the mixing between parkrun locations which is explained further below.
+
+### Additional information 
 
 When computing mixing between locations, for each pair of parkrun
 locations, we consider one unique person. For this unique person, we

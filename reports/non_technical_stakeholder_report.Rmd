@@ -243,21 +243,28 @@ Recommendation:
     increase depth of engagement with local runners.
 
 # 4. Where should they focus their efforts if the target is elite runners?
+How elite a runner is can be measured using their age grade, a measure of atheletic performance compared to the best performance of a parkrun for that parkrun, given as a percentage. 
 
-How elite a runner is can be measured using their age grade, a measure
-of atheletic performance compared to the best performance of a parkrun
-for that parkrun, given as a percentage.
+```{r age_grading_table, results = "asis"}
+age_grading_df <- tibble(
+  percentage = rev(c("Above 60%", "Above 70%", "Above 80%", "Above 90%", "100%", "Above 100%")),
+  guidelines = rev(c("Local Class Level", "Regional Class Level", "National Class Level", "World Class Level", "Approximate world record level", "Usually, at least, a record setting performance for that age and distance"))
+)
 
-| **Age graded Percentage** | **Guidelines as stated by the WMA** |
-|------------------------------------|------------------------------------|
-| Above 100% | Usually, at least, a record setting performance for that age and distance |
-| 100% | Approximate world record level |
-| Above 80% | National Class Level |
-| Above 70% | Regional Class Level |
-| Above 60% | Local Class Level |
+age_grading_table <- knitr::kable(age_grading_df,
+             booktabs = TRUE,
+             col.names = c("Age graded Percentage", "Guidelines as stated by the WMA"),
+             caption = "Age grading guidelines",
+             align = c("r","l"),
+             longtable = FALSE
+             ) %>%
+  kableExtra::kable_styling(bootstrap_options = c("hover"),
+                          full_width = FALSE,
+                          latex_options = c("hold_position", "scale_down"))
+age_grading_table
+```
 
-Taking an elite runner to be one with an age grade above 60%, number of
-elite runner visits by location are as follows.
+Taking an elite runner to be one with an age grade above 60%, number of elite runner visits by location are as follows. 
 
 ```{r}
 source(here('r_scripts', 'question_04.R'))
@@ -295,8 +302,6 @@ focused at Hagley Park.
 
 ```{r, question_5_a, echo=FALSE, results='hide', fig.keep='all'}
 source(here('r_scripts', 'question_05.R'))
-plot_recurrence_total
-plot_recurrence_total_grouped
 ```
 
 For this analysis we will have two types of graphs to visualize the
@@ -319,7 +324,7 @@ lower estimate allows for a lenient view of classifying participants as
 consistent.
 
 ```{r question_5_plots_1_2}
-plot_recurrence_prop
+#plot_recurrence_prop
 plot_reccurence_group
 ```
 
@@ -372,7 +377,7 @@ consistent participants.
 
 ```{r question_5_plots_4_5}
 plot_recurrence_total
-plot_recurrence_total_grouped
+#plot_recurrence_total_grouped
 ```
 
 The fourth and fifth graphs show that out of 5033 unique participants,
@@ -414,7 +419,6 @@ therefore less than 30% or `r 5046 - 2300 - 760 - 490` ran consistently.
 
 ```{r}
 source(here('r_scripts', 'Question_06.R'))
-heat_maphttp://127.0.0.1:13951/graphics/7f803bc1-f25f-4b4e-a956-4efa8653bbfb.png
 heat_map
 parkrun_map
 plot_mixing
