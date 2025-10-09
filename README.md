@@ -11,7 +11,7 @@ This repository contains the data analysis and cleaning pipeline for Bad Ass Ana
 
 The key objectives are to identify the most promising Parkrun locations for marketing, and to understand the runners behavior and conistancy; and determine how runners move between differnet events. The final output will equip Puma with actionable reccomendations and provide their Data Scienctists with a clean, anonymized dataset for future investigations.
 
-## ❓ FQA
+## ❓ Key Questions:
 - Which Parkrun location offers the best marketing opportunity?
 - Are participants mostly new or returning each week?
 - Do people move between different Parkrun locations?
