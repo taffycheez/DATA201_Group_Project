@@ -69,7 +69,7 @@ plot_reccurence_group
 # Create dataframe that has number of runners for each n recurrence
 # For each location over 11 weeks, get the total number of runners 
 # and the number of runners that attended more than once.
-recurrence_count_df <- missing_rm_data %>%
+recurrence_count_df <- clean_data_anonymise %>%
   select(location, week, id) %>%
   count(location,id) %>%
   group_by(location) %>%
@@ -95,7 +95,7 @@ plot_location_prop
 
 
 # Get the total number of participants by their recurrence
-recurrence_total_df <- missing_rm_data %>%
+recurrence_total_df <- clean_data_anonymise %>%
   count(id, name='recurrence_count') %>%
   count(recurrence_count)
 
