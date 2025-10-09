@@ -52,8 +52,8 @@ source("r_scripts/05_sensitivity_analysis.R")
 - <b> [Stakeholder Report:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/blob/main/reports/non_technical_stakeholder_report.Rmd) </b> Business-focused insights and recommendations
 - <b> [Analysis Code:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/r_scripts) </b> Reproducible R scripts for all analyses
 
-## 📊 [Project Management](https://trello.com/invite/b/68c37bab37c7ccfa602313df/ATTIc23dffce9e4290a4313a452bf3854fd896157B41/data201-group-project)
-Trello Board: [Data201-Group project](Data201-Group project) <br>
+## 📊 Project Management
+Trello Board: [Data201-Group project](https://trello.com/invite/b/68c37bab37c7ccfa602313df/ATTIc23dffce9e4290a4313a452bf3854fd896157B41/data201-group-project) <br>
 <b>Features: </b>
 - Clear assignment of cards to team members
 - Regular status updates with comments
