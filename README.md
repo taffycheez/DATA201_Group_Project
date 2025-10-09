@@ -24,7 +24,7 @@ The key objectives are to identify the most promising Parkrun locations for mark
 In RStudio, go to:
 `File` → `New Project` → `Version Control` → `Git` → Repository URL: 
 ```txt
-source("r_scripts/05_sensitivity_analysis.R")
+https://github.com/DATA422-DATA201-25S2/lab_03_group_a.git
 ```
 
 ### Install Packages
