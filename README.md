@@ -2,7 +2,7 @@
 <p align="center"> Marketing stratagy for Puma on runners in Otautahi from non-profit running events based off of 8-11 weeks of parkrun data </p>
 
 > [!NOTE]
-> **Project Status**: Active | **Client**: Puma | **Consultant**: Bad Ass Analytics Ltd (BAA Ltd)
+> **Project Status**: Completed | **Client**: Puma | **Consultant**: Bad Ass Analytics Ltd (BAA Ltd)
 > 
 > This project analyzes parkrun participant behavior across Otautahi to identify optimal marketing opportunities for Puma. Deliverables include a cleaned dataset, technical methodology documentation, and stakeholder recommendations.
 
