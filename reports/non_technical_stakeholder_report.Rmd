@@ -180,30 +180,16 @@ ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = pa
   theme_minimal()
 ```
 
-With the analysis of Parkrun participation, we recommend a strategic
-marketing approach that capitalizes on the distinct patterns observed in
-runner behavior. Hagley Parkrun appears to be the prime location for
-broad marketing campaigns, consistently attracting between 380 to 649
-participants weekly and providing maximum exposure and reach. However,
-for targeted growth, Halswell Quarry shows potential with the highest
-ratio of new-to-returning participants at 1.4, showing that there are
-strong customer acquisition opportunities. The data reveals a consistent
-pattern across all locations where returning participants significantly
-outnumber new runners after the initial weeks, indicating community
-retention. This is particularly evident at Foster and Pegasus Parkruns,
-which maintain the most stable park of loyal runners. We advise for a
-balanced strategy using Hagley's substantial participant volume for
-brand visibility while implementing focused growth campaigns at Halswell
-Quarry, all while developing engagement programs that leverage the
-strong returning runner communities present across all locations to
-maximize marketing return on investment (ROI).
+With the analysis of Parkrun participation, we recommend a planned marketing approach that capitalizes on the distinct patterns observed in runners behavior. Hagley appears to be the prime location for broadening marketing campaigns, consistently attracting between 380 to 649 participants weekly and so providing maximum exposure and reach. However, for targeted growth, Halswell Quarry shows potential with the highest ratio of new to returning participants at 3.3 in its second week;  most efficient spot for grabbing new customers. The data reveals a consistent pattern across all locations where returning participants significantly outnumber new runners after the initial weeks, indicating strong community retention. This is evident at Foster and Pegasus, which maintain the most stable base of loyal runners with new participant ratios dropping as low as 0.18 to 0.23 in later weeks. We advise for a balanced strategy using Hagley's substantial participant volume for brand visibility while implementing focused growth campaigns at Halswell Quarry to capitalize on its exceptional acquisition rates, whilst also developing engagement programs that leverage returning runner communities present across all locations to maximize marketing return on investment (ROI).
 
-Key Findings: - Hagley Parkrun has a maximum reach with 380-649 weekly
-participants - Halswell Quarry shows strongest growth with 1.4 new
-participants per returning runner - All locations demonstrate strong
-community retention, returning runners consistently outnumber new
-participants after initial weeks - Foster and Pegasus show the most
-loyal runners
+Key Findings:
+  - Hagley Parkrun has maximum reach with 380-649 weekly participants
+  - Halswell Quarry shows exceptional growth with ratios reaching 3.3 new participants per returning runner
+  - Riverlution and Scarborough maintain solid mid range growth with ratios often above 0.7
+  - All locations demonstrate strong community retention, returning runners consistently outnumber new participants after initial weeks
+  - Foster and Pegasus show the most loyal runners with the lowest new participant ratios
+
+
 
 # 3. Do people move between Parkruns ? Does this mean if you advertise at fewer places you eventually see people from other locations ?
 
