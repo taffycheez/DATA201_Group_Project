@@ -22,7 +22,8 @@ The key objectives are to identify the most promising Parkrun locations for mark
 ## 📖 Useage
 ### Add to Version Control
 In RStudio, go to:
-`File` → `New Project` → `Version Control` → `Git` → Repository URL: `https://github.com/DATA422-DATA201-25S2/lab_03_group_a.git`
+`File` → `New Project` → `Version Control` → `Git` → Repository URL: ```txt
+https://github.com/DATA422-DATA201-25S2/lab_03_group_a.git```
 
 ### Install Packages
 Navigate to `01_cleaning_parkruns.R` and run lines 6-10 to install and load required tidyverse packages.
