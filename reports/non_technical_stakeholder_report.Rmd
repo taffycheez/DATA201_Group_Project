@@ -441,9 +441,11 @@ mapshot2(parkrun_map, file = "parkrun_map.png")
 htmlwidgets::saveWidget(parkrun_map, file = "parkrun_map.html")
 plot_mixing
 ```
-![Parkruns locations map](parkrun_map.png)
-![Shortest routes from Hagley parkrun to other sites](hagley_routes.png)
-A full version of interactive map [**here**](parkrun_map.html){style="color: blue; font-weight: bold;"}
+
+![Parkruns locations map](parkrun_map.png) ![Shortest routes from Hagley
+parkrun to other sites](hagley_routes.png) A full version of interactive
+map
+[**here**](parkrun_map.html){style="color: blue; font-weight: bold;"}
 
 The scatter plot - Relationship between Parkrun distance and number of
 runners overlap, shows a clear negative relationship between the
@@ -453,7 +455,15 @@ it sees a sharply decrease when distance increases beyond 20 km. This
 suggests that geographical proximity does influence to runners overlap,
 though it is not the only factor shaping movement patterns.
 
-From the distance map and the heat map above in question 3 - Proportion of Runners Moving Between Parkruns, we can see that the central parkruns - Hagley and Riverlution are geographically close. However the proportion of runners moving between these 2 parkrun is quite low. Runners at Hagley tend to remain loyal rather than go to neighborhood sites, while the proportion of runners at Riverlution moves to surroundings parkruns (Hagley ~ 6km, Scarborough ~ 14km, Broadpark ~ 9km) are nearly evenly distributed across locations. That means the effect of distance between these locations appear as minimal influence. 
+From the distance map and the heat map above in question 3 - Proportion
+of Runners Moving Between Parkruns, we can see that the central
+parkruns - Hagley and Riverlution are geographically close. However the
+proportion of runners moving between these 2 parkrun is quite low.
+Runners at Hagley tend to remain loyal rather than go to neighborhood
+sites, while the proportion of runners at Riverlution moves to
+surroundings parkruns (Hagley \~ 6km, Scarborough \~ 14km, Broadpark \~
+9km) are nearly evenly distributed across locations. That means the
+effect of distance between these locations appear as minimal influence.
 
 For those parkruns that are geographically distant from the city centre,
 such as Pegasus and Foster. It is witnessed roughly one-third of runners
@@ -465,7 +475,13 @@ reputation, size or route convenience. In the scope of this dataset, the
 evidence is not sufficient enough to determine which are the specific
 characteristics most attract runners move across parkruns.
 
-Recommendation: Distance between parkruns strongly predicts the amount of participants mixing. However distance only is not the vital role affecting to the participants movement around. Besides, Hagley parkrun is highlighted as the central hub that attracts most runners from across sites. For Puma marketing strategy, it may be more effective to focus on Hagley parkrun, while also maintaining engagement with more isolated parkruns to retain loyalty local runners.
+Recommendation: Distance between parkruns strongly predicts the amount
+of participants mixing. However distance only is not the vital role
+affecting to the participants movement around. Besides, Hagley parkrun
+is highlighted as the central hub that attracts most runners from across
+sites. For Puma marketing strategy, it may be more effective to focus on
+Hagley parkrun, while also maintaining engagement with more isolated
+parkruns to retain loyalty local runners.
 
 # Conclusion:
 
