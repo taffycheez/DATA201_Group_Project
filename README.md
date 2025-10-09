@@ -1,6 +1,10 @@
 <h1 align="center"><b>Puma Marketing Strategy In Otautahi README</b></h1></h1>
 <p align="center"> Marketing stratagy for Puma on runners in Otautahi from non-profit running events based off of 8-11 weeks of parkrun data </p>
 
+> [! NOTE]
+> DATA422-DATA201-25S2 Group Project
+> Contributors: Shane, Scott, Varya, Vang
+
 # 📁 Project Overview
 This repository contains the data analysis and cleaning pipeline for Bad Ass Analytics Ltd's (BAA Ltd) project with Puma. The project analyzes 11 weeks of Parkrun data across multiple locations to identify optimal marketing opportunities and participant behavior patterns.
 
@@ -45,7 +49,6 @@ Go to `01_cleaning_parkruns.R` and run lines 6 to 10 (Install/load here, tidyver
 - <b> [Analysis Code:](https://github.com/DATA422-DATA201-25S2/lab_03_group_a/tree/main/r_scripts) </b> Reproducible R scripts for all analyses
 
 # 🏅 Acknowledgments/Credits
-Shane, Scott, Varya, Vang
 - Libaries used:  
   - [tidyverse](https://www.tidyverse.org/)
   - [here](https://here.r-lib.org/)
