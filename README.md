@@ -19,7 +19,7 @@ The key objectives are to identify the most promising Parkrun locations for mark
 In RStudio go to `File` > `New Project` > `Version Control` > `Git` > Repository URL: `https://github.com/DATA422-DATA201-25S2/lab_03_group_a.git`
 
 <b> Install Packages: </b>
-Go to `01_cleaning_parkruns.R` and run lines 6 to 10
+Go to `01_cleaning_parkruns.R` and run lines 6 to 10 (Install/load here, tidyverse packages)
 
 <b> Run the cleaning pipeline: </b>
 `source("r_scripts/05_sensitivity_anaylsis.R")`
