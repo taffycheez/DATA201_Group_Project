@@ -243,7 +243,10 @@ Recommendation:
     increase depth of engagement with local runners.
 
 # 4. Where should they focus their efforts if the target is elite runners?
-How elite a runner is can be measured using their age grade, a measure of atheletic performance compared to the best performance of a parkrun for that parkrun, given as a percentage. 
+
+How elite a runner is can be measured using their age grade, a measure
+of atheletic performance compared to the best performance of a parkrun
+for that parkrun, given as a percentage.
 
 ```{r age_grading_table, results = "asis"}
 age_grading_df <- tibble(
@@ -264,7 +267,8 @@ age_grading_table <- knitr::kable(age_grading_df,
 age_grading_table
 ```
 
-Taking an elite runner to be one with an age grade above 60%, number of elite runner visits by location are as follows. 
+Taking an elite runner to be one with an age grade above 60%, number of
+elite runner visits by location are as follows.
 
 ```{r}
 source(here('r_scripts', 'question_04.R'))

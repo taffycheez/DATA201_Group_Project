@@ -100,13 +100,12 @@ using `map_dfr()` from `purrr`.
 
 `read_csv` separates the data into the columns described
 [above](#Input_data). These were further processed using regular
-expressions to extract variables 'name', 'num_parkruns',
-'milestone_club', 'volunteer_club' (related to number of times
-volunteered at parkruns), 'gender', 'gender_pos', 'age_group',
-'age_bracket', 'position', 'club' (run clubs, separate from location),
-and 'time'. 'location' and 'week' were extracted from the filename. The
-code used to extract variables from each individual file is shown below,
-and the output for the
+expressions to extract variables `name`, `num_parkruns`,
+`milestone_club`, `volunteer_club` (related to number of times
+volunteered at parkruns), `gender`, `gender_pos`, `age_group`,
+`age_bracket`, `position`, `club` (run clubs, separate from location),
+and `time`. `location` and `week` were extracted from the filename. The
+code used to extract variables from each individual file is shown below.
 
 ```{r, eval=FALSE}
 # Extract and transform columns
@@ -142,10 +141,10 @@ observations; adding num_parkruns resulted in 5046. Adding gender did
 not result in additional unique observations.
 
 ```{r unique_counts}
-# Code used to count the number of unique observations of a combination of variables - here, for distinct name and num_parkruns
+# Code used to count the number of unique observations of a combination of variables
+# here, for distinct name and num_parkruns
 print(nrow(clean_data |> 
        distinct(name, num_parkruns)))
-
 ```
 
 Four anonymised datasets were created. To generate ID we used
@@ -192,8 +191,12 @@ clean_data_some_na_id <- clean_data |>
   mutate(nm_id = ifelse(is.na(name), NA, cur_group_id())) |>
   ungroup() |> # ID grouping by name and num_parkruns
   group_by(num_parkruns, gender, age_bracket) |>
-  mutate(nm_id = ifelse(is.na(nm_id), (ifelse(is.na(gender), NA, cur_group_id())), nm_id)) |>
-  ungroup() |> # If name NA but gender not NA then ID given by grouping by num_parkruns, gender, age_bracket
+  mutate(nm_id = ifelse(is.na(nm_id), 
+                        (ifelse(is.na(gender), 
+                                NA, cur_group_id())), 
+                        nm_id)) |>
+  ungroup() |> # If name NA but gender not NA 
+  # then ID given by grouping by num_parkruns, gender, age_bracket
   left_join(unique_proportions, by = "location") |>
   mutate(random = runif(n()), na_id = ifelse(is.na(name) & random <= proportion, row_number(), NA)) |>
   mutate(id = coalesce(nm_id, na_id + max_id, 0)) |>
@@ -311,7 +314,8 @@ statistical bias and reduce the validity of conclusions.
 ```{r}
 # Counting NA values
 source(here('r_scripts', '01_cleaning_parkruns.R'))
-count(clean_data |> filter(is.na(name), is.na(gender), is.na(age_bracket)))
+print(count(clean_data |> 
+              filter(is.na(name), is.na(gender), is.na(age_bracket))))
 ```
 
 NA data is likely to have a higher proportion of unique values, but this
@@ -474,9 +478,7 @@ osrm.profile is the routing profile to use - here we set osrm.profile =
 "car". The output return the shortest path between two points including
 travel time in minutes and travel distance in kilometers.
 
-While the heatmap generated from question 3 was partly used to analyse mixing between parkruns, the issue is that the heatmap of movement between parkruns assumes memorylessness which means the conditional probability of the participants next parkrun location only depends on their current parkrun location. In reality, the conditional probability is more dependent on where the participant lives so it doesn't accurately show mixing between locations. To resolve this, a second dataframe and plot was created which more accurately represents the mixing between parkrun locations which is explained further below.
-
-### Additional information 
+### Additional information
 
 When computing mixing between locations, for each pair of parkrun
 locations, we consider one unique person. For this unique person, we
