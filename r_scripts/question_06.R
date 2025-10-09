@@ -2,7 +2,7 @@ library(leaflet)
 library(leaflet.extras)
 library(osrm)
 #install.packages('osrm')
-source(here('r_scripts', '03_remove_data.R'))
+source(here('r_scripts', '02_anonymise_data.R'))
 
 # Function to convert estimate travel time
 convert_time <- function(mins){
@@ -73,7 +73,7 @@ for (i in 1:(nrow(parkrun_loc))) {
 
 
 # For two given parkruns, compute and return the number of mixing (cross-visits)
-pairwise_count <- function(loc_a, loc_b, parkrun_df=missing_rm_data) {
+pairwise_count <- function(loc_a, loc_b, parkrun_df=clean_data_anonymise) {
   # Get the number of recurrences for each unique person for both locations
   loc_a_count <- parkrun_df %>% filter(parkrun_df$location == loc_a) %>% count(id)
   loc_b_count <- parkrun_df %>% filter(parkrun_df$location == loc_b) %>% count(id)
@@ -88,7 +88,7 @@ pairwise_count <- function(loc_a, loc_b, parkrun_df=missing_rm_data) {
 
 
 # Compute the number of mixing for each pairwise parkruns.
-location_pair_counts = combn(tolower(levels(missing_rm_data$location)), 2) %>%
+location_pair_counts = combn(tolower(levels(clean_data_anonymise$location)), 2) %>%
   # Get every pairwise parkrun and convert to data frame.
   t() %>%
   as.data.frame() %>%
