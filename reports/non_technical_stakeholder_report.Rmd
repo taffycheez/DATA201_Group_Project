@@ -80,8 +80,48 @@ marketing opportunity, with the largest number of people participating.
 # 2. Do new people come each week or is it always the same people?
 
 ```{r, question_2}
+# Load libraries
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(here)
+
+# get anonymisation script
 source(here('r_scripts', 'question_02.R'))
-line_chart
+
+#Plot line chart
+ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = participant_type)) +
+  geom_line(size = 1, alpha = 0.6) +
+  geom_point(size = 1.5) +
+  labs(
+    title = "New vs returning participants",
+    x = "Week",
+    y = "Number of Participants",
+    color = "Park Location",
+    linetype = "Participant Type"
+  ) +
+  scale_color_manual(
+    values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
+  ) +
+  scale_linetype_manual(
+    values = c("New Participants" = "solid", "Returning Participants" = "dashed")
+  ) +
+  theme_minimal()
+
+#Plot bar chart
+ggplot(comparison_data, aes(x = week, y = count, fill = participant_type)) +
+  geom_col(position = "stack") +
+  facet_wrap(~ location, scales = "free_y") +
+  labs(
+    title = "New vs Returning Participants by Location",
+    x = "Week",
+    y = "Number of Participants",
+    fill = "Participant Type"
+  ) +
+  scale_fill_manual(
+    values = c("New Participants" = "lightblue", "Returning Participants" = "orange")
+  ) +
+  theme_minimal()
 ```
 
 With the analysis of Parkrun participation, we recommend a strategic
