@@ -136,24 +136,23 @@ ggplot(peak_ratios_nr, aes(x = reorder(location, peak_ratio), y = peak_ratio, fi
   scale_fill_manual(
     values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
   ) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  theme_minimal()
 
-#Peak ratios bar chart (returning vs total participants)
+#Peak ratios bar chart (returning vs total participants %)
 ggplot(peak_ratios_rt, aes(x = reorder(location, peak_ratio), y = peak_ratio, fill = location)) +
   geom_col() +
-  geom_text(aes(label = round(peak_ratio, 2)), vjust = -0.5, size = 4) +
+  geom_text(aes(label = paste0(round(peak_ratio * 100, 0), "%")), vjust = -0.5, size = 4) +
   labs(
-    title = "Peak Total Participant to Returning Participant Ratio by Location",
-    subtitle = "Peak Ratio = Total participants / Returning participants",
+    title = "Peak Returning participant Rate by Location",
+    subtitle = "Percentage of participant",
     x = "Park Location",
-    y = "Peak Ratio (Total:Returning)"
+    y = "Peak Returning Participant Rate"
   ) +
+  scale_y_continuous(labels = scales::percent) +
   scale_fill_manual(
     values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
   ) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  theme_minimal()
 
 ```
 
@@ -164,24 +163,26 @@ broad marketing campaigns, consistently attracting between 380 to 649
 participants weekly and providing maximum exposure and reach. However,
 for targeted growth, Halswell Quarry shows potential with the highest
 ratio of new to returning participants at 1.4 (ratios are calculated by: 
-ratio_new_returning = new_participants / returning_participants), showing 
-that there are strong customer acquisition opportunities. The data reveals a 
+ratio_new_returning = new_participants / returning_participants), showing that 
+there are strong customer acquisition opportunities. The data reveals a 
 consistent pattern across all locations where returning participants 
 significantly outnumber new runners after the initial weeks, indicating 
-community retention. This is particularly evident at Foster and Pegasus 
-Parkruns, which maintain the most stable park of loyal runners. We advise for 
-a balanced strategy using Hagley's substantial participant volume for
-brand visibility while implementing focused growth campaigns at Halswell
+community retention. This is particularly evident at Foster and Pegasus; with 
+a 85% participant retention for Foster and a 83% returning participant rate, 
+which maintain the most stable park of loyal runners. We advise for a balanced 
+strategy using Hagley's substantial participant volume for brand visibility 
+while implementing focused growth campaigns at Halswell
 Quarry, all while developing engagement programs that leverage the
 strong returning runner communities present across all locations to
 maximize marketing return on investment (ROI).
 
-Key Findings: - Hagley Parkrun has a maximum reach with 380-649 weekly
-participants - Halswell Quarry shows strongest growth with 1.4 new
-participants per returning runner - All locations demonstrate strong
-community retention, returning runners consistently outnumber new
-participants after initial weeks - Foster and Pegasus show the most
-loyal runners
+Key Findings: 
+  - Hagley has a maximum reach with 380-649 weeklyn participants 
+  - Halswell Quarry shows strongest growth with 1.4 new participants per 
+    returning runner 
+  - All locations demonstrate strong community retention, returning runners 
+    consistently outnumber new participants after initial weeks 
+  - Foster and Pegasus show the most loyal runners
 
 # 3. Do people move between Parkruns ? Does this mean if you advertise at fewer places you eventually see people from other locations ?
 
