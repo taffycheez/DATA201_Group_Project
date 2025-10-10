@@ -24,10 +24,12 @@ unique_proportions <- clean_data |>
   group_by(location) |>
   summarise(proportion = n_distinct(name, num_parkruns)/n())
 
+
 # Getting max value of id, which will be used as an offset. 
 max_id <- clean_data_all_na_id |>
   summarise(max_id = max(id)) |>
   pull(max_id)
+
 
 clean_data_some_na_id <- clean_data |>
   group_by(name, num_parkruns) |>
@@ -39,7 +41,9 @@ clean_data_some_na_id <- clean_data |>
   left_join(unique_proportions, by = "location") |>
   mutate(random = runif(n()), na_id = ifelse(is.na(name) & random <= proportion, row_number(), NA)) |>
   mutate(id = coalesce(nm_id, na_id + max_id, 0)) |>
-  select(id, location, week_mapped, everything(), -name, -proportion, -na_id, -nm_id, -random)
+  select(id, location, week_mapped, everything(), -name, -proportion, -na_id, -nm_id, -random) |>
+  ungroup()
+
 
 # Remove NA values from previous dataframe. 
 clean_data_anonymise <- clean_data_some_na_id |>
@@ -47,9 +51,10 @@ clean_data_anonymise <- clean_data_some_na_id |>
 
 
 # Write full dataset to gzipped CSV
-output_data <- clean_data_all_na_id |>
+output_data <- clean_data_some_na_id |>
   select(id, week, location, gender, age_bracket, club, time)
-write_csv(output_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
-write_csv(clean_data , gzfile(file.path(clean_path, "parkrun_clean2.csv.gz")))
+
+readr::write_csv(clean_data, here('data','clean_data', 'parkrun_clean.csv.gz'))
+
 # Removing non-anonymised dataset. 
-#rm(clean_data)
+rm(clean_data)
