@@ -97,7 +97,7 @@ ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = pa
   geom_line(size = 1, alpha = 0.6) +
   geom_point(size = 1.5) +
   labs(
-    title = "New or returning participants",
+    title = "New vs returning participants",
     x = "Week",
     y = "Number of Participants",
     color = "Park Location",
