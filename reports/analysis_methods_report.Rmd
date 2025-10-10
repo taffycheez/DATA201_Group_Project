@@ -22,6 +22,9 @@ extracts relevant fields, anonymises the data, and outputs a single
 gzipped CSV file. The data is then analysed to answer questions from
 Puma.
 
+The full code used can be found at the GitHub repository
+[here](https://github.com/DATA422-DATA201-25S2/lab_03_group_a).
+
 # Contributions
 
 Scott and Varya were the main contributors to the data cleaning process,
@@ -371,7 +374,11 @@ comeback to Broadpark,...)
 
 The dataset used for this heat map is the clean data that is anonymised
 (clean_data_anonymise). This is because we are interested in runners
-appearing in different week at different locations that is the reason why some other missing attributes won't affect to the analysing. This ensures that some missing attributes in a record can be tolerant and be kept in dadtaset to minimize bias in results and allows for a more accurate movement patterns.
+appearing in different week at different locations that is the reason
+why some other missing attributes won't affect to the analysing. This
+ensures that some missing attributes in a record can be tolerant and be
+kept in dataset to minimize bias in results and allows for a more
+accurate movement patterns.
 
 ## Q4: Elite runners across parkruns
 
@@ -383,27 +390,20 @@ remove data with no age grade.
 ## Q5: Analysing Consistency of Runners
 
 The dataset used for this analysis was with the missing data removed
-(clean_data_anonymise), since there is no way to tell apart unique individuals
-with missing data. This reduces the sample size, which in turn reduces
-statistical power. Furthermore, because the missing data is likely to be
-MNAR, conducting analysis after removing the missing data likely means a
-biased conclusion. However, with no other reasonable way to find the
-true proportion of consistent runners within the missing data, the data
-set used will be with the missing data removed.
-
-When conducting analysis on the number of consistent parkrun runners,
-we've considered participants who appeared 4 times or more in a location
-to be consistent. In a per location basis, participating 4 times or more
-over 11 weeks can be considered consistent, leading to a
-`r 100*round(4/11, digits=3)`% participation rate. We use the same
-figure when considering participation across all locations.
+(clean_data_anonymise), since there is no way to tell apart unique
+individuals with missing data. This reduces the sample size, which in
+turn reduces statistical power. Furthermore, because the missing data is
+likely to be MNAR, conducting analysis after removing the missing data
+likely means a biased conclusion. However, with no other reasonable way
+to find the true proportion of consistent runners within the missing
+data, the data set used will be with the missing data removed.
 
 To find the number of consistent runners within location, the data set
 (recurrence_df) is grouped by location and id, the number of rows per
 group is the number of times a specific participant has ran in the given
 location. The resulting data frame will show how many times a
 participant participated for each parkrun location. This dataset is
-further simplfied by grouping by location and the number of times a
+further simplified by grouping by location and the number of times a
 participant ran (recurrence), and counting the number of rows. This
 results in a dataset which shows the number of `n` recurrences there are
 in each location. The proportion of the nth recurrence per location is
@@ -429,29 +429,30 @@ each location to determine if consistency was different across
 locations.
 
 A similar process is applied when visualising consistency across all
-parkruns, two bar graphs were created with one plotting the number of
-participants that recurred n times and another grouping the recurrences.
+parkruns; two bar graphs were created, with one plotting the number of
+participants that recurred n times, and another grouping the
+recurrences.
 
 ## Q6: Analysis of mixing between locations
 
-We use leaflet package to generate interactive map location of parkruns
-and use OSRM API to estimate distance between parkruns. We use
-osrmRoute(src, dst, osrm.profile) function in which src is the starting
-point of the route - a data.frame of starting point's longitudes and
-latitudes, dst is the destination of the route - a data.frame of
-destination point's longitudes and latitudes and osrm.profile is the
-routing profile to use - here we set osrm.profile = "car". The output
-return the shortest path between two points including travel time in
-minutes and travel distance in kilometers.
+We used the leaflet package to generate an interactive map of parkrun
+locations, and OSRM API to estimate distances between parkruns, using
+`osrmRoute(src, dst, osrm.profile)`, where src is the starting point of
+the route (a data.frame of starting point's longitudes and latitudes)
+dst is the destination of the route (a data.frame of destination point's
+longitudes and latitudes) and osrm.profile is the routing profile to use
+(here we set osrm.profile = "car"). The output return the shortest path
+between two points including travel time in minutes and travel distance
+in kilometers.
 
 To examine whether the distance between Parkruns predicts the level of
 participant mixing, we combined spatial analysis with behavioural
 overlap data. We calculated the number of shared participants between
 each pair of Parkruns using a function - pairwise_count - which takes 2
 dataframes recording runners from 2 parkruns and the output is number of
-overlap runners appeared in both parkruns. These counts then were joined with
-the calculated distance data to create a pairwise dataset of distance
-versus runner overlap - stored in mixing_df
+overlap runners appeared in both parkruns. These counts then were joined
+with the calculated distance data to create a pairwise dataset of
+distance versus runner overlap - stored in mixing_df
 
 A scatter plot visualises the relationship between Parkruns distance and
 the number of shared participants. A log-transformed regression line was

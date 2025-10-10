@@ -29,9 +29,16 @@ library(leaflet)
 
 This report analyzes 11 weeks of Parkrun data from seven Ōtautahi
 locations: Broadpark, Hagley, Foster, Pegasus, Riverlution, Scarborough,
-and Halswell Quarry in order to provide Puma advice on optimising their marketing strategy. The cleaned dataset provided in the accompanying gzipped CSV is used; the data pipeline is described in the methods report also attached. 
+and Halswell Quarry in order to provide Puma advice on optimising their
+marketing strategy. The cleaned dataset provided in the accompanying
+gzipped CSV is used; the data pipeline is described in the methods
+report also attached.
 
-The analysis explores runner behavior, including consistency and movement between sites, as well as characteristics of locations, such as the amount and eliteness of runners at each location. These insights provide Puma with information on the demogrpahic of their potential customers, guiding marketing.
+The analysis explores runner behavior, including consistency and
+movement between sites, as well as characteristics of locations, such as
+the amount and eliteness of runners at each location. These insights
+provide Puma with information on the demogrpahic of their potential
+customers, guiding marketing.
 
 # 1. Which Parkrun provides the best marketing opportunity with the largest number of people ?
 
@@ -151,29 +158,29 @@ runner behavior. Hagley Parkrun appears to be the prime location for
 broad marketing campaigns, consistently attracting between 380 to 649
 participants weekly and providing maximum exposure and reach. However,
 for targeted growth, Halswell Quarry shows potential with the highest
-ratio of new to returning participants at 1.4 (ratios are calculated by: 
-ratio_new_returning = new_participants / returning_participants), showing that 
-there are strong customer acquisition opportunities. The data reveals a 
-consistent pattern across all locations where returning participants 
-significantly outnumber new runners after the initial weeks, indicating 
-community retention. This is particularly evident at Foster and Pegasus; with 
-a 85% participant retention for Foster and a 83% returning participant rate, 
-which maintain the most stable park of loyal runners. We advise for a balanced 
-strategy using Hagley's substantial participant volume for brand visibility 
-while implementing focused growth campaigns at Halswell
-Quarry, all while developing engagement programs that leverage the
-strong returning runner communities present across all locations to
-maximize marketing return on investment (ROI).
+ratio of new to returning participants at 1.4 (ratios are calculated by:
+ratio_new_returning = new_participants / returning_participants),
+showing that there are strong customer acquisition opportunities. The
+data reveals a consistent pattern across all locations where returning
+participants significantly outnumber new runners after the initial
+weeks, indicating community retention. This is particularly evident at
+Foster and Pegasus; with a 85% participant retention for Foster and a
+83% returning participant rate, which maintain the most stable park of
+loyal runners. We advise for a balanced strategy using Hagley's
+substantial participant volume for brand visibility while implementing
+focused growth campaigns at Halswell Quarry, all while developing
+engagement programs that leverage the strong returning runner
+communities present across all locations to maximize marketing return on
+investment (ROI).
 
-Key Findings: 
-  - Hagley has a maximum reach with 380-649 weekly participants 
-  - Halswell Quarry shows strongest growth with 1.4 new participants per 
-    returning runner 
-  - All locations demonstrate strong community retention, returning runners 
-    consistently outnumber new participants after initial weeks 
-  - Foster and Pegasus show the most loyal runners
+Key Findings: - Hagley has a maximum reach with 380-649 weekly
+participants - Halswell Quarry shows strongest growth with 1.4 new
+participants per returning runner - All locations demonstrate strong
+community retention, returning runners consistently outnumber new
+participants after initial weeks - Foster and Pegasus show the most
+loyal runners
 
-# 3. Do people move between Parkruns ? Does this mean if you advertise at fewer places you eventually see people from other locations ?
+# 3. Do people move between Parkruns? Does this mean if you advertise at fewer places you eventually see people from other locations?
 
 Our analysis shows that while most runners stay loyal to their local
 Parkrun, there is movement between sites. The heatmap of runner flows
@@ -192,7 +199,7 @@ highlights this pattern:
 
 Proportion of Runners Moving Between Parkruns heatmap :
 
-```{r}
+```{r, width=10, height=10}
 source(here('r_scripts', 'question_03.R'))
 heat_map
 ```
@@ -274,35 +281,59 @@ focused at Hagley Park.
 
 # 5. How many runners are consistent and is consistency different across locations?
 
-Most participants (about 60%) came only once; less than 1% came every week. About 30% came 2-5 times, and about 10% came 6 times or more. This shows that not many runners are consistent; most runners come sporadically. 
+Most participants (about 60%) came only once; less than 1% came every
+week. About 30% came 2-5 times, and about 10% came 6 times or more. This
+shows that not many runners are consistent; most runners come
+sporadically.
 
-Out of 5033 unique participants, about 2300 participated only once. Around 1900 participants ran 2-5 times, with about 760 participating twice and 490 participating three times. Defining 'consistency' as running 4 or more times out of the 11 weeks, only about `r 5033 - 2300 - 760 - 490` participants ran consistently - less than 30% of all participants. 
+Out of 5033 unique participants, about 2300 participated only once.
+Around 1900 participants ran 2-5 times, with about 760 participating
+twice and 490 participating three times. Defining 'consistency' as
+running 4 or more times out of the 11 weeks, only about
+`r 5033 - 2300 - 760 - 490` participants ran consistently - less than
+30% of all participants.
 
 ```{r, question_5_a, echo=FALSE, results='hide', fig.keep='all'}
 source(here('r_scripts', 'question_05.R'))
 plot_recurrence_total
 plot_recurrence_total_grouped
 ```
-By location, Foster and Pegasus have the most consistent runners, with about 50% coming twice or more over the 11 weeks. Halswell Quarry and Riverlution have the least consistent runners, with about 70% of participants coming only once over the 11 weeks. On every location, at least 50% of participants came only once over the 11 weeks, at least 25% came 2-5 times and 5-15% returned 6 more more times. 
+
+By location, Foster and Pegasus have the most consistent runners, with
+about 50% coming twice or more over the 11 weeks. Halswell Quarry and
+Riverlution have the least consistent runners, with about 70% of
+participants coming only once over the 11 weeks. On every location, at
+least 50% of participants came only once over the 11 weeks, at least 25%
+came 2-5 times and 5-15% returned 6 more more times.
 
 ```{r question_5_plots_1_2}
 plot_reccurence_group
 ```
 
-Defining 'consistency' as visiting a parkrun 4 or more times over the 4 weeks, on average, about 15% of runners seem to be consistent. As seen previously, Pegasus and Foster locations see significantly higher proportions of consistent runners compared to other locations, with around 27% for Pegasus and 24% for Foster. The locations with the lowest number of consistent runners is Halswell Quarry and Riverlution, both having around 8% of participants consistently participating.
+Defining 'consistency' as visiting a parkrun 4 or more times over the 4
+weeks, on average, about 15% of runners seem to be consistent. As seen
+previously, Pegasus and Foster locations see significantly higher
+proportions of consistent runners compared to other locations, with
+around 27% for Pegasus and 24% for Foster. The locations with the lowest
+number of consistent runners is Halswell Quarry and Riverlution, both
+having around 8% of participants consistently participating.
 
 In conclusion, different locations have different amounts of consistent
-runners; Pegasus and Foster have the highest proportion of
-consistent runners while Halswell Quarry and Riverlution
-have a higher proportion of one off runners. Out of all 5033 parkrun
-participants, around `r 100*round((2300 + 760 + 490)/5033, digits=4)`
-ran 3 or less times overall and cannot be considered consistent,
-therefore less than 30% or `r 5046 - 2300 - 760 - 490` ran consistently.
+runners; Pegasus and Foster have the highest proportion of consistent
+runners while Halswell Quarry and Riverlution have a higher proportion
+of one off runners. Out of all 5033 parkrun participants, around
+`r 100*round((2300 + 760 + 490)/5033, digits=4)` ran 3 or less times
+overall and cannot be considered consistent, therefore less than 30% or
+`r 5046 - 2300 - 760 - 490` ran consistently.
 
-# 6.Does the distance between Parkrun locations predict the amount of mixing of people between those locations?
+# 6. Does the distance between Parkrun locations predict the amount of mixing of people between those locations?
 
 The scatter plot shows a clear negative relationship between the
-distance separating Parkrun locations and the number of cross-visits between both of them. Closer Parkruns exhibit more mixing. Above a distance of about 20km, a sharp decrease in overlap occurs. This suggests that geographical proximity does influence to runners overlap, though it is not the only factor shaping movement patterns.
+distance separating Parkrun locations and the number of cross-visits
+between both of them. Closer Parkruns exhibit more mixing. Above a
+distance of about 20km, a sharp decrease in overlap occurs. This
+suggests that geographical proximity does influence to runners overlap,
+though it is not the only factor shaping movement patterns.
 
 ```{r}
 source(here('r_scripts', 'Question_06.R'))
@@ -311,24 +342,32 @@ htmlwidgets::saveWidget(parkrun_map, file = "parkrun_map.html")
 plot_mixing
 ```
 
-Comparing the distance map to the heat map generated above, we can make further observations regarding the data.
+Comparing the distance map to the heat map generated above, we can make
+further observations regarding the data.
 
-The two most central parkruns, Hagley and Riverlution, are relatively close, but have relatively little mixing between them (only 12% moving from Hagley to Riverlution). Hagley runners tend to stay loyal, with about 62% of runners remaining at Hagley week by week. However runners at Riverlution, which has similar distance to other parkruns as Hagley, are relatively evenly distributed amongst other parkruns. That means the effect of distance between these locations appears to be minimal.
+The two most central parkruns, Hagley and Riverlution, are relatively
+close, but have relatively little mixing between them (only 12% moving
+from Hagley to Riverlution). Hagley runners tend to stay loyal, with
+about 62% of runners remaining at Hagley week by week. However runners
+at Riverlution, which has similar distance to other parkruns as Hagley,
+are relatively evenly distributed amongst other parkruns. That means the
+effect of distance between these locations appears to be minimal.
 
 For those parkruns that are geographically distant from the city centre,
-such as Pegasus and Foster, roughly one-third of runners
-move to other places, with about half of those participants heading to
-Hagley, though Hagley is not the closest parkrun to either Pegasus
-nor Foster. This implies that there are other factors other than
-distance play a stronger parts in runners movement such as parkrun's
-reputation, size or route convenience. In the scope of this dataset, the
-evidence is not sufficient enough to determine the most significant
-characteristics causing runners to move across parkruns.
+such as Pegasus and Foster, roughly one-third of runners move to other
+places, with about half of those participants heading to Hagley, though
+Hagley is not the closest parkrun to either Pegasus nor Foster. This
+implies that there are other factors other than distance play a stronger
+parts in runners movement such as parkrun's reputation, size or route
+convenience. In the scope of this dataset, the evidence is not
+sufficient enough to determine the most significant characteristics
+causing runners to move across parkruns.
 
 ```{r}
 source(here('r_scripts', 'question_03.R'))
 heat_map
 ```
+
 ![Parkruns locations map](parkrun_map.png) ![Shortest routes from Hagley
 parkrun to other sites](hagley_routes.png) A full version of interactive
 map
@@ -336,13 +375,18 @@ map
 
 Recommendation: Distance between parkruns strongly predicts the amount
 of participants mixing. However distance only is not the vital role
-affecting to the participants movement around. Hagley parkrun
-is highlighted as the central hub that attracts most runners from across
+affecting to the participants movement around. Hagley parkrun is
+highlighted as the central hub that attracts most runners from across
 sites. For Puma marketing strategy, it may be more effective to focus on
 Hagley parkrun, while also maintaining engagement with more isolated
 parkruns to retain loyalty local runners.
 
 # Summary
 
-Overall, Puma should focus their marketing in Hagley Park, as this is the park which has the greatest number of customers overall, as well as the most elite runners, a key target customer group. Hagley Park is also a central parkrun hub, with the most mixing with other locations, allowing a wider customer base to be reached from a single location. However, smaller marketing campaigns should also be run at other sites, particularly Halswell and Pegasus, which have the most loyal runners. 
-
+Overall, Puma should focus their marketing in Hagley Park, as this is
+the park which has the greatest number of customers overall, as well as
+the most elite runners, a key target customer group. Hagley Park is also
+a central parkrun hub, with the most mixing with other locations,
+allowing a wider customer base to be reached from a single location.
+However, smaller marketing campaigns should also be run at other sites,
+particularly Halswell and Pegasus, which have the most loyal runners.
