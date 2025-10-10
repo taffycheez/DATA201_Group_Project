@@ -1,6 +1,9 @@
 <h1 align="center"><b>Puma Marketing Strategy In Otautahi README</b></h1></h1>
 <p align="center"> Marketing stratagy for Puma on runners in Otautahi from non-profit running events based off of 8-11 weeks of parkrun data </p>
 
+![R](https://img.shields.io/badge/R-4.0+-blue.svg)
+![Status](https://img.shields.io/badge/Status-Completed-success.svg)
+
 > [!NOTE]
 > **Project Status**: Completed | **Client**: Puma | **Consultant**: Bad Ass Analytics Ltd (BAA Ltd)
 > 
