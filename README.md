@@ -46,6 +46,21 @@ source("r_scripts/05_sensitivity_analysis.R")
   - age - Age group/bracket
   - club - Running club affiliation
   - time - Run completion time
+ 
+## Scripts
+  - 01_cleaning_parkruns.R
+      - Extracts, transforms, and loads the data
+  - 02_anonymise_data.R
+      - Assigns ID's and removes names from data
+  - 03_analyse_missing_data.R
+      - Conduct analysis on the missingness of data
+  - 04_sensitivity_analysis.R
+The following scripts transform the data and produce visualisation to answer the given key questions
+  - question_02.R
+  - question_03.R
+  - question_04.R
+  - question_05.R
+  - question_06.R
 
 ## 📝 Requirements
 - R programming language
