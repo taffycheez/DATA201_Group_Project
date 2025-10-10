@@ -80,12 +80,6 @@ marketing opportunity, with the largest number of people participating.
 # 2. Do new people come each week or is it always the same people?
 
 ```{r, question_2}
-# Load libraries
-library(dplyr)
-library(tidyr)
-library(ggplot2)
-library(here)
-
 # get anonymisation script
 source(here('r_scripts', 'question_02.R'))
 
@@ -99,9 +93,6 @@ ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = pa
     y = "Number of Participants",
     color = "Park Location",
     linetype = "Participant Type"
-  ) +
-  scale_color_manual(
-    values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
   ) +
   scale_linetype_manual(
     values = c("New Participants" = "solid", "Returning Participants" = "dashed")
@@ -120,9 +111,6 @@ ggplot(comparison_data, aes(x = week, y = count, fill = participant_type)) +
     y = "Number of Participants",
     fill = "Participant Type"
   ) +
-  scale_fill_manual(
-    values = c("New Participants" = "lightblue", "Returning Participants" = "orange")
-  ) +
   scale_y_continuous(labels = scales::percent) +
   scale_fill_brewer(palette="Paired") +
   theme_bw()
@@ -136,9 +124,6 @@ ggplot(peak_ratios_nr, aes(x = reorder(location, peak_ratio), y = peak_ratio, fi
     subtitle = "Peak Ratio = New participants / Returning participants",
     x = "Park Location",
     y = "Peak Ratio (New:Returning)"
-  ) +
-  scale_fill_manual(
-    values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
   ) +
   scale_y_continuous(labels = scales::percent) +
   scale_fill_brewer(palette="Paired") +
@@ -181,7 +166,7 @@ strong returning runner communities present across all locations to
 maximize marketing return on investment (ROI).
 
 Key Findings: 
-  - Hagley has a maximum reach with 380-649 weeklyn participants 
+  - Hagley has a maximum reach with 380-649 weekly participants 
   - Halswell Quarry shows strongest growth with 1.4 new participants per 
     returning runner 
   - All locations demonstrate strong community retention, returning runners 
