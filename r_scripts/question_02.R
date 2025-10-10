@@ -76,8 +76,17 @@ comparison_data <- results_df %>%
     )
   )
 
-#peak bar chart
-peak_ratios <- results_df %>%
+#peak bar chart (new vs returing)
+peak_ratios_nr <- results_df %>%
   group_by(location) %>%
   summarise(peak_ratio = max(ratio_new_returning, na.rm = TRUE)) %>%
+  arrange(desc(peak_ratio))
+
+#peak bar chart (returning vs total participants)
+peak_ratios_rt <- results_df %>%
+  group_by(location) %>%
+  summarise(
+    peak_ratio = max(total_participants / returning_participants, na.rm = TRUE),
+    avg_ratio = mean(total_participants / returning_participants, na.rm = TRUE)
+  ) %>%
   arrange(desc(peak_ratio))

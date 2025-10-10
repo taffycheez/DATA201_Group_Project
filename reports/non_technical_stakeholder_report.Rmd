@@ -123,8 +123,8 @@ ggplot(comparison_data, aes(x = week, y = count, fill = participant_type)) +
   ) +
   theme_minimal()
 
-#Peak ratios bar chart
-ggplot(peak_ratios, aes(x = reorder(location, peak_ratio), y = peak_ratio, fill = location)) +
+#Peak ratios bar chart (new vs returning)
+ggplot(peak_ratios_nr, aes(x = reorder(location, peak_ratio), y = peak_ratio, fill = location)) +
   geom_col() +
   geom_text(aes(label = round(peak_ratio, 2)), vjust = -0.5, size = 4) +
   labs(
@@ -138,6 +138,23 @@ ggplot(peak_ratios, aes(x = reorder(location, peak_ratio), y = peak_ratio, fill 
   ) +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+#Peak ratios bar chart (returning vs total participants)
+ggplot(peak_ratios_rt, aes(x = reorder(location, peak_ratio), y = peak_ratio, fill = location)) +
+  geom_col() +
+  geom_text(aes(label = round(peak_ratio, 2)), vjust = -0.5, size = 4) +
+  labs(
+    title = "Peak Total Participant to Returning Participant Ratio by Location",
+    subtitle = "Peak Ratio = Total participants / Returning participants",
+    x = "Park Location",
+    y = "Peak Ratio (Total:Returning)"
+  ) +
+  scale_fill_manual(
+    values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
 ```
 
 With the analysis of Parkrun participation, we recommend a strategic
