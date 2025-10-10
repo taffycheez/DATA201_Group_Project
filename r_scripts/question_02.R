@@ -75,22 +75,3 @@ comparison_data <- results_df %>%
       participant_type == "returning_participants" ~ "Returning Participants"
     )
   )
-
-# Create a line chart
-ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = participant_type)) +
-  geom_line(size = 1, alpha = 0.6) +
-  geom_point(size = 1.5) +
-  labs(
-    title = "New or returning participants",
-    x = "Week",
-    y = "Number of Participants",
-    color = "Park Location",
-    linetype = "Participant Type"
-  ) +
-  scale_color_manual(
-    values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
-  ) +
-  scale_linetype_manual(
-    values = c("New Participants" = "solid", "Returning Participants" = "dashed")
-  ) +
-  theme_minimal()
