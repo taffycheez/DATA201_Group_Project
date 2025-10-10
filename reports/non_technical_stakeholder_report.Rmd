@@ -129,6 +129,7 @@ ggplot(peak_ratios, aes(x = reorder(location, peak_ratio), y = peak_ratio, fill 
   geom_text(aes(label = round(peak_ratio, 2)), vjust = -0.5, size = 4) +
   labs(
     title = "Peak New to Returning Participant Ratio by Location",
+    subtitle = "Peak Ratio = New participants / Returning participants",
     x = "Park Location",
     y = "Peak Ratio (New:Returning)"
   ) +
