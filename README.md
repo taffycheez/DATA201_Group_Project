@@ -47,7 +47,7 @@ source("r_scripts/05_sensitivity_analysis.R")
   - club - Running club affiliation
   - time - Run completion time
  
-## Scripts
+## 📜 Scripts
   - 01_cleaning_parkruns.R
       - Extracts, transforms, and loads the data
   - 02_anonymise_data.R
