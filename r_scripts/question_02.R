@@ -1,59 +1,68 @@
-library(ggplot2)
+# Load libraries
 library(dplyr)
 library(tidyr)
+library(ggplot2)
+library(here)
 
-parkrun_data <- read.csv(file.choose()) # had trouble with directories
-parkrun_data <- parkrun_data[!is.na(parkrun_data$id), ]
+# get anonymisation script
+source(here('r_scripts', '02_anonymise_data.R'))
+clean_data <- clean_data_anonymise
 
-# For each location, we need to normalize weeks to 1-11 range
-locations <- unique(parkrun_data$location)
-result_df <- data.frame(
-  location = character(),
-  week = integer(),
-  total_participants = integer(),
-  new_participants = integer(),
-  returning_participants = integer(),
-  stringsAsFactors = FALSE
-)
+# Get unique locations
+locations <- unique(clean_data$location)
 
+# Create empty dataframe to store results
+results_df <- data.frame()
 
-for (loc in locations) {
-  loc_data <- parkrun_data[parkrun_data$location == loc, ]
-  unique_weeks <- sort(unique(loc_data$week))
+# Process each location
+for(loc in locations) {
+  location_data <- clean_data %>% filter(location == loc)
   
-  # Create mapping from actual week numbers to 1-11 range
-  week_mapping <- data.frame(
-    actual_week = unique_weeks,
-    normalized_week = 1:length(unique_weeks)
-  )
-  loc_data <- merge(loc_data, week_mapping, by.x = "week", by.y = "actual_week")
-  for (norm_week in 1:length(unique_weeks)) {
-    week_data <- loc_data[loc_data$normalized_week == norm_week, ]
-    
-    # get unique participants for this week
-    week_participants <- unique(week_data$id)
-    total_participants <- length(week_participants)
-    
-    # look at previous weeks to find returning particpants
-    previous_participants <- unique(loc_data$id[loc_data$normalized_week < norm_week])
-    
-    # categorize participants
-    new_participants <- sum(!week_participants %in% previous_participants)
-    returning_participants <- total_participants - new_participants
-    
-    # put to result to dataframe
-    result_df <- rbind(result_df, data.frame(
-      location = loc,
-      week = norm_week,
-      total_participants = total_participants,
-      new_participants = new_participants,
-      returning_participants = returning_participants
-    ))
+  # Get unique weeks for this location
+  location_weeks <- sort(unique(location_data$week_mapped))
+  
+  for(w in 1:11) {
+    if(w <= length(location_weeks)) {
+      current_week <- location_weeks[w]
+      
+      # Get participants for current week
+      current_week_participants <- location_data %>%
+        filter(week_mapped == current_week) %>%
+        distinct(id) %>%
+        pull(id)
+      
+      total_participants <- length(current_week_participants)
+      
+      # Get participants from previous weeks
+      previous_weeks_participants <- location_data %>%
+        filter(week_mapped %in% location_weeks[1:(w-1)]) %>%
+        distinct(id) %>%
+        pull(id)
+      
+      # new and returning participants
+      new_participants <- sum(!current_week_participants %in% previous_weeks_participants)
+      returning_participants <- total_participants - new_participants
+      
+      # ratios
+      ratio <- ifelse(returning_participants > 0, 
+                      round(new_participants/returning_participants, 2), 
+                      NA)
+      
+      results_df <- rbind(results_df, data.frame(
+        location = loc,
+        week = w,
+        total_participants = total_participants,
+        new_participants = new_participants,
+        returning_participants = returning_participants,
+        ratio_new_returning = ratio
+      ))
+    }
   }
 }
 
+print(results_df)
 
-comparison_data <- result_df %>%
+comparison_data <- results_df %>%
   select(location, week, new_participants, returning_participants) %>%
   pivot_longer(
     cols = c(new_participants, returning_participants),
@@ -67,9 +76,9 @@ comparison_data <- result_df %>%
     )
   )
 
-# Create the comparison line chart
+# Create a line chart
 ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = participant_type)) +
-  geom_line(linewidth = 1, alpha = 0.6) +  # Changed size to linewidth
+  geom_line(size = 1, alpha = 0.6) +
   geom_point(size = 1.5) +
   labs(
     title = "New or returning participants",
@@ -79,7 +88,7 @@ ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = pa
     linetype = "Participant Type"
   ) +
   scale_color_manual(
-    values = c("broadpark" = "red", "foster" = "blue", "hagley" = "green", "pegasus" = "yellow", "riverlution" = "pink", "scarborough" = "purple","halswellquarry" = "orange")
+    values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
   ) +
   scale_linetype_manual(
     values = c("New Participants" = "solid", "Returning Participants" = "dashed")
