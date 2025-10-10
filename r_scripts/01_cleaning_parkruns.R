@@ -62,6 +62,5 @@ if (!dir.exists(clean_path)) {
   dir.create(clean_path, recursive = TRUE)
 }
 
-# Write full dataset to gzipped CSV
-write_csv(clean_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
+
 

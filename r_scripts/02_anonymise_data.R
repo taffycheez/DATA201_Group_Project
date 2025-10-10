@@ -1,4 +1,5 @@
 source(here('r_scripts', '01_cleaning_parkruns.R'))
+clean_path <- here('data', 'clean_data')
 
 # This script anonymises the data cleaned 01_cleaning_parkruns.R. People are assigned unique ID based on their name and the value of num_parkruns. If name is NA but other identifying
 # information (gender, age, num_parkruns) is present, then a unique ID is assigned based on these values. 
@@ -44,5 +45,11 @@ clean_data_some_na_id <- clean_data |>
 clean_data_anonymise <- clean_data_some_na_id |>
   filter(!is.na(gender))
 
+
+# Write full dataset to gzipped CSV
+output_data <- clean_data_all_na_id |>
+  select(id, week, location, gender, age_bracket, club, time)
+write_csv(output_data, gzfile(file.path(clean_path, "parkrun_clean.csv.gz")))
+write_csv(clean_data , gzfile(file.path(clean_path, "parkrun_clean2.csv.gz")))
 # Removing non-anonymised dataset. 
-rm(clean_data)
+#rm(clean_data)
