@@ -1,5 +1,5 @@
 library(ggplot2)
-source(here('r_scripts','03_analyse_missing_data.R'))
+source(here('r_scripts','02_anonymise_data.R'))
 
 # Get count of missing observations in full data set
 missing_values_count <- clean_data_all_na_id %>%
@@ -21,7 +21,7 @@ ggplot(data=missing_prop, aes(x=location, y=proportion)) +
 
 # Create table to perform chi-squared test to see if missingness is independent 
 # of location
-missing_df = clean_data_anonymise %>%
+missing_df <- clean_data_anonymise %>%
   mutate(is_missing = is.na(gender)) %>%
   select(location, is_missing)
 
@@ -44,19 +44,8 @@ df_count_comp <- clean_data_anonymise %>%
     .groups = "drop"
   )
 
-# Plot NA values by week
-missing_values_count_week <- missing_data |>
-  count(week_mapped, name="count")
-missing_prop_week <- clean_data %>%
-  count(week_mapped, name = "total_count") %>%
-  left_join(missing_values_count_week, by="week_mapped"
-  ) %>%
-  mutate(proportion = count/total_count)
-ggplot(data=missing_prop_week, aes(x=week_mapped, y=proportion)) +
-  geom_bar(stat="identity")
-
 # Get proportion of unique values among non-missing data for each location
-unique_prop_by_location <- missing_rm_data |>
+unique_prop_by_location <- clean_data_anonymise |>
   group_by(location) |>
   summarise(total_rows = n(),
             unique_ids = n_distinct(id),
