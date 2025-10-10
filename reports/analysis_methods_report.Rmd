@@ -452,7 +452,9 @@ each pair of Parkruns using a function - pairwise_count - which takes 2
 dataframes recording runners from 2 parkruns and the output is number of
 overlap runners appeared in both parkruns. These counts then were joined
 with the calculated distance data to create a pairwise dataset of
-distance versus runner overlap - stored in mixing_df
+distance versus runner overlap - stored in mixing_df.
+
+While the heatmap generated from question 3 was partly used to analyse mixing between parkruns, the issue is that the heatmap of movement between parkruns assumes memorylessness which means the conditional probability of the participants next parkrun location only depends on their current parkrun location. In reality, the conditional probability is more dependent on where the participant lives so it doesn't accurately show mixing between locations. To resolve this, a second dataframe and plot was created which more accurately represents the mixing between parkrun locations which is explained further below.
 
 When computing mixing between locations, for each pair of parkrun
 locations, we consider one unique person. For this unique person, we
