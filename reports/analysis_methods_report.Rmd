@@ -387,7 +387,7 @@ considered participants who appeared 4 times or more in a location to be
 consistent (a `r 100*round(4/11, digits=3)`% participation rate).
 
 The dataset used for this analysis was with the missing data removed
-(missing_rm_df), since there is no way to tell apart unique individuals
+(clean_data_anonymise), since there is no way to tell apart unique individuals
 with missing data. This reduces the sample size, which in turn reduces
 statistical power. Furthermore, because the missing data is likely to be
 MNAR, conducting analysis after removing the missing data likely means a
@@ -401,14 +401,6 @@ to be consistent. In a per location basis, participating 4 times or more
 over 11 weeks can be considered consistent, leading to a
 `r 100*round(4/11, digits=3)`% participation rate. We use the same
 figure when considering participation across all locations.
-
-The dataset used for this analysis was with the missing data removed
-(missing_rm_df). This is because we assume that the participants with
-missing data will have the same proportion of consistency as the
-participants with complete data. While this may reduce statistical power
-due to a smaller sample size, the current method of anonymising data
-doesn't accurately allow the stated assumption to necessarily hold true
-so analysis will be significantly easier with missing data removed.
 
 To find the number of consistent runners within location, the data set
 (recurrence_df) is grouped by location and id, the number of rows per
