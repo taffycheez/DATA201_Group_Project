@@ -86,7 +86,7 @@ marketing opportunity, with the largest number of people participating.
 
 # 2. Do new people come each week or is it always the same people?
 
-```{r, fig.width=20, fig.height=10, fig.align='center'}
+```{r, fig.width=10, fig.height=5, fig.align='center'}
 # get anonymisation script
 source(here('r_scripts', 'question_02.R'))
 
@@ -170,12 +170,15 @@ engagement programs that leverage the strong returning runner
 communities present across all locations to maximize marketing return on
 investment (ROI).
 
-Key Findings: - Hagley has a maximum reach with 380-649 weekly
-participants - Halswell Quarry shows strongest growth with 1.4 new
-participants per returning runner - All locations demonstrate strong
-community retention, returning runners consistently outnumber new
-participants after initial weeks - Foster and Pegasus show the most
-loyal runners
+Key Findings:
+
+-   Hagley has a maximum reach with 380-649 weekly participants
+
+-   Halswell Quarry shows strongest growth with 1.4 new participants per returning runner
+
+-   All locations demonstrate strong community retention, returning runners consistently outnumber new participants after initial weeks
+
+-   Foster and Pegasus show the most loyal runners
 
 # 3. Do people move between Parkruns? Does this mean if you advertise at fewer places you eventually see people from other locations?
 

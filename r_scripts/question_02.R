@@ -60,6 +60,7 @@ for(loc in locations) {
   }
 }
 
+
 print(results_df)
 
 comparison_data <- results_df %>%
