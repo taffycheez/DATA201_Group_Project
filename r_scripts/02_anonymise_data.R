@@ -41,9 +41,7 @@ clean_data_some_na_id <- clean_data |>
   left_join(unique_proportions, by = "location") |>
   mutate(random = runif(n()), na_id = ifelse(is.na(name) & random <= proportion, row_number(), NA)) |>
   mutate(id = coalesce(nm_id, na_id + max_id, 0)) |>
-  select(id, location, week_mapped, everything(), -name, -proportion, -na_id, -nm_id, -random) |>
-  ungroup()
-
+  select(id, location, week_mapped, everything(), -name, -proportion, -na_id, -nm_id, -random)
 
 # Remove NA values from previous dataframe. 
 clean_data_anonymise <- clean_data_some_na_id |>
@@ -51,10 +49,12 @@ clean_data_anonymise <- clean_data_some_na_id |>
 
 
 # Write full dataset to gzipped CSV
-output_data <- clean_data_some_na_id |>
-  select(id, week, location, gender, age_bracket, club, time)
+output_data <- ungroup(clean_data_some_na_id) |>
+  select(id, week, location, gender, age_bracket, club, time) |>
+  collect() |>
+  write_csv(here('data', 'clean_data', 'parkrun_clean.csv'))
 
-readr::write_csv(output_data, here('data','clean_data', 'parkrun_clean.csv.gz'))
 
 # Removing non-anonymised dataset. 
 rm(clean_data)
+
