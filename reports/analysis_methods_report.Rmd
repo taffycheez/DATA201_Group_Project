@@ -382,10 +382,6 @@ remove data with no age grade.
 
 ## Q5: Analysing Consistency of Runners
 
-When conducting analysis on the number of consistent parkrun runners, we
-considered participants who appeared 4 times or more in a location to be
-consistent (a `r 100*round(4/11, digits=3)`% participation rate).
-
 The dataset used for this analysis was with the missing data removed
 (clean_data_anonymise), since there is no way to tell apart unique individuals
 with missing data. This reduces the sample size, which in turn reduces
