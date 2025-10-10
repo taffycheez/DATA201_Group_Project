@@ -54,7 +54,7 @@ clean_data_anonymise <- clean_data_some_na_id |>
 output_data <- clean_data_some_na_id |>
   select(id, week, location, gender, age_bracket, club, time)
 
-readr::write_csv(clean_data, here('data','clean_data', 'parkrun_clean.csv.gz'))
+readr::write_csv(output_data, here('data','clean_data', 'parkrun_clean.csv.gz'))
 
 # Removing non-anonymised dataset. 
 rm(clean_data)
