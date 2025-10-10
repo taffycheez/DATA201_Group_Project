@@ -454,13 +454,6 @@ overlap runners appeared in both parkruns. These counts then were joined
 with the calculated distance data to create a pairwise dataset of
 distance versus runner overlap - stored in mixing_df
 
-A scatter plot visualises the relationship between Parkruns distance and
-the number of shared participants. A log-transformed regression line was
-fitted to the data to capture the non-linear pattern observed, which
-allows a more accurate and high confident (p \< 0.01) of whether
-geographical proximity influences the degree of participant mixing
-across Parkruns.
-
 When computing mixing between locations, for each pair of parkrun
 locations, we consider one unique person. For this unique person, we
 take the number of times they participated from either parkrun and take
@@ -473,12 +466,9 @@ parkruns within the given dataset. We then create a dataframe where for
 each pairwise cominbation of locations, show the distance between the
 two locations and the number of mixing.
 
-The resulting dataframe is then plotted using a scatterplot where the
-x-axis is the distance between parkruns and the y-axis is the number of
-cross-visits (mixing) between the two parkruns. Showing the actual names
-of the locations is not necessary for analysis. The scatterplot will
-also include a line of best fit to more easily visualise the trend of
-mixing as distance increases.
+A scatter plot visualises the relationship between Parkruns distance and
+the number of shared participants. A log-transformed regression line was
+fitted to the data to capture the non-linear pattern observed.
 
 ## References
 
