@@ -84,9 +84,10 @@ peak_ratios_nr <- results_df %>%
 
 #peak bar chart (returning vs total participants)
 peak_ratios_rt <- results_df %>%
+  filter(week > 1) %>%  # Exclude week 1
   group_by(location) %>%
   summarise(
-    peak_ratio = max(total_participants / returning_participants, na.rm = TRUE),
-    avg_ratio = mean(total_participants / returning_participants, na.rm = TRUE)
+    peak_ratio = max(returning_participants / total_participants, na.rm = TRUE),
+    avg_ratio = mean(returning_participants / total_participants, na.rm = TRUE)
   ) %>%
   arrange(desc(peak_ratio))
