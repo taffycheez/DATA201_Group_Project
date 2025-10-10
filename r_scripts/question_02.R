@@ -75,3 +75,9 @@ comparison_data <- results_df %>%
       participant_type == "returning_participants" ~ "Returning Participants"
     )
   )
+
+#peak bar chart
+peak_ratios <- results_df %>%
+  group_by(location) %>%
+  summarise(peak_ratio = max(ratio_new_returning, na.rm = TRUE)) %>%
+  arrange(desc(peak_ratio))

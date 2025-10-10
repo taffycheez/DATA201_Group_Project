@@ -122,6 +122,21 @@ ggplot(comparison_data, aes(x = week, y = count, fill = participant_type)) +
     values = c("New Participants" = "lightblue", "Returning Participants" = "orange")
   ) +
   theme_minimal()
+
+#Peak ratios bar chart
+ggplot(peak_ratios, aes(x = reorder(location, peak_ratio), y = peak_ratio, fill = location)) +
+  geom_col() +
+  geom_text(aes(label = round(peak_ratio, 2)), vjust = -0.5, size = 4) +
+  labs(
+    title = "Peak New to Returning Participant Ratio by Location",
+    x = "Park Location",
+    y = "Peak Ratio (New:Returning)"
+  ) +
+  scale_fill_manual(
+    values = c("broadpark" = "lightblue", "foster" = "blue", "hagley" = "lightgreen", "pegasus" = "pink", "riverlution" = "red", "scarborough" = "orange","halswellquarry" = "green")
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
 With the analysis of Parkrun participation, we recommend a strategic
@@ -130,7 +145,7 @@ runner behavior. Hagley Parkrun appears to be the prime location for
 broad marketing campaigns, consistently attracting between 380 to 649
 participants weekly and providing maximum exposure and reach. However,
 for targeted growth, Halswell Quarry shows potential with the highest
-ratio of new-to-returning participants at 1.4, showing that there are
+ratio of new to returning participants at 1.4 (ratios are calculated by: ratio_new_returning = new_participants / returning_participants), showing that there are
 strong customer acquisition opportunities. The data reveals a consistent
 pattern across all locations where returning participants significantly
 outnumber new runners after the initial weeks, indicating community
