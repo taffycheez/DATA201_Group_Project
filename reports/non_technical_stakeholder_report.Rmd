@@ -86,7 +86,7 @@ marketing opportunity, with the largest number of people participating.
 
 # 2. Do new people come each week or is it always the same people?
 
-```{r, question_2}
+```{r, fig.width=20, fig.height=10, fig.align='center'}
 # get anonymisation script
 source(here('r_scripts', 'question_02.R'))
 
