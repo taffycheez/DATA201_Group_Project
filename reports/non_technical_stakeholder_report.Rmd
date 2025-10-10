@@ -335,7 +335,7 @@ consistent participants.
 plot_recurrence_total
 ```
 
-The fourth and fifth graphs show that out of 5033 unique participants,
+The third graph show that out of 5033 unique participants,
 around 2300 only participated once overall from the given data set.
 Furthermore from the participants that participated 2 to 5 times which
 is around 1900, around 760 participiated twice and 490 participated
