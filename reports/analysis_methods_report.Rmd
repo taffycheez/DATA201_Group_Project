@@ -371,10 +371,7 @@ comeback to Broadpark,...)
 
 The dataset used for this heat map is the clean data that is anonymised
 (clean_data_anonymise). This is because we are interested in runners
-appearing in different week and some other missing attributes won't
-affect to the analysing. This ensures that some missing attributes in a
-record can be tolerant and keep them to minimize bias in results and
-allows for a more accurate movement patterns.
+appearing in different week at different locations that is the reason why some other missing attributes won't affect to the analysing. This ensures that some missing attributes in a record can be tolerant and be kept in dadtaset to minimize bias in results and allows for a more accurate movement patterns.
 
 ## Q4: Elite runners across parkruns
 
@@ -464,7 +461,7 @@ participant mixing, we combined spatial analysis with behavioural
 overlap data. We calculated the number of shared participants between
 each pair of Parkruns using a function - pairwise_count - which takes 2
 dataframes recording runners from 2 parkruns and the output is number of
-overlap runners appeared in both parkruns. These counts were joined with
+overlap runners appeared in both parkruns. These counts then were joined with
 the calculated distance data to create a pairwise dataset of distance
 versus runner overlap - stored in mixing_df
 
