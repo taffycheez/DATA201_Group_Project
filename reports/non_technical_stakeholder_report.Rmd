@@ -104,7 +104,6 @@ ggplot(comparison_data, aes(x = week, y = count, color = location, linetype = pa
   scale_linetype_manual(
     values = c("New Participants" = "solid", "Returning Participants" = "dashed")
   ) +
-  scale_y_continuous(labels = scales::percent) +
   scale_fill_brewer(palette="Paired") +
   theme_bw()
 
@@ -118,7 +117,6 @@ ggplot(comparison_data, aes(x = week, y = count, fill = participant_type)) +
     y = "Number of Participants",
     fill = "Participant Type"
   ) +
-  scale_y_continuous(labels = scales::percent) +
   scale_fill_brewer(palette="Paired") +
   theme_bw()
 
@@ -132,7 +130,6 @@ ggplot(peak_ratios_nr, aes(x = reorder(location, peak_ratio), y = peak_ratio, fi
     x = "Park Location",
     y = "Peak Ratio (New:Returning)"
   ) +
-  scale_y_continuous(labels = scales::percent) +
   scale_fill_brewer(palette="Paired") +
   theme_bw()
 
